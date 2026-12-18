@@ -1,0 +1,21 @@
+{
+  "@@locale": "ar",
+  "appTitle": "نظام الطالب",
+  "motto": "تعلّم. افهم. طبّق. تطوّر.",
+  "tabToday": "اليوم",
+  "tabStudy": "الدراسة",
+  "tabLearn": "التعلّم",
+  "tabTrain": "التمرين",
+  "tabProgress": "التقدّم",
+  "todayDescription": "ستظهر هنا مهامك اليومية ومستواك والمراجعات المستحقة.",
+  "studyDescription": "جلسات تركيز واختبارات ذاتية لموادك الدراسية.",
+  "learnDescription": "بطاقات معرفة تربط ما تتعلمه بما تفعله.",
+  "trainDescription": "تمارين تناسب مستواك والأدوات المتاحة لديك.",
+  "progressDescription": "نقاط الخبرة والسمات وسجلّ تقدّمك عبر الزمن.",
+  "comingInMilestone": "قيد البناء في المرحلة {number}",
+  "settingsTitle": "الإعدادات",
+  "settingsLanguage": "اللغة",
+  "languageSystem": "لغة الجهاز",
+  "languageEnglish": "English",
+  "languageArabic": "العربية"
+}

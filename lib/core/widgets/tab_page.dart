@@ -1,0 +1,32 @@
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../l10n/generated/app_localizations.dart';
+import '../../app/router.dart';
+
+/// The frame shared by every main tab: a title bar with a settings button,
+/// and the tab's own content below it.
+class TabPage extends StatelessWidget {
+  const TabPage({super.key, required this.title, required this.body});
+
+  final String title;
+  final Widget body;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(title),
+        actions: [
+          IconButton(
+            tooltip: l10n.settingsTitle,
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => context.push(AppRoutes.settings),
+          ),
+        ],
+      ),
+      body: SafeArea(child: body),
+    );
+  }
+}

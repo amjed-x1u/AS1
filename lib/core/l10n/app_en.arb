@@ -1,0 +1,27 @@
+{
+  "@@locale": "en",
+  "appTitle": "Student System",
+  "motto": "Learn. Understand. Apply. Evolve.",
+  "tabToday": "Today",
+  "tabStudy": "Study",
+  "tabLearn": "Learn",
+  "tabTrain": "Train",
+  "tabProgress": "Progress",
+  "todayDescription": "Your daily quests, level and reviews will appear here.",
+  "studyDescription": "Focus sessions and self-tests for your subjects.",
+  "learnDescription": "Knowledge Cards that connect what you learn to what you do.",
+  "trainDescription": "Workouts matched to your level and equipment.",
+  "progressDescription": "Your XP, attributes and history over time.",
+  "comingInMilestone": "Being built in milestone {number}",
+  "@comingInMilestone": {
+    "description": "Shown on screens that are not built yet.",
+    "placeholders": {
+      "number": { "type": "int" }
+    }
+  },
+  "settingsTitle": "Settings",
+  "settingsLanguage": "Language",
+  "languageSystem": "Same as device",
+  "languageEnglish": "English",
+  "languageArabic": "العربية"
+}
