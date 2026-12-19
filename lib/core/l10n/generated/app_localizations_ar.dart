@@ -1020,4 +1020,85 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get achLevelThreeHint => 'صل إلى المستوى 3.';
+
+  @override
+  String get checkInTitle => 'تسجيل الحال اليومي';
+
+  @override
+  String get checkInPrompt => 'كيف حالك اليوم؟ يستغرق نحو 20 ثانية.';
+
+  @override
+  String get checkInStart => 'سجّل حالك';
+
+  @override
+  String get checkInEdit => 'تعديل';
+
+  @override
+  String get checkInDoneLine => 'سجّلت حالك اليوم.';
+
+  @override
+  String get checkInMood => 'المزاج';
+
+  @override
+  String get checkInEnergy => 'الطاقة';
+
+  @override
+  String get checkInSleep => 'نوم الليلة الماضية';
+
+  @override
+  String get score1 => 'منخفض جدًا';
+
+  @override
+  String get score2 => 'منخفض';
+
+  @override
+  String get score3 => 'متوسط';
+
+  @override
+  String get score4 => 'جيد';
+
+  @override
+  String get score5 => 'جيد جدًا';
+
+  @override
+  String get checkInNoteHint => 'هل يشغل بالك شيء؟ (اختياري)';
+
+  @override
+  String get checkInSave => 'احفظ التسجيل';
+
+  @override
+  String checkInSavedXp(int xp) {
+    return 'تم الحفظ. +$xp نقطة خبرة';
+  }
+
+  @override
+  String get checkInUpdated => 'تم تحديث تسجيل اليوم.';
+
+  @override
+  String get checkInPrivacy =>
+      'تبقى إجاباتك على هذا الجهاز. تساعدك على ملاحظة الأنماط، وليست اختبارًا صحيًا.';
+
+  @override
+  String get checkInSupport =>
+      'مرّت عليك عدة أيام صعبة هذا الأسبوع. الحديث مع شخص تثق به، مثل صديق أو أحد أفراد العائلة أو معلم أو طبيب، قد يساعدك. إذا كنت في خطر، اتصل برقم الطوارئ في بلدك.';
+
+  @override
+  String get checkInWeekTitle => 'تسجيلات هذا الأسبوع';
+
+  @override
+  String get checkInWeekEmpty =>
+      'لا توجد تسجيلات هذا الأسبوع بعد. سجّل حالك من تبويب اليوم.';
+
+  @override
+  String checkInCount(int count) {
+    return '$count من 7 أيام';
+  }
+
+  @override
+  String checkInAverages(String mood, String energy, String sleep) {
+    return 'المتوسط من 5: المزاج $mood، الطاقة $energy، النوم $sleep';
+  }
+
+  @override
+  String get activityCheckIn => 'تسجيل الحال';
 }

@@ -140,6 +140,7 @@ extension XpSourceLabel on XpSource {
     XpSource.reflection => l10n.activityReflection,
     XpSource.cardReview => l10n.activityCardReview,
     XpSource.dailyQuest => l10n.activityQuest,
+    XpSource.checkIn => l10n.activityCheckIn,
   };
 }
 

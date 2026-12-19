@@ -1018,4 +1018,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get achLevelThreeHint => 'Reach level 3.';
+
+  @override
+  String get checkInTitle => 'Daily check-in';
+
+  @override
+  String get checkInPrompt => 'How are you today? It takes about 20 seconds.';
+
+  @override
+  String get checkInStart => 'Check in';
+
+  @override
+  String get checkInEdit => 'Edit';
+
+  @override
+  String get checkInDoneLine => 'You checked in today.';
+
+  @override
+  String get checkInMood => 'Mood';
+
+  @override
+  String get checkInEnergy => 'Energy';
+
+  @override
+  String get checkInSleep => 'Sleep last night';
+
+  @override
+  String get score1 => 'Very low';
+
+  @override
+  String get score2 => 'Low';
+
+  @override
+  String get score3 => 'Okay';
+
+  @override
+  String get score4 => 'Good';
+
+  @override
+  String get score5 => 'Very good';
+
+  @override
+  String get checkInNoteHint => 'Anything on your mind? (optional)';
+
+  @override
+  String get checkInSave => 'Save check-in';
+
+  @override
+  String checkInSavedXp(int xp) {
+    return 'Saved. +$xp XP';
+  }
+
+  @override
+  String get checkInUpdated => 'Today\'s check-in is updated.';
+
+  @override
+  String get checkInPrivacy =>
+      'Your answers stay on this device. They help you notice patterns. They are not a health test.';
+
+  @override
+  String get checkInSupport =>
+      'You have had several low days this week. Talking to someone you trust, like a friend, family member, teacher or doctor, can help. If you are in danger, call your local emergency number.';
+
+  @override
+  String get checkInWeekTitle => 'Check-ins this week';
+
+  @override
+  String get checkInWeekEmpty =>
+      'No check-ins this week yet. Check in from the Today tab.';
+
+  @override
+  String checkInCount(int count) {
+    return '$count of 7 days';
+  }
+
+  @override
+  String checkInAverages(String mood, String energy, String sleep) {
+    return 'Average out of 5: mood $mood, energy $energy, sleep $sleep';
+  }
+
+  @override
+  String get activityCheckIn => 'Daily check-in';
 }

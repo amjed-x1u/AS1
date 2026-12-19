@@ -30,6 +30,10 @@ enum XpSource {
   reflection,
   cardReview,
   dailyQuest,
+
+  /// The daily check-in. Added last: the ledger stores names, so order is
+  /// free, but keeping new values at the end is a safe habit.
+  checkIn,
 }
 
 /// A request to earn XP for one specific activity.
@@ -141,6 +145,17 @@ abstract final class XpRules {
     amount: 20,
     attribute: attribute,
   );
+
+  /// 5 XP for the first check-in of a day. Updating it the same day pays
+  /// nothing more, because the day is the activity's id.
+  static XpClaim checkIn({required DateTime day}) => XpClaim(
+    source: XpSource.checkIn,
+    sourceId: dayKey(day),
+    amount: checkInXp,
+    attribute: Attribute.discipline,
+  );
+
+  static const checkInXp = 5;
 
   /// A date as `2026-12-19`, in the user's local time.
   static String dayKey(DateTime time) {

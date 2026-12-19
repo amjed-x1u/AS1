@@ -107,6 +107,21 @@ class WorkoutSessions extends Table {
   TextColumn get notes => text().nullable()();
 }
 
+/// One daily check-in (mood, energy, sleep, each 1 to 5). One row per day;
+/// the day (`2026-12-19`) is the key, so a second check-in updates the first.
+@DataClassName('CheckInRow')
+class CheckIns extends Table {
+  TextColumn get day => text()();
+  IntColumn get mood => integer()();
+  IntColumn get energy => integer()();
+  IntColumn get sleep => integer()();
+  TextColumn get note => text().nullable()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {day};
+}
+
 /// Stores a set of enum values as text, for example `study,fitness`.
 class EnumSetConverter<T extends Enum> extends TypeConverter<Set<T>, String> {
   const EnumSetConverter(this.values);
@@ -136,18 +151,21 @@ class EnumSetConverter<T extends Enum> extends TypeConverter<Set<T>, String> {
     StudySessions,
     CardProgressTable,
     WorkoutSessions,
+    CheckIns,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openDefault());
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   /// How to update an existing database to the newest version.
   /// Version 2 (milestone 3) added the XP ledger.
   /// Version 3 (milestone 4) added subjects and study sessions.
   /// Version 4 (milestone 5) added Knowledge Card progress.
+  /// Version 5 (milestone 6) added workouts.
+  /// Version 6 added daily check-ins.
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (m, from, to) async {
@@ -158,6 +176,7 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 4) await m.createTable(cardProgressTable);
       if (from < 5) await m.createTable(workoutSessions);
+      if (from < 6) await m.createTable(checkIns);
     },
     // SQLite only checks "references" (foreign keys) when this is on.
     beforeOpen: (details) async {
