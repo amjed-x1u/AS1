@@ -67,6 +67,28 @@ void main() {
     });
   });
 
+  group('search', () {
+    List<String> search(String q) => [
+      for (final c in cards)
+        if (c.matches(q)) c.id,
+    ];
+
+    test('finds cards by English or Arabic words', () {
+      expect(search(''), hasLength(cards.length));
+      expect(search('MUSCLES'), contains('muscles'));
+      expect(search('sleep memory'), contains('sleep'));
+      expect(search('النوم'), containsAll(['sleep', 'sleep_schedule']));
+      expect(search('zzqxw'), isEmpty);
+    });
+
+    test('ignores Arabic short vowels and letter variants', () {
+      expect(normalizeForSearch('أقوى'), normalizeForSearch('اقوي'));
+      expect(normalizeForSearch('التشتّت'), 'التشتت');
+      expect(normalizeForSearch('  a   B '), 'a b');
+      expect(search('اقوي'), contains('muscles'));
+    });
+  });
+
   group('ReviewSchedule', () {
     final now = DateTime(2026, 12, 19, 21, 30);
 
@@ -269,6 +291,18 @@ void main() {
         expect(find.text('If-then plans'), findsOneWidget);
         expect(find.text('How muscles get stronger'), findsNothing);
         await tapText(tester, 'All');
+
+        // Search narrows it too, and says so when nothing matches.
+        await tester.enterText(find.byType(TextField), 'breathing');
+        await settle(tester);
+        expect(find.text('Slow breathing'), findsOneWidget);
+        expect(find.text('How muscles get stronger'), findsNothing);
+        await tester.enterText(find.byType(TextField), 'zzqxw');
+        await settle(tester);
+        expect(find.text('No cards match your search.'), findsOneWidget);
+        await tester.tap(find.byTooltip('Clear search'));
+        await settle(tester);
+
         await tapText(tester, 'How muscles get stronger');
         expect(find.text('Well established'), findsOneWidget);
         await tapText(tester, 'I read it, check my understanding');

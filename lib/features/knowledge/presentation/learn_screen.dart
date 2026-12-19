@@ -27,6 +27,13 @@ const _topics = ['learning', 'body', 'health', 'mind'];
 class _LearnScreenState extends ConsumerState<LearnScreen> {
   /// `null` shows every topic.
   String? _topic;
+  final _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
   String _topicLabel(AppLocalizations l10n, String topic) => switch (topic) {
     'learning' => l10n.topicLearning,
@@ -44,6 +51,10 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
     final progress = ref.watch(cardProgressProvider).value ?? const {};
     final due = ref.watch(dueReviewsProvider);
     final now = ref.watch(nowProvider);
+    final shown = [
+      for (final c in cards)
+        if ((_topic == null || c.topic == _topic) && c.matches(_search.text)) c,
+    ];
 
     return TabPage(
       title: l10n.tabLearn,
@@ -78,9 +89,33 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          for (final card in cards.where(
-            (c) => _topic == null || c.topic == _topic,
-          ))
+          TextField(
+            controller: _search,
+            onChanged: (_) => setState(() {}),
+            textInputAction: TextInputAction.search,
+            decoration: InputDecoration(
+              hintText: l10n.searchCards,
+              prefixIcon: const Icon(Icons.search),
+              suffixIcon: _search.text.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: l10n.clearSearch,
+                      icon: const Icon(Icons.close),
+                      onPressed: () => setState(_search.clear),
+                    ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          if (shown.isEmpty && cards.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
+              child: Text(
+                l10n.noCardsFound,
+                textAlign: TextAlign.center,
+                style: text.bodyLarge?.copyWith(color: AppColors.textSecondary),
+              ),
+            ),
+          for (final card in shown)
             Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.sm),
               child: _CardTile(

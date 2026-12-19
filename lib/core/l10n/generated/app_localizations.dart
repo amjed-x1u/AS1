@@ -2260,6 +2260,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Do the 5-minute study break moves'**
   String get breakMoves;
+
+  /// No description provided for @searchCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Search cards'**
+  String get searchCards;
+
+  /// No description provided for @noCardsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No cards match your search.'**
+  String get noCardsFound;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
 }
 
 class _AppLocalizationsDelegate

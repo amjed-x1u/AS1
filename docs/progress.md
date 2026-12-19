@@ -404,3 +404,16 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   pass): the button opens the plan, back returns to the break, and it is
   gone after the break ends. Like the break screen, it was checked in widget
   tests, since reaching a break in a browser needs a real 10+ minute session.
+
+## Search Knowledge Cards (after M9)
+
+- **Built:** a search box on the Learn tab, under the topic chips. It looks
+  for every typed word in each card's title, summary and text, in English
+  and Arabic, whatever the app language. It ignores capital letters, Arabic
+  short vowels and letter variants (أ/إ/آ as ا, ة as ه, ى as ي). It works
+  together with the topic filter, shows "No cards match your search." when
+  nothing fits, and has a clear button.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (109 tests
+  pass): search by English and Arabic words, Arabic spelling variants, the
+  empty-result message and the clear button. Checked in the Arabic web
+  build: typing "نوم" shows the two sleep cards.

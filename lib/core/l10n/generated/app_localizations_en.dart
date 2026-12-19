@@ -1278,4 +1278,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get breakMoves => 'Do the 5-minute study break moves';
+
+  @override
+  String get searchCards => 'Search cards';
+
+  @override
+  String get noCardsFound => 'No cards match your search.';
+
+  @override
+  String get clearSearch => 'Clear search';
 }

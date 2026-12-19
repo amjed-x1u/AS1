@@ -144,4 +144,32 @@ class KnowledgeCard {
   final CardAction action;
   final LocalizedText reflection;
   final List<Source> sources;
+
+  /// Whether every word of [query] appears in the card's title, summary or
+  /// text, in any language. Case, Arabic short vowels and letter variants
+  /// (such as أ and ا) are ignored. An empty query matches every card.
+  bool matches(String query) {
+    final words = normalizeForSearch(query)
+        .split(' ')
+        .where((w) => w.isNotEmpty);
+    if (words.isEmpty) return true;
+    final haystack = normalizeForSearch(
+      [
+        for (final t in [title, summary, body]) ...t.values.values,
+      ].join(' '),
+    );
+    return words.every(haystack.contains);
+  }
 }
+
+/// Lower-cases [text] and evens out Arabic spelling so that searches are
+/// forgiving: removes short vowels and tatweel, and treats أ إ آ as ا,
+/// ة as ه and ى as ي. Runs of spaces become one space.
+String normalizeForSearch(String text) => text
+    .toLowerCase()
+    .replaceAll(RegExp('[\u064B-\u0652\u0640]'), '')
+    .replaceAll(RegExp('[\u0623\u0625\u0622]'), '\u0627')
+    .replaceAll('\u0629', '\u0647')
+    .replaceAll('\u0649', '\u064A')
+    .replaceAll(RegExp(r'\s+'), ' ')
+    .trim();
