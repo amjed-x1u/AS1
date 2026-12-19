@@ -538,5 +538,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "topicAll": "All",
+  "topicLearning": "Learning",
+  "topicBody": "Body",
+  "topicHealth": "Health",
+  "topicMind": "Mind"
 }

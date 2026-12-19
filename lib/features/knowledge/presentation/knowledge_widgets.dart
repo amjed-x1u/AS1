@@ -19,6 +19,12 @@ extension KnowledgeCardLook on KnowledgeCard {
     'bedtime' => Icons.bedtime_outlined,
     'monitor_heart' => Icons.monitor_heart_outlined,
     'center_focus_strong' => Icons.center_focus_strong,
+    'shuffle' => Icons.shuffle,
+    'record_voice_over' => Icons.record_voice_over_outlined,
+    'directions_walk' => Icons.directions_walk,
+    'restaurant' => Icons.restaurant,
+    'repeat' => Icons.repeat,
+    'flag' => Icons.flag_outlined,
     _ => Icons.lightbulb_outline,
   };
 }

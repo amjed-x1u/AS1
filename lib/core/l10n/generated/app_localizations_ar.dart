@@ -919,4 +919,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String questBonus(int xp, String attribute) {
     return '+$xp نقطة خبرة · $attribute';
   }
+
+  @override
+  String get topicAll => 'الكل';
+
+  @override
+  String get topicLearning => 'التعلّم';
+
+  @override
+  String get topicBody => 'الجسم';
+
+  @override
+  String get topicHealth => 'الصحة';
+
+  @override
+  String get topicMind => 'العقل';
 }

@@ -14,11 +14,30 @@ import '../domain/knowledge_card.dart';
 import 'knowledge_widgets.dart';
 
 /// The Learn tab: the library of Knowledge Cards and any reviews due.
-class LearnScreen extends ConsumerWidget {
+class LearnScreen extends ConsumerStatefulWidget {
   const LearnScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LearnScreen> createState() => _LearnScreenState();
+}
+
+/// Card topics as written in the content file, in display order.
+const _topics = ['learning', 'body', 'health', 'mind'];
+
+class _LearnScreenState extends ConsumerState<LearnScreen> {
+  /// `null` shows every topic.
+  String? _topic;
+
+  String _topicLabel(AppLocalizations l10n, String topic) => switch (topic) {
+    'learning' => l10n.topicLearning,
+    'body' => l10n.topicBody,
+    'health' => l10n.topicHealth,
+    'mind' => l10n.topicMind,
+    _ => topic,
+  };
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final cards = ref.watch(knowledgeCardsProvider).value ?? const [];
@@ -44,7 +63,24 @@ class LearnScreen extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.md),
           ],
-          for (final card in cards)
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.xs,
+            children: [
+              for (final topic in [null, ..._topics])
+                ChoiceChip(
+                  label: Text(
+                    topic == null ? l10n.topicAll : _topicLabel(l10n, topic),
+                  ),
+                  selected: _topic == topic,
+                  onSelected: (_) => setState(() => _topic = topic),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          for (final card in cards.where(
+            (c) => _topic == null || c.topic == _topic,
+          ))
             Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.sm),
               child: _CardTile(

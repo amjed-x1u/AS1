@@ -734,6 +734,726 @@
      "url": "https://doi.org/10.1086/691462"
     }
    ]
+  },
+  {
+   "id": "interleaving",
+   "topic": "learning",
+   "attribute": "intelligence",
+   "evidence": "established",
+   "minutes": 3,
+   "icon": "shuffle",
+   "title": {
+    "en": "Mix your practice",
+    "ar": "نوّع تمارينك"
+   },
+   "summary": {
+    "en": "Mixing problem types feels harder, but you learn to choose the right method.",
+    "ar": "خلط أنواع المسائل يبدو أصعب، لكنك تتعلم اختيار الطريقة الصحيحة."
+   },
+   "body": {
+    "en": "Most textbooks give a block of the same kind of problem: ten of type A, then ten of type B. This is called blocked practice. It feels smooth, because you already know which method to use.\n\nInterleaved practice mixes the types: A, C, B, A, B, C. Each time you must first decide which method fits, and that decision is exactly what a real test asks of you. In classroom studies with maths problems, students who practised mixed problems did much better on a later test, even though practice felt harder.\n\nThe struggle is a good sign here. Researchers call it a desirable difficulty.",
+    "ar": "تعطيك معظم الكتب مجموعة من نوع واحد من المسائل: عشرٌ من النوع (أ) ثم عشرٌ من النوع (ب). يُسمّى هذا التمرين المُجمَّع، ويبدو سلسًا لأنك تعرف مسبقًا الطريقة التي ستستخدمها.\n\nأما التمرين المتداخل فيخلط الأنواع: أ، ج، ب، أ، ب، ج. في كل مرة يجب أن تقرّر أولًا أي طريقة تناسب المسألة، وهذا القرار هو بالضبط ما يطلبه منك الاختبار الحقيقي. في دراسات صفية على مسائل الرياضيات، حقق الطلاب الذين تدربوا على مسائل مختلطة نتائج أفضل بكثير في اختبار لاحق، رغم أن التمرين بدا أصعب.\n\nالصعوبة هنا علامة جيدة، ويسميها الباحثون «الصعوبة المرغوبة»."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "What is interleaved practice?",
+      "ar": "ما هو التمرين المتداخل؟"
+     },
+     "options": [
+      {
+       "en": "Doing one problem type until it is perfect",
+       "ar": "حل نوع واحد من المسائل حتى إتقانه"
+      },
+      {
+       "en": "Mixing different problem types in one session",
+       "ar": "خلط أنواع مختلفة من المسائل في جلسة واحدة"
+      },
+      {
+       "en": "Practising only the easiest problems",
+       "ar": "التدرب على أسهل المسائل فقط"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "Interleaving mixes types, so each problem starts with choosing a method.",
+      "ar": "التداخل يخلط الأنواع، فتبدأ كل مسألة باختيار الطريقة."
+     }
+    },
+    {
+     "prompt": {
+      "en": "Why can mixed practice feel worse while you do it?",
+      "ar": "لماذا قد يبدو التمرين المختلط أسوأ أثناء القيام به؟"
+     },
+     "options": [
+      {
+       "en": "You must decide which method to use each time",
+       "ar": "لأنك يجب أن تقرّر الطريقة في كل مرة"
+      },
+      {
+       "en": "It uses harder questions",
+       "ar": "لأنه يستخدم أسئلة أصعب"
+      },
+      {
+       "en": "It takes twice as long",
+       "ar": "لأنه يستغرق ضعف الوقت"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "Choosing the method is extra work now, and it pays off on the test.",
+      "ar": "اختيار الطريقة جهد إضافي الآن، لكنه يُثمر في الاختبار."
+     }
+    },
+    {
+     "prompt": {
+      "en": "What did classroom studies find on the later test?",
+      "ar": "ماذا وجدت الدراسات الصفية في الاختبار اللاحق؟"
+     },
+     "options": [
+      {
+       "en": "Blocked practice won clearly",
+       "ar": "تفوّق التمرين المُجمَّع بوضوح"
+      },
+      {
+       "en": "There was no difference",
+       "ar": "لم يكن هناك فرق"
+      },
+      {
+       "en": "Mixed practice led to better scores",
+       "ar": "أدى التمرين المختلط إلى درجات أفضل"
+      }
+     ],
+     "answer": 2,
+     "explanation": {
+      "en": "Students who mixed problem types scored higher later.",
+      "ar": "حصل الطلاب الذين خلطوا أنواع المسائل على درجات أعلى لاحقًا."
+     }
+    }
+   ],
+   "action": {
+    "kind": "study",
+    "minutes": 25,
+    "instructions": {
+     "en": "Pick a subject with several problem types (for example different equations or grammar rules). In a 25-minute focus session, solve problems in mixed order instead of one type at a time. Before each one, say which method fits and why.",
+     "ar": "اختر مادة فيها عدة أنواع من المسائل (مثل معادلات مختلفة أو قواعد لغوية). في جلسة تركيز مدتها 25 دقيقة، حُلّ المسائل بترتيب مختلط بدل نوع واحد في كل مرة. قبل كل مسألة، قل أي طريقة تناسبها ولماذا."
+    },
+    "gentle": null,
+    "safety": null
+   },
+   "reflection": {
+    "en": "Was it harder to pick the method when problems were mixed? Which types did you confuse?",
+    "ar": "هل كان اختيار الطريقة أصعب عندما اختلطت المسائل؟ وأي الأنواع خلطت بينها؟"
+   },
+   "sources": [
+    {
+     "title": "Rohrer & Taylor (2007), The shuffling of mathematics problems improves learning",
+     "url": "https://doi.org/10.1007/s11251-007-9015-8"
+    },
+    {
+     "title": "Dunlosky et al. (2013), Effective learning techniques",
+     "url": "https://doi.org/10.1177/1529100612453266"
+    }
+   ]
+  },
+  {
+   "id": "self_explanation",
+   "topic": "learning",
+   "attribute": "intelligence",
+   "evidence": "established",
+   "minutes": 2,
+   "icon": "record_voice_over",
+   "title": {
+    "en": "Explain it to yourself",
+    "ar": "اشرح لنفسك"
+   },
+   "summary": {
+    "en": "Asking yourself why each step works turns reading into understanding.",
+    "ar": "سؤال نفسك لماذا تنجح كل خطوة يحوّل القراءة إلى فهم."
+   },
+   "body": {
+    "en": "Self-explanation means stopping while you study and explaining, in your own words, why something is true or why a step in a solution works. You can say it quietly or write it down.\n\nWhen you explain, you connect the new idea to what you already know and you notice gaps: the moment you cannot explain a step, you have found what to study next. A large review of studies found that prompting learners to explain helped them learn, across many subjects and ages.\n\nIt works best with a short pause after each paragraph or step, not only at the end.",
+    "ar": "الشرح الذاتي يعني أن تتوقف أثناء المذاكرة وتشرح بكلماتك لماذا تكون الفكرة صحيحة أو لماذا تنجح خطوة في الحل. يمكنك قولها بصوت منخفض أو كتابتها.\n\nعندما تشرح، تربط الفكرة الجديدة بما تعرفه مسبقًا، وتلاحظ الثغرات: اللحظة التي لا تستطيع فيها شرح خطوة هي ما يجب أن تدرسه بعد ذلك. وجدت مراجعة كبيرة للدراسات أن تشجيع المتعلمين على الشرح ساعدهم على التعلم في مواد وأعمار كثيرة.\n\nيعمل بشكل أفضل مع وقفة قصيرة بعد كل فقرة أو خطوة، وليس في النهاية فقط."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "What is self-explanation?",
+      "ar": "ما هو الشرح الذاتي؟"
+     },
+     "options": [
+      {
+       "en": "Copying the textbook word for word",
+       "ar": "نسخ الكتاب حرفيًا"
+      },
+      {
+       "en": "Explaining in your own words why something works",
+       "ar": "شرح سبب نجاح الشيء بكلماتك"
+      },
+      {
+       "en": "Listening to a teacher explain",
+       "ar": "الاستماع إلى معلم يشرح"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "The key is your own words and the question why.",
+      "ar": "المفتاح هو كلماتك الخاصة وسؤال «لماذا»."
+     }
+    },
+    {
+     "prompt": {
+      "en": "What does it mean when you cannot explain a step?",
+      "ar": "ماذا يعني أنك لا تستطيع شرح خطوة؟"
+     },
+     "options": [
+      {
+       "en": "You found a gap to study",
+       "ar": "وجدت ثغرة يجب دراستها"
+      },
+      {
+       "en": "The step is not important",
+       "ar": "الخطوة غير مهمة"
+      },
+      {
+       "en": "You should stop studying",
+       "ar": "يجب أن تتوقف عن المذاكرة"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "A step you cannot explain shows exactly what to learn next.",
+      "ar": "الخطوة التي لا تستطيع شرحها تُظهر بالضبط ما يجب تعلّمه بعد ذلك."
+     }
+    },
+    {
+     "prompt": {
+      "en": "When does self-explanation work best?",
+      "ar": "متى يعمل الشرح الذاتي بشكل أفضل؟"
+     },
+     "options": [
+      {
+       "en": "Only once, at the end of the chapter",
+       "ar": "مرة واحدة فقط في نهاية الفصل"
+      },
+      {
+       "en": "Only when a teacher is present",
+       "ar": "فقط بوجود معلم"
+      },
+      {
+       "en": "With short pauses after each step or paragraph",
+       "ar": "مع وقفات قصيرة بعد كل خطوة أو فقرة"
+      }
+     ],
+     "answer": 2,
+     "explanation": {
+      "en": "Frequent short explanations keep you checking your understanding.",
+      "ar": "الشروح القصيرة المتكررة تجعلك تتحقق من فهمك باستمرار."
+     }
+    }
+   ],
+   "action": {
+    "kind": "study",
+    "minutes": 20,
+    "instructions": {
+     "en": "Choose one worked example or one page from a subject. After every step or paragraph, stop and say or write one sentence: why is this true, and how does it connect to what I already know? Mark the steps you could not explain.",
+     "ar": "اختر مثالًا محلولًا أو صفحة واحدة من مادة. بعد كل خطوة أو فقرة، توقّف وقل أو اكتب جملة واحدة: لماذا هذا صحيح، وكيف يرتبط بما أعرفه؟ ضع علامة على الخطوات التي لم تستطع شرحها."
+    },
+    "gentle": null,
+    "safety": null
+   },
+   "reflection": {
+    "en": "Which step could you not explain, and what will you do about it?",
+    "ar": "ما الخطوة التي لم تستطع شرحها، وماذا ستفعل حيالها؟"
+   },
+   "sources": [
+    {
+     "title": "Bisra et al. (2018), Inducing self-explanation: a meta-analysis",
+     "url": "https://doi.org/10.1007/s10648-018-9434-x"
+    },
+    {
+     "title": "Dunlosky et al. (2013), Effective learning techniques",
+     "url": "https://doi.org/10.1177/1529100612453266"
+    }
+   ]
+  },
+  {
+   "id": "exercise_memory",
+   "topic": "body",
+   "attribute": "endurance",
+   "evidence": "emerging",
+   "minutes": 2,
+   "icon": "directions_walk",
+   "title": {
+    "en": "Moving helps your brain",
+    "ar": "الحركة تساعد دماغك"
+   },
+   "summary": {
+    "en": "Regular aerobic exercise is linked to a healthier memory system.",
+    "ar": "ترتبط التمارين الهوائية المنتظمة بنظام ذاكرة أكثر صحة."
+   },
+   "body": {
+    "en": "The hippocampus is a brain area that is important for forming new memories. In one well-known trial, older adults who walked briskly three times a week for a year had a slightly larger hippocampus than a group that only stretched, and their memory scores improved a little.\n\nMost studies were done with adults, and the effects on grades are still being studied, so we label this card as emerging evidence. What is clear is that regular activity is good for your health in many ways, and a short walk is also a good break between study sessions.",
+    "ar": "الحُصين منطقة في الدماغ مهمة لتكوين الذكريات الجديدة. في تجربة معروفة، كان لدى كبار السن الذين مشوا بخطى سريعة ثلاث مرات أسبوعيًا لمدة عام حُصين أكبر قليلًا من مجموعة اكتفت بتمارين الإطالة، وتحسّنت نتائج ذاكرتهم قليلًا.\n\nأُجريت معظم الدراسات على البالغين، وما زال أثرها على الدرجات الدراسية قيد البحث، لذلك صنّفنا هذه البطاقة كأدلة ناشئة. أما الواضح فهو أن النشاط المنتظم مفيد لصحتك بطرق كثيرة، وأن المشي القصير استراحة جيدة بين جلسات المذاكرة."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "Which brain area is important for forming new memories?",
+      "ar": "أي منطقة في الدماغ مهمة لتكوين الذكريات الجديدة؟"
+     },
+     "options": [
+      {
+       "en": "The hippocampus",
+       "ar": "الحُصين"
+      },
+      {
+       "en": "The spine",
+       "ar": "العمود الفقري"
+      },
+      {
+       "en": "The muscles",
+       "ar": "العضلات"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "The hippocampus helps turn experiences into memories.",
+      "ar": "يساعد الحُصين في تحويل التجارب إلى ذكريات."
+     }
+    },
+    {
+     "prompt": {
+      "en": "In the walking study, what did the stretching group do?",
+      "ar": "في دراسة المشي، ماذا فعلت مجموعة الإطالة؟"
+     },
+     "options": [
+      {
+       "en": "They ran marathons",
+       "ar": "ركضوا الماراثون"
+      },
+      {
+       "en": "They were a comparison group that did not walk",
+       "ar": "كانوا مجموعة مقارنة لم تمشِ"
+      },
+      {
+       "en": "They studied more",
+       "ar": "ذاكروا أكثر"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "Comparing with a stretching group shows the effect came from the walking.",
+      "ar": "المقارنة مع مجموعة الإطالة تُظهر أن الأثر جاء من المشي."
+     }
+    },
+    {
+     "prompt": {
+      "en": "Why is this card labelled emerging evidence?",
+      "ar": "لماذا صُنّفت هذه البطاقة كأدلة ناشئة؟"
+     },
+     "options": [
+      {
+       "en": "Because exercise is unhealthy",
+       "ar": "لأن التمرين غير صحي"
+      },
+      {
+       "en": "Because nobody has studied it",
+       "ar": "لأن أحدًا لم يدرسه"
+      },
+      {
+       "en": "Because effects on students' grades are still being studied",
+       "ar": "لأن أثره على درجات الطلاب ما زال قيد البحث"
+      }
+     ],
+     "answer": 2,
+     "explanation": {
+      "en": "The link is promising, but the evidence for grades is not settled yet.",
+      "ar": "الرابط واعد، لكن الأدلة على الدرجات لم تُحسم بعد."
+     }
+    }
+   ],
+   "action": {
+    "kind": "workout",
+    "minutes": 15,
+    "instructions": {
+     "en": "Take a 15-minute brisk walk, fast enough that you breathe harder but can still talk. Afterwards, write down three things you remember from your last study session.",
+     "ar": "امشِ 15 دقيقة بخطى سريعة، بحيث تتنفس أسرع لكن تستطيع الكلام. بعد ذلك، اكتب ثلاثة أشياء تتذكرها من آخر جلسة مذاكرة."
+    },
+    "gentle": {
+     "en": "Take a relaxed 10-minute walk at an easy pace, indoors or outside. Then write down three things you remember from your last study session.",
+     "ar": "امشِ 10 دقائق بوتيرة مريحة داخل المنزل أو خارجه. ثم اكتب ثلاثة أشياء تتذكرها من آخر جلسة مذاكرة."
+    },
+    "safety": {
+     "en": "Stop if you feel chest pain, dizziness or unusual shortness of breath.",
+     "ar": "توقّف إذا شعرت بألم في الصدر أو دوخة أو ضيق تنفس غير معتاد."
+    }
+   },
+   "reflection": {
+    "en": "How did you feel after the walk, and was it easy to recall your notes?",
+    "ar": "كيف شعرت بعد المشي، وهل كان من السهل تذكّر ملاحظاتك؟"
+   },
+   "sources": [
+    {
+     "title": "Erickson et al. (2011), Exercise training increases size of hippocampus and improves memory",
+     "url": "https://doi.org/10.1073/pnas.1015950108"
+    },
+    {
+     "title": "WHO guidelines on physical activity (2020)",
+     "url": "https://www.who.int/publications/i/item/9789240015128"
+    }
+   ]
+  },
+  {
+   "id": "protein",
+   "topic": "health",
+   "attribute": "strength",
+   "evidence": "established",
+   "minutes": 2,
+   "icon": "restaurant",
+   "title": {
+    "en": "Protein and training",
+    "ar": "البروتين والتمرين"
+   },
+   "summary": {
+    "en": "Muscles need building blocks. Regular meals with protein usually cover it.",
+    "ar": "تحتاج العضلات إلى مواد بناء، والوجبات المنتظمة الغنية بالبروتين تكفي عادةً."
+   },
+   "body": {
+    "en": "When you train, your body repairs and builds muscle using protein from food. A large review found that, for healthy adults doing strength training, extra protein helped muscle gains a little, with little added benefit above about 1.6 grams per kilogram of body weight per day.\n\nYou do not need supplements to get enough. Eggs, dairy, beans, lentils, fish, chicken and nuts are all good sources, and spreading them over your meals is a simple habit.\n\nThis card is general information, not medical advice. If you have a medical condition, especially kidney disease, or special dietary needs, ask a doctor or dietitian.",
+    "ar": "عندما تتمرن، يُصلح جسمك العضلات ويبنيها باستخدام البروتين من الطعام. وجدت مراجعة كبيرة أن البروتين الإضافي ساعد البالغين الأصحاء الذين يمارسون تمارين القوة على زيادة العضلات قليلًا، مع فائدة إضافية ضئيلة فوق نحو 1.6 غرام لكل كيلوغرام من وزن الجسم يوميًا.\n\nلا تحتاج إلى مكملات للحصول على ما يكفي. البيض والألبان والفاصوليا والعدس والسمك والدجاج والمكسرات كلها مصادر جيدة، وتوزيعها على وجباتك عادة بسيطة.\n\nهذه البطاقة معلومات عامة وليست نصيحة طبية. إذا كانت لديك حالة صحية، وخاصة أمراض الكلى، أو احتياجات غذائية خاصة، فاستشر طبيبًا أو أخصائي تغذية."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "What does the body use protein for after training?",
+      "ar": "فيمَ يستخدم الجسم البروتين بعد التمرين؟"
+     },
+     "options": [
+      {
+       "en": "To repair and build muscle",
+       "ar": "لإصلاح العضلات وبنائها"
+      },
+      {
+       "en": "To store water",
+       "ar": "لتخزين الماء"
+      },
+      {
+       "en": "To make bones lighter",
+       "ar": "لجعل العظام أخف"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "Protein provides the building blocks for muscle repair.",
+      "ar": "يوفّر البروتين مواد البناء لإصلاح العضلات."
+     }
+    },
+    {
+     "prompt": {
+      "en": "Do you need supplements to get enough protein?",
+      "ar": "هل تحتاج إلى مكملات للحصول على ما يكفي من البروتين؟"
+     },
+     "options": [
+      {
+       "en": "Yes, always",
+       "ar": "نعم، دائمًا"
+      },
+      {
+       "en": "No, regular foods can provide enough",
+       "ar": "لا، الأطعمة العادية يمكن أن توفّر ما يكفي"
+      },
+      {
+       "en": "Only on rest days",
+       "ar": "فقط في أيام الراحة"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "Eggs, dairy, legumes, fish, meat and nuts can cover most needs.",
+      "ar": "البيض والألبان والبقوليات والسمك واللحوم والمكسرات تكفي معظم الاحتياجات."
+     }
+    },
+    {
+     "prompt": {
+      "en": "Who should ask a professional before changing protein intake?",
+      "ar": "من يجب أن يستشير مختصًا قبل تغيير كمية البروتين؟"
+     },
+     "options": [
+      {
+       "en": "Nobody",
+       "ar": "لا أحد"
+      },
+      {
+       "en": "Only athletes",
+       "ar": "الرياضيون فقط"
+      },
+      {
+       "en": "People with a medical condition such as kidney disease",
+       "ar": "المصابون بحالة صحية مثل أمراض الكلى"
+      }
+     ],
+     "answer": 2,
+     "explanation": {
+      "en": "Medical conditions can change what is safe, so ask a doctor or dietitian.",
+      "ar": "الحالات الصحية قد تغيّر ما هو آمن، فاستشر طبيبًا أو أخصائي تغذية."
+     }
+    }
+   ],
+   "action": {
+    "kind": "experiment",
+    "minutes": 5,
+    "instructions": {
+     "en": "Today, look at each meal you eat and note whether it has a protein source (for example eggs, yogurt, beans, lentils, fish or chicken). No counting or weighing needed. Just notice which meals had one.",
+     "ar": "اليوم، انظر إلى كل وجبة تتناولها ولاحظ إن كانت تحتوي على مصدر للبروتين (مثل البيض أو الزبادي أو الفاصوليا أو العدس أو السمك أو الدجاج). لا حاجة للعدّ أو الوزن، فقط لاحظ أي الوجبات احتوت عليه."
+    },
+    "gentle": null,
+    "safety": null
+   },
+   "reflection": {
+    "en": "Which meals had a protein source, and is there one easy change you could make?",
+    "ar": "أي الوجبات احتوت على مصدر للبروتين، وهل هناك تغيير سهل يمكنك فعله؟"
+   },
+   "sources": [
+    {
+     "title": "Morton et al. (2018), Protein supplementation and resistance training: meta-analysis",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28698222/"
+    }
+   ]
+  },
+  {
+   "id": "habits",
+   "topic": "mind",
+   "attribute": "discipline",
+   "evidence": "established",
+   "minutes": 2,
+   "icon": "repeat",
+   "title": {
+    "en": "Habits take time",
+    "ar": "العادات تحتاج وقتًا"
+   },
+   "summary": {
+    "en": "A new habit grows with repetition in the same situation. Missing a day is fine.",
+    "ar": "تنمو العادة الجديدة بالتكرار في الموقف نفسه، وتفويت يوم لا بأس به."
+   },
+   "body": {
+    "en": "In a study where people chose a new daily habit, such as drinking water after breakfast, it took on average about 66 days for the habit to feel automatic. The range was huge: from about 18 days to more than 200, depending on the person and the habit.\n\nTwo findings are useful. First, doing the habit in the same situation every time (after breakfast, after brushing your teeth) helps it become automatic. Second, missing one day did not really hurt progress.\n\nSo do not expect a habit in a week, and do not quit after one bad day.",
+    "ar": "في دراسة اختار فيها المشاركون عادة يومية جديدة، مثل شرب الماء بعد الفطور، استغرق الأمر في المتوسط نحو 66 يومًا حتى أصبحت العادة تلقائية. وكان المدى واسعًا جدًا: من نحو 18 يومًا إلى أكثر من 200 يوم، حسب الشخص والعادة.\n\nهناك نتيجتان مفيدتان. أولًا، القيام بالعادة في الموقف نفسه كل مرة (بعد الفطور، بعد تنظيف الأسنان) يساعد على أن تصبح تلقائية. ثانيًا، تفويت يوم واحد لم يضر التقدم فعليًا.\n\nلذلك لا تتوقع عادة جديدة خلال أسبوع، ولا تستسلم بعد يوم سيئ واحد."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "About how long did habits take to feel automatic on average?",
+      "ar": "كم استغرقت العادات في المتوسط حتى تصبح تلقائية تقريبًا؟"
+     },
+     "options": [
+      {
+       "en": "7 days",
+       "ar": "7 أيام"
+      },
+      {
+       "en": "21 days exactly",
+       "ar": "21 يومًا بالضبط"
+      },
+      {
+       "en": "About 66 days, with a wide range",
+       "ar": "نحو 66 يومًا، مع مدى واسع"
+      }
+     ],
+     "answer": 2,
+     "explanation": {
+      "en": "The average was about 66 days, but it varied from about 18 to over 200.",
+      "ar": "كان المتوسط نحو 66 يومًا، لكنه تراوح بين 18 وأكثر من 200 يوم."
+     }
+    },
+    {
+     "prompt": {
+      "en": "What helps a habit become automatic?",
+      "ar": "ما الذي يساعد العادة على أن تصبح تلقائية؟"
+     },
+     "options": [
+      {
+       "en": "Doing it in the same situation each time",
+       "ar": "القيام بها في الموقف نفسه كل مرة"
+      },
+      {
+       "en": "Doing it at random times",
+       "ar": "القيام بها في أوقات عشوائية"
+      },
+      {
+       "en": "Doing it only when motivated",
+       "ar": "القيام بها فقط عند الشعور بالحماس"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "A stable cue, like after breakfast, links the habit to the situation.",
+      "ar": "الإشارة الثابتة، مثل بعد الفطور، تربط العادة بالموقف."
+     }
+    },
+    {
+     "prompt": {
+      "en": "What happened when people missed one day?",
+      "ar": "ماذا حدث عندما فوّت المشاركون يومًا واحدًا؟"
+     },
+     "options": [
+      {
+       "en": "They had to start over",
+       "ar": "اضطروا للبدء من جديد"
+      },
+      {
+       "en": "It did not really hurt their progress",
+       "ar": "لم يضر تقدمهم فعليًا"
+      },
+      {
+       "en": "The habit disappeared",
+       "ar": "اختفت العادة"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "One missed day is normal. What matters is getting back to it.",
+      "ar": "تفويت يوم واحد أمر طبيعي، والمهم هو العودة."
+     }
+    }
+   ],
+   "action": {
+    "kind": "reflection",
+    "minutes": 5,
+    "instructions": {
+     "en": "Choose one small habit you want (for example 10 minutes of review). Pick a fixed moment in your day that already happens, like after lunch. Write: \"After ___, I will ___.\" Do it today.",
+     "ar": "اختر عادة صغيرة تريدها (مثل 10 دقائق من المراجعة). اختر لحظة ثابتة في يومك تحدث بالفعل، مثل بعد الغداء. اكتب: «بعد ___، سأقوم بـ ___». ونفّذها اليوم."
+    },
+    "gentle": null,
+    "safety": null
+   },
+   "reflection": {
+    "en": "Which habit and which moment did you choose, and why that moment?",
+    "ar": "أي عادة وأي لحظة اخترت، ولماذا تلك اللحظة؟"
+   },
+   "sources": [
+    {
+     "title": "Lally et al. (2010), How are habits formed: modelling habit formation in the real world",
+     "url": "https://doi.org/10.1002/ejsp.674"
+    }
+   ]
+  },
+  {
+   "id": "if_then",
+   "topic": "mind",
+   "attribute": "discipline",
+   "evidence": "established",
+   "minutes": 2,
+   "icon": "flag",
+   "title": {
+    "en": "If-then plans",
+    "ar": "خطط «إذا... فإن»"
+   },
+   "summary": {
+    "en": "Deciding when and where you will act makes you more likely to do it.",
+    "ar": "تحديد متى وأين ستتصرف يجعلك أكثر ميلًا للقيام بذلك."
+   },
+   "body": {
+    "en": "Goals like \"study more\" often fail because the moment to act never clearly arrives. An implementation intention, or if-then plan, fixes that: \"If it is 5 pm and I am home, then I open my maths book for 25 minutes.\"\n\nA review of many studies found that people who made if-then plans reached their goals more often than people who only set the goal. The plan links a clear situation to a clear action, so the decision is already made when the moment comes.\n\nYou can also plan for obstacles: \"If my phone buzzes while I study, then I put it in another room.\"",
+    "ar": "تفشل أهداف مثل «سأذاكر أكثر» غالبًا لأن لحظة التنفيذ لا تأتي بوضوح أبدًا. نية التنفيذ، أو خطة «إذا... فإن»، تحل هذه المشكلة: «إذا كانت الساعة الخامسة وأنا في البيت، فإنني أفتح كتاب الرياضيات لمدة 25 دقيقة».\n\nوجدت مراجعة لعدد كبير من الدراسات أن من وضعوا خطط «إذا... فإن» حققوا أهدافهم أكثر ممن اكتفوا بتحديد الهدف. الخطة تربط موقفًا واضحًا بفعل واضح، فيكون القرار متخذًا مسبقًا عندما تأتي اللحظة.\n\nيمكنك أيضًا التخطيط للعقبات: «إذا رنّ هاتفي أثناء المذاكرة، فإنني أضعه في غرفة أخرى»."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "Which is an if-then plan?",
+      "ar": "أي مما يلي خطة «إذا... فإن»؟"
+     },
+     "options": [
+      {
+       "en": "I want to study more",
+       "ar": "أريد أن أذاكر أكثر"
+      },
+      {
+       "en": "If it is 5 pm and I am home, then I study maths for 25 minutes",
+       "ar": "إذا كانت الساعة الخامسة وأنا في البيت، فإنني أذاكر الرياضيات 25 دقيقة"
+      },
+      {
+       "en": "Studying is important",
+       "ar": "المذاكرة مهمة"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "It names a clear situation and a clear action.",
+      "ar": "إنها تحدد موقفًا واضحًا وفعلًا واضحًا."
+     }
+    },
+    {
+     "prompt": {
+      "en": "Why do if-then plans help?",
+      "ar": "لماذا تساعد خطط «إذا... فإن»؟"
+     },
+     "options": [
+      {
+       "en": "The decision is already made when the moment comes",
+       "ar": "لأن القرار متخذ مسبقًا عندما تأتي اللحظة"
+      },
+      {
+       "en": "They make tasks shorter",
+       "ar": "لأنها تجعل المهام أقصر"
+      },
+      {
+       "en": "They replace the need to act",
+       "ar": "لأنها تُغني عن الفعل"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "You do not have to decide again; the situation triggers the action.",
+      "ar": "لا تحتاج إلى القرار من جديد؛ الموقف يطلق الفعل."
+     }
+    },
+    {
+     "prompt": {
+      "en": "How can you use if-then plans for obstacles?",
+      "ar": "كيف تستخدم خطط «إذا... فإن» مع العقبات؟"
+     },
+     "options": [
+      {
+       "en": "Ignore obstacles",
+       "ar": "تجاهل العقبات"
+      },
+      {
+       "en": "Wait until the obstacle is gone",
+       "ar": "انتظر حتى تزول العقبة"
+      },
+      {
+       "en": "Plan a response: if the phone buzzes, then I move it away",
+       "ar": "خطّط لردّ: إذا رنّ الهاتف، فإنني أبعده"
+      }
+     ],
+     "answer": 2,
+     "explanation": {
+      "en": "Planning the response in advance helps you stay on track.",
+      "ar": "التخطيط للرد مسبقًا يساعدك على الاستمرار."
+     }
+    }
+   ],
+   "action": {
+    "kind": "reflection",
+    "minutes": 5,
+    "instructions": {
+     "en": "Write two if-then plans for tomorrow: one for when and where you will study, and one for your most likely distraction. Use the form \"If ___, then I will ___.\"",
+     "ar": "اكتب خطتين من نوع «إذا... فإن» للغد: واحدة لموعد ومكان مذاكرتك، وأخرى لأكثر ما يُشتتك. استخدم الصيغة: «إذا ___، فإنني سأ___»."
+    },
+    "gentle": null,
+    "safety": null
+   },
+   "reflection": {
+    "en": "Write your two plans here. Which one do you think will be harder to keep?",
+    "ar": "اكتب خطتيك هنا. أيهما تعتقد أنها ستكون أصعب في الالتزام؟"
+   },
+   "sources": [
+    {
+     "title": "Gollwitzer & Sheeran (2006), Implementation intentions and goal achievement: a meta-analysis",
+     "url": "https://doi.org/10.1016/S0065-2601(06)38002-1"
+    }
+   ]
   }
  ]
 }

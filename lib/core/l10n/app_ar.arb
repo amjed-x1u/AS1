@@ -254,5 +254,10 @@
   "cautionSwitch": "التمرين بحذر",
   "cautionSwitchBody": "فعّل هذا إذا أخبرك طبيب بالحد من التمارين، أو إذا شعرت بألم في الصدر أو إغماء أو دوخة عند النشاط. ستحصل على الخطط اللطيفة فقط.",
   "profileSaved": "تم حفظ الملف الشخصي",
-  "questBonus": "+{xp} نقطة خبرة · {attribute}"
+  "questBonus": "+{xp} نقطة خبرة · {attribute}",
+  "topicAll": "الكل",
+  "topicLearning": "التعلّم",
+  "topicBody": "الجسم",
+  "topicHealth": "الصحة",
+  "topicMind": "العقل"
 }

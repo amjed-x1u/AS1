@@ -1624,6 +1624,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'+{xp} XP · {attribute}'**
   String questBonus(int xp, String attribute);
+
+  /// No description provided for @topicAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get topicAll;
+
+  /// No description provided for @topicLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get topicLearning;
+
+  /// No description provided for @topicBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Body'**
+  String get topicBody;
+
+  /// No description provided for @topicHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get topicHealth;
+
+  /// No description provided for @topicMind.
+  ///
+  /// In en, this message translates to:
+  /// **'Mind'**
+  String get topicMind;
 }
 
 class _AppLocalizationsDelegate

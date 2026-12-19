@@ -13,6 +13,8 @@ import 'package:student_system/features/knowledge/application/review_controller.
 import 'package:student_system/features/knowledge/data/knowledge_repository.dart';
 import 'package:student_system/features/knowledge/domain/card_progress.dart';
 import 'package:student_system/features/knowledge/domain/knowledge_card.dart';
+import 'package:student_system/features/knowledge/presentation/knowledge_widgets.dart';
+import 'package:student_system/features/progression/domain/xp_rules.dart';
 import 'package:student_system/features/progression/data/xp_repository.dart';
 
 import 'helpers.dart';
@@ -30,8 +32,8 @@ void main() {
 
   group('content', () {
     test('every card is complete in English and Arabic', () {
-      expect(cards, hasLength(6));
-      expect(cards.map((c) => c.id).toSet(), hasLength(6));
+      expect(cards, hasLength(12));
+      expect(cards.map((c) => c.id).toSet(), hasLength(12));
       for (final c in cards) {
         for (final text in [c.title, c.summary, c.body, c.reflection]) {
           expect(text.values.keys, containsAll(['en', 'ar']), reason: c.id);
@@ -44,6 +46,11 @@ void main() {
           }
         }
         expect(c.sources, isNotEmpty, reason: c.id);
+        expect(['learning', 'body', 'health', 'mind'], contains(c.topic));
+        // Every icon name has a real icon, not the fallback.
+        expect(c.iconData, isNot(Icons.lightbulb_outline), reason: c.id);
+        // Consistency comes from active days only, so cards never train it.
+        expect(c.attribute, isNot(Attribute.consistency), reason: c.id);
       }
     });
 
@@ -257,6 +264,11 @@ void main() {
         await settle(tester);
         expect(find.text('New'), findsWidgets);
 
+        // The topic filter narrows the library.
+        await tapText(tester, 'Mind');
+        expect(find.text('If-then plans'), findsOneWidget);
+        expect(find.text('How muscles get stronger'), findsNothing);
+        await tapText(tester, 'All');
         await tapText(tester, 'How muscles get stronger');
         expect(find.text('Well established'), findsOneWidget);
         await tapText(tester, 'I read it, check my understanding');

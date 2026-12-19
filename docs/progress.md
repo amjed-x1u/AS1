@@ -242,3 +242,16 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   Today, Progress and the workout screens checked in Arabic in Chrome.
 - **Still to do:** a short test with real users (the plan's M9 user test)
   needs you.
+
+## More Knowledge Cards (after M9)
+
+- **Built:** 6 new bilingual cards, 12 in total: mixing your practice
+  (interleaving), explaining to yourself, moving helps your brain (emerging
+  evidence, gentle version and safety note), protein and training (food
+  first, ask a professional with a medical condition), habits take time, and
+  if-then plans. Learn now has topic filters: All, Learning, Body, Health,
+  Mind.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (83 tests pass):
+  every card complete in both languages, every icon mapped, a known topic,
+  no card trains Consistency (it comes from active days), and the topic
+  filter on screen. Web build checked in Arabic.
