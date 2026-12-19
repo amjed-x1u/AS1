@@ -333,6 +333,56 @@ void main() {
     expect(find.textContaining('Done today'), findsNothing);
   });
 
+  testWidgets('past workouts list plans, sets, effort and notes', (
+    tester,
+  ) async {
+    addTearDown(rootBundle.clear);
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+    final clock = FakeClock(DateTime(2026, 12, 19, 17));
+    final db = memoryDatabase();
+    addTearDown(db.close);
+    await tester.runAsync(() async {
+      final repo = DriftWorkoutRepository(db);
+      await repo.save(
+        templateId: 'beginner_cardio',
+        startedAt: DateTime(2026, 12, 15, 18),
+        endedAt: DateTime(2026, 12, 15, 18, 15),
+        setsDone: 8,
+        setsPlanned: 8,
+        effort: 6,
+        notes: 'Felt easier than last week',
+      );
+      await repo.save(
+        templateId: 'study_break',
+        startedAt: DateTime(2026, 12, 18, 11),
+        endedAt: DateTime(2026, 12, 18, 11, 5),
+        setsDone: 2,
+        setsPlanned: 5,
+      );
+    });
+    await pumpApp(tester, db: db, withProfile: true, clock: clock.call);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Train'),
+      ),
+    );
+    await settle(tester);
+
+    await tester.tap(find.byTooltip('Past workouts'));
+    await settle(tester);
+    expect(find.text('Felt easier than last week'), findsOneWidget);
+    expect(find.text('8 of 8 sets · Effort: 6 of 10'), findsOneWidget);
+    expect(find.text('2 of 5 sets'), findsOneWidget);
+    // Newest first.
+    expect(
+      tester.getTopLeft(find.text('Study break moves')).dy,
+      lessThan(tester.getTopLeft(find.text('Beginner cardio')).dy),
+    );
+  });
+
   testWidgets('filters narrow the list of plans on Train', (tester) async {
     // The asset cache keeps a load from this test's fake clock zone, which
     // the next test could not finish waiting for.

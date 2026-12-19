@@ -1355,4 +1355,16 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pastWorkouts => 'التمارين السابقة';
+
+  @override
+  String get pastWorkoutsEmpty =>
+      'لا توجد تمارين بعد. ستظهر هنا التمارين المنتهية ومستوى جهدك وملاحظاتك.';
+
+  @override
+  String workoutSetsDone(int done, int planned) {
+    return '$done من $planned مجموعات';
+  }
 }

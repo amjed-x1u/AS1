@@ -816,5 +816,18 @@
         "type": "int"
       }
     }
+  },
+  "pastWorkouts": "Past workouts",
+  "pastWorkoutsEmpty": "No workouts yet. Finished workouts, your effort and notes will show here.",
+  "workoutSetsDone": "{done} of {planned} sets",
+  "@workoutSetsDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
   }
 }

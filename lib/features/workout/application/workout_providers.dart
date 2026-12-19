@@ -57,3 +57,8 @@ final planLastDoneProvider = StreamProvider<Map<String, DateTime>>((ref) {
       )
       .map(lastDoneByPlan);
 });
+
+/// The latest workouts, newest first, for the "Past workouts" page.
+final recentWorkoutsProvider = StreamProvider.autoDispose<List<WorkoutSession>>(
+  (ref) => ref.watch(workoutRepositoryProvider).watchRecent(),
+);

@@ -89,6 +89,11 @@ class _TrainScreenState extends ConsumerState<TrainScreen> {
                       ],
                     ),
                   ),
+                  IconButton(
+                    tooltip: l10n.pastWorkouts,
+                    icon: const Icon(Icons.history),
+                    onPressed: () => context.push(AppRoutes.workoutHistory),
+                  ),
                 ],
               ),
             ),

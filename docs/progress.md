@@ -516,3 +516,14 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   (after saving and on the break screen) now always open the Study tab.
 - **Tested:** a new widget test failed before the fix and passes after it;
   `flutter test` (125 tests pass).
+
+## Past workouts (after M9)
+
+- **Built:** a history button on the Train tab's week card opens "Past
+  workouts": the latest 100 workouts, newest first, with the plan, date
+  and time, sets done of planned, the 1 to 10 effort and any notes. A
+  tick marks workouts that counted (at least half the sets).
+- **Tested:** `flutter analyze` (no issues), `flutter test` (126 tests
+  pass): a widget test with two saved workouts checks notes, sets, effort
+  and newest-first order. Checked in the Arabic web build: the button and
+  the empty page.
