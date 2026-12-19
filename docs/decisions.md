@@ -190,3 +190,11 @@ themselves is the safest fix. Copying text needs no new package and works
 on web, Android and iOS. Saving a file would need a package per platform.
 The backup has the raw rows of every table plus the schema version, so
 older backups can always be restored into newer versions.
+
+## 36. Weekly goals use the last 7 days and give no XP (after M9)
+A rolling 7 days avoids choosing a first day of the week (Saturday, Sunday
+or Monday differ by country) and matches check-ins and habits. Goals give
+no XP, so setting easy goals cannot farm points. Workouts count only when
+they earned XP, so tapping through a plan does not meet the goal.
+In Arabic, numbers are joined with "من" ("of"), because "0 / 150" shows as
+"150 / 0" in right-to-left text.

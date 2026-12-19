@@ -1204,4 +1204,39 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get backupCopyFailed =>
       'لم ينجح النسخ هنا. حاول مرة أخرى، أو استخدم متصفحًا آخر.';
+
+  @override
+  String get goalsTitle => 'أهداف الأسبوع';
+
+  @override
+  String get goalsWindow => 'آخر 7 أيام';
+
+  @override
+  String goalsMet(int met, int total) {
+    return 'تحقق $met من $total';
+  }
+
+  @override
+  String get goalsEdit => 'عدّل الأهداف';
+
+  @override
+  String get goalFocus => 'دقائق التركيز';
+
+  @override
+  String get goalWorkouts => 'التمارين';
+
+  @override
+  String get goalActiveDays => 'الأيام النشطة';
+
+  @override
+  String goalValue(int done, int goal) {
+    return '$done من $goal';
+  }
+
+  @override
+  String get goalNone => 'بلا هدف';
+
+  @override
+  String get goalsNote =>
+      'الأهداف تساعدك على التخطيط. لا تمنح نقاط خبرة، ولا يكلّفك تفويت أحدها شيئًا.';
 }

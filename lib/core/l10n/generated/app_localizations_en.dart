@@ -1203,4 +1203,39 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get backupCopyFailed =>
       'Copying did not work here. Try again, or use another browser.';
+
+  @override
+  String get goalsTitle => 'Weekly goals';
+
+  @override
+  String get goalsWindow => 'Last 7 days';
+
+  @override
+  String goalsMet(int met, int total) {
+    return '$met of $total met';
+  }
+
+  @override
+  String get goalsEdit => 'Edit goals';
+
+  @override
+  String get goalFocus => 'Focus minutes';
+
+  @override
+  String get goalWorkouts => 'Workouts';
+
+  @override
+  String get goalActiveDays => 'Active days';
+
+  @override
+  String goalValue(int done, int goal) {
+    return '$done / $goal';
+  }
+
+  @override
+  String get goalNone => 'No goal';
+
+  @override
+  String get goalsNote =>
+      'Goals help you plan. They give no XP, and missing one costs nothing.';
 }
