@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:student_system/app/app.dart';
 import 'package:student_system/core/database/app_database.dart';
 import 'package:student_system/core/database/database_provider.dart';
+import 'package:student_system/core/time/clock.dart';
 import 'package:student_system/features/onboarding/data/profile_repository.dart';
 import 'package:student_system/features/onboarding/domain/user_profile.dart';
 
@@ -29,6 +30,7 @@ Future<AppDatabase> pumpApp(
   WidgetTester tester, {
   AppDatabase? db,
   bool withProfile = false,
+  DateTime Function()? clock,
 }) async {
   final database = db ?? memoryDatabase();
   if (withProfile) {
@@ -38,7 +40,10 @@ Future<AppDatabase> pumpApp(
   }
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [appDatabaseProvider.overrideWithValue(database)],
+      overrides: [
+        appDatabaseProvider.overrideWithValue(database),
+        if (clock != null) clockProvider.overrideWithValue(clock),
+      ],
       child: const StudentSystemApp(),
     ),
   );
@@ -63,4 +68,15 @@ Future<void> tapText(WidgetTester tester, String text) async {
   await tester.ensureVisible(find.text(text).last);
   await tester.tap(find.text(text).last);
   await settle(tester);
+}
+
+/// A clock that only moves when a test says so.
+class FakeClock {
+  FakeClock(this.now);
+
+  DateTime now;
+
+  DateTime call() => now;
+
+  void advance(Duration d) => now = now.add(d);
 }

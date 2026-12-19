@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/time/clock.dart';
 import '../data/xp_repository.dart';
 import '../domain/progression.dart';
 import '../domain/xp_rules.dart';
@@ -48,7 +49,10 @@ class ProgressionService {
 }
 
 final progressionServiceProvider = Provider<ProgressionService>(
-  (ref) => ProgressionService(ref.watch(xpRepositoryProvider)),
+  (ref) => ProgressionService(
+    ref.watch(xpRepositoryProvider),
+    clock: ref.watch(clockProvider),
+  ),
 );
 
 /// Level, attributes and active days, updated live whenever XP is awarded.

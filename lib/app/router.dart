@@ -11,6 +11,7 @@ import '../features/onboarding/presentation/safety_check_screen.dart';
 import '../features/onboarding/presentation/welcome_screen.dart';
 import '../features/progress/presentation/progress_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
+import '../features/study/presentation/focus_screen.dart';
 import '../features/study/presentation/study_screen.dart';
 import '../features/workout/presentation/train_screen.dart';
 
@@ -25,6 +26,7 @@ abstract final class AppRoutes {
   static const train = '/train';
   static const progress = '/progress';
   static const settings = '/settings';
+  static String focus(int subjectId) => '/focus/$subjectId';
 }
 
 /// The app's router.
@@ -71,6 +73,13 @@ final routerProvider = Provider<GoRouter>((ref) {
           _branch(AppRoutes.train, const TrainScreen()),
           _branch(AppRoutes.progress, const ProgressScreen()),
         ],
+      ),
+      // A focus session covers the whole screen, without the tab bar.
+      GoRoute(
+        path: '/focus/:subjectId',
+        builder: (context, state) => FocusScreen(
+          subjectId: int.parse(state.pathParameters['subjectId']!),
+        ),
       ),
       // Settings opens on top of the tabs, with a back button.
       GoRoute(

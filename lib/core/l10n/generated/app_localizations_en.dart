@@ -299,4 +299,146 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get xpHow3 => 'Rest days never remove XP or attribute points.';
+
+  @override
+  String studyTodayMinutes(int minutes) {
+    return '$minutes min focused today';
+  }
+
+  @override
+  String studyTodaySessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions',
+      one: '1 session',
+      zero: 'No sessions yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get subjectsTitle => 'Your subjects';
+
+  @override
+  String get addSubject => 'Add subject';
+
+  @override
+  String get editSubject => 'Edit subject';
+
+  @override
+  String get subjectNameLabel => 'Subject name';
+
+  @override
+  String get subjectColorLabel => 'Color';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get noSubjects =>
+      'Add your first subject, then tap it to start a focus session.';
+
+  @override
+  String get tapToFocus => 'Tap to start a focus session';
+
+  @override
+  String get focusLengthTitle => 'How long will you focus?';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get focusTip =>
+      'Put your phone out of reach and choose one task before you start.';
+
+  @override
+  String get start => 'Start';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get resume => 'Resume';
+
+  @override
+  String get finishEarly => 'Finish now';
+
+  @override
+  String get cancelSession => 'Cancel session';
+
+  @override
+  String get cancelSessionTitle => 'Cancel this session?';
+
+  @override
+  String get cancelSessionBody => 'Your time so far will not be saved.';
+
+  @override
+  String get keepGoing => 'Keep going';
+
+  @override
+  String get pausedLabel => 'Paused';
+
+  @override
+  String get checkoutTitle => 'What do you remember?';
+
+  @override
+  String checkoutFocused(int minutes) {
+    return 'You focused for $minutes min.';
+  }
+
+  @override
+  String get recallPrompt =>
+      'Without looking at your notes, write 3 things you remember from this session.';
+
+  @override
+  String get recallWhy =>
+      'Recalling from memory (retrieval practice) helps you remember longer than rereading. This is well established by research.';
+
+  @override
+  String get ratingPrompt => 'How well did you understand today\'s work?';
+
+  @override
+  String get ratingLow => 'Not yet';
+
+  @override
+  String get ratingHigh => 'Very well';
+
+  @override
+  String get saveSession => 'Save session';
+
+  @override
+  String get doneTitle => 'Session saved';
+
+  @override
+  String xpGained(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String xpFocusLine(int xp) {
+    return 'Focus: +$xp XP';
+  }
+
+  @override
+  String xpSelfTestLine(int xp) {
+    return 'Self-test: +$xp XP';
+  }
+
+  @override
+  String get xpTooShort =>
+      'Sessions shorter than 10 minutes are saved but do not earn XP.';
+
+  @override
+  String get xpDailyLimit =>
+      'You reached today\'s limit of 4 rewarded focus sessions. Rest is part of learning too.';
+
+  @override
+  String get xpNoSelfTest =>
+      'Write at least 10 characters next time to earn self-test XP.';
+
+  @override
+  String get backToStudy => 'Back to Study';
 }

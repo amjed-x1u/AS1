@@ -1,24 +1,109 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/widgets/coming_soon_view.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/tab_page.dart';
+import '../application/study_providers.dart';
+import '../domain/study.dart';
+import 'subject_editor.dart';
 
-/// The Study tab. Milestone 4 adds subjects, the focus timer and self-tests.
-class StudyScreen extends StatelessWidget {
+/// The Study tab: today's focus time and the user's subjects.
+///
+/// Tapping a subject opens a focus session for it.
+class StudyScreen extends ConsumerWidget {
   const StudyScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final subjects = ref.watch(subjectsProvider).value ?? const <Subject>[];
+    final today = ref.watch(todaySessionsProvider).value ?? const [];
+    final minutes = today.fold(0, (sum, s) => sum + s.focusedMinutes);
+
     return TabPage(
       title: l10n.tabStudy,
-      body: ComingSoonView(
-        icon: Icons.timer_outlined,
-        accent: AppColors.study,
-        description: l10n.studyDescription,
-        milestone: 4,
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => showSubjectEditor(context),
+        icon: const Icon(Icons.add),
+        label: Text(l10n.addSubject),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.md,
+          AppSpacing.md,
+          AppSpacing.md,
+          96, // room for the add button
+        ),
+        children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: Row(
+                children: [
+                  const Icon(Icons.timer_outlined, color: AppColors.study),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.studyTodayMinutes(minutes),
+                          style: text.titleMedium,
+                        ),
+                        Text(
+                          l10n.studyTodaySessions(today.length),
+                          style: text.bodyMedium,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          Text(l10n.subjectsTitle, style: text.titleMedium),
+          const SizedBox(height: AppSpacing.sm),
+          if (subjects.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
+              child: Text(
+                l10n.noSubjects,
+                textAlign: TextAlign.center,
+                style: text.bodyMedium,
+              ),
+            ),
+          for (final subject in subjects)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: Card(
+                child: ListTile(
+                  contentPadding: const EdgeInsetsDirectional.only(
+                    start: AppSpacing.md,
+                    end: AppSpacing.xs,
+                  ),
+                  leading: CircleAvatar(
+                    radius: 8,
+                    backgroundColor: AppColors.subject(subject.colorIndex),
+                  ),
+                  title: Text(subject.name),
+                  subtitle: Text(l10n.tapToFocus),
+                  trailing: IconButton(
+                    tooltip: l10n.editSubject,
+                    icon: const Icon(Icons.edit_outlined),
+                    onPressed: () =>
+                        showSubjectEditor(context, subject: subject),
+                  ),
+                  onTap: () => context.push(AppRoutes.focus(subject.id)),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

@@ -6,10 +6,10 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
 | --- | --- |
 | M0 Tools and repository | Done (Flutter 3.50.3 on your PC, repo amjed-x1u/as1) |
 | M1 App skeleton | Done (2026-12-18) |
-| M2 Onboarding and local storage | Done (2026-12-19), in review |
-| M3 XP and levels engine | Done (2026-12-19), in review |
-| M4 Study and focus timer | Next |
-| M5 Knowledge-to-Action | Not started |
+| M2 Onboarding and local storage | Done (2026-12-19) |
+| M3 XP and levels engine | Done (2026-12-19) |
+| M4 Study and focus timer | Done (2026-12-19), in review |
+| M5 Knowledge-to-Action | Next |
 | M6 Workouts | Not started |
 | M7 Quests and dashboard | Not started |
 | M8 Progress and settings | Not started |
@@ -87,3 +87,31 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   connect study, Knowledge Cards and workouts to `ProgressionService`. Ranks
   and achievements come later.
 - **Next:** M4, subjects, the focus timer and self-tests.
+
+## M4 Study tab: subjects, focus timer, self-test
+
+- **Objective:** the first feature that earns XP. Study with a focus timer,
+  then practise recall, the best-supported study technique.
+- **Built:**
+    - Tables `subjects` and `study_sessions` (schema version 3, with
+      migration; foreign keys switched on).
+    - Study tab: today's focused minutes and sessions, subject list, add and
+      edit subjects (name and one of 6 colors).
+    - Focus session screen: choose 25 or 50 minutes, countdown ring, pause and
+      resume, finish early, cancel (asks first, saves nothing).
+    - Check-out: write what you remember without notes (retrieval practice),
+      rate understanding 1 to 5, save.
+    - XP: 1 per focused minute (at least 10, at most 50, 4 sessions a day) and
+      10 for a self-test of at least 10 characters on a session that counted.
+      The result screen explains when no XP was given and why.
+    - `clockProvider`: all features read the time from one place, so tests
+      can move time forward.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (45 tests pass):
+  pauses not counted, time capped at the planned length, XP for focus and
+  self-test, short sessions saved without XP, blank recall, daily limit, the
+  whole flow on screen with a fake clock, cancel asks first and saves nothing.
+  Web build clicked through in Chrome: add subject, timer, finish, check-out,
+  result.
+- **Known limitations:** the timer only runs while the app is open (no
+  background timer or notification yet); subjects cannot be deleted yet.
+- **Next:** M5, Knowledge Cards and the Knowledge-to-Action flow.

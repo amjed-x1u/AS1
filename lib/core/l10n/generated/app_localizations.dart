@@ -604,6 +604,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rest days never remove XP or attribute points.'**
   String get xpHow3;
+
+  /// No description provided for @studyTodayMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min focused today'**
+  String studyTodayMinutes(int minutes);
+
+  /// No description provided for @studyTodaySessions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No sessions yet} =1{1 session} other{{count} sessions}}'**
+  String studyTodaySessions(int count);
+
+  /// No description provided for @subjectsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your subjects'**
+  String get subjectsTitle;
+
+  /// No description provided for @addSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Add subject'**
+  String get addSubject;
+
+  /// No description provided for @editSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit subject'**
+  String get editSubject;
+
+  /// No description provided for @subjectNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject name'**
+  String get subjectNameLabel;
+
+  /// No description provided for @subjectColorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get subjectColorLabel;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @noSubjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first subject, then tap it to start a focus session.'**
+  String get noSubjects;
+
+  /// No description provided for @tapToFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to start a focus session'**
+  String get tapToFocus;
+
+  /// No description provided for @focusLengthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How long will you focus?'**
+  String get focusLengthTitle;
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String minutesShort(int minutes);
+
+  /// No description provided for @focusTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Put your phone out of reach and choose one task before you start.'**
+  String get focusTip;
+
+  /// No description provided for @start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get start;
+
+  /// No description provided for @pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pause;
+
+  /// No description provided for @resume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get resume;
+
+  /// No description provided for @finishEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish now'**
+  String get finishEarly;
+
+  /// No description provided for @cancelSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel session'**
+  String get cancelSession;
+
+  /// No description provided for @cancelSessionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this session?'**
+  String get cancelSessionTitle;
+
+  /// No description provided for @cancelSessionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time so far will not be saved.'**
+  String get cancelSessionBody;
+
+  /// No description provided for @keepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get keepGoing;
+
+  /// No description provided for @pausedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get pausedLabel;
+
+  /// No description provided for @checkoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you remember?'**
+  String get checkoutTitle;
+
+  /// No description provided for @checkoutFocused.
+  ///
+  /// In en, this message translates to:
+  /// **'You focused for {minutes} min.'**
+  String checkoutFocused(int minutes);
+
+  /// No description provided for @recallPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Without looking at your notes, write 3 things you remember from this session.'**
+  String get recallPrompt;
+
+  /// No description provided for @recallWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Recalling from memory (retrieval practice) helps you remember longer than rereading. This is well established by research.'**
+  String get recallWhy;
+
+  /// No description provided for @ratingPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How well did you understand today\'s work?'**
+  String get ratingPrompt;
+
+  /// No description provided for @ratingLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get ratingLow;
+
+  /// No description provided for @ratingHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Very well'**
+  String get ratingHigh;
+
+  /// No description provided for @saveSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Save session'**
+  String get saveSession;
+
+  /// No description provided for @doneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session saved'**
+  String get doneTitle;
+
+  /// No description provided for @xpGained.
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} XP'**
+  String xpGained(int xp);
+
+  /// No description provided for @xpFocusLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus: +{xp} XP'**
+  String xpFocusLine(int xp);
+
+  /// No description provided for @xpSelfTestLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-test: +{xp} XP'**
+  String xpSelfTestLine(int xp);
+
+  /// No description provided for @xpTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions shorter than 10 minutes are saved but do not earn XP.'**
+  String get xpTooShort;
+
+  /// No description provided for @xpDailyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached today\'s limit of 4 rewarded focus sessions. Rest is part of learning too.'**
+  String get xpDailyLimit;
+
+  /// No description provided for @xpNoSelfTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least 10 characters next time to earn self-test XP.'**
+  String get xpNoSelfTest;
+
+  /// No description provided for @backToStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Study'**
+  String get backToStudy;
 }
 
 class _AppLocalizationsDelegate

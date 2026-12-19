@@ -298,4 +298,148 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get xpHow3 => 'أيام الراحة لا تُنقص نقاط الخبرة أو السمات أبدًا.';
+
+  @override
+  String studyTodayMinutes(int minutes) {
+    return '$minutes دقيقة تركيز اليوم';
+  }
+
+  @override
+  String studyTodaySessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count جلسة',
+      many: '$count جلسة',
+      few: '$count جلسات',
+      two: 'جلستان',
+      one: 'جلسة واحدة',
+      zero: 'لا جلسات بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get subjectsTitle => 'موادك';
+
+  @override
+  String get addSubject => 'إضافة مادة';
+
+  @override
+  String get editSubject => 'تعديل المادة';
+
+  @override
+  String get subjectNameLabel => 'اسم المادة';
+
+  @override
+  String get subjectColorLabel => 'اللون';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get noSubjects => 'أضف مادتك الأولى، ثم اضغط عليها لبدء جلسة تركيز.';
+
+  @override
+  String get tapToFocus => 'اضغط لبدء جلسة تركيز';
+
+  @override
+  String get focusLengthTitle => 'كم دقيقة ستركّز؟';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes دقيقة';
+  }
+
+  @override
+  String get focusTip =>
+      'ضع هاتفك بعيدًا عن متناول يدك واختر مهمة واحدة قبل أن تبدأ.';
+
+  @override
+  String get start => 'ابدأ';
+
+  @override
+  String get pause => 'إيقاف مؤقت';
+
+  @override
+  String get resume => 'استئناف';
+
+  @override
+  String get finishEarly => 'إنهاء الآن';
+
+  @override
+  String get cancelSession => 'إلغاء الجلسة';
+
+  @override
+  String get cancelSessionTitle => 'إلغاء هذه الجلسة؟';
+
+  @override
+  String get cancelSessionBody => 'لن يُحفظ الوقت الذي قضيته حتى الآن.';
+
+  @override
+  String get keepGoing => 'متابعة الجلسة';
+
+  @override
+  String get pausedLabel => 'متوقفة مؤقتًا';
+
+  @override
+  String get checkoutTitle => 'ماذا تتذكّر؟';
+
+  @override
+  String checkoutFocused(int minutes) {
+    return 'ركّزت لمدة $minutes دقيقة.';
+  }
+
+  @override
+  String get recallPrompt =>
+      'دون النظر إلى ملاحظاتك، اكتب 3 أشياء تتذكّرها من هذه الجلسة.';
+
+  @override
+  String get recallWhy =>
+      'استرجاع المعلومات من الذاكرة (ممارسة الاسترجاع) يساعدك على التذكّر مدة أطول من إعادة القراءة، وهذا مثبت جيدًا في الأبحاث.';
+
+  @override
+  String get ratingPrompt => 'ما مدى فهمك لعمل اليوم؟';
+
+  @override
+  String get ratingLow => 'ليس بعد';
+
+  @override
+  String get ratingHigh => 'جيدًا جدًا';
+
+  @override
+  String get saveSession => 'حفظ الجلسة';
+
+  @override
+  String get doneTitle => 'حُفظت الجلسة';
+
+  @override
+  String xpGained(int xp) {
+    return '+$xp نقطة خبرة';
+  }
+
+  @override
+  String xpFocusLine(int xp) {
+    return 'التركيز: +$xp نقطة خبرة';
+  }
+
+  @override
+  String xpSelfTestLine(int xp) {
+    return 'الاختبار الذاتي: +$xp نقطة خبرة';
+  }
+
+  @override
+  String get xpTooShort =>
+      'الجلسات الأقصر من 10 دقائق تُحفظ لكنها لا تمنح نقاط خبرة.';
+
+  @override
+  String get xpDailyLimit =>
+      'وصلت إلى الحد اليومي وهو 4 جلسات تركيز مكافأة. الراحة جزء من التعلّم أيضًا.';
+
+  @override
+  String get xpNoSelfTest =>
+      'اكتب 10 أحرف على الأقل في المرة القادمة لتكسب نقاط الاختبار الذاتي.';
+
+  @override
+  String get backToStudy => 'العودة إلى الدراسة';
 }

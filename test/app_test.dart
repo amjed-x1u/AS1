@@ -52,7 +52,6 @@ void main() {
     addTearDown(db.close);
 
     const tabs = {
-      'Study': 'Being built in milestone 4',
       'Learn': 'Being built in milestone 5',
       'Train': 'Being built in milestone 6',
       'Today': 'Being built in milestone 7',

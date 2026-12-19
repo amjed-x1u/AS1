@@ -22,4 +22,17 @@ abstract final class AppColors {
   static const discipline = Color(0xFFF5B544); // Personal: amber
 
   static const error = Color(0xFFFF6B6B);
+
+  /// Colors a user can give their subjects. Saved as an index (0 to 5).
+  static const subjectPalette = [
+    study,
+    fitness,
+    mind,
+    discipline,
+    Color(0xFFFF8A65), // coral
+    Color(0xFF4DD0E1), // teal
+  ];
+
+  static Color subject(int index) =>
+      subjectPalette[index % subjectPalette.length];
 }

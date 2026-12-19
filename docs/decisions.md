@@ -78,3 +78,16 @@ On the web, Flutter downloads fonts for non-Latin text on demand, so Arabic
 could show empty boxes until that download finished. `assets/fonts/NotoSansArabic.ttf`
 (SIL Open Font License, `assets/fonts/OFL.txt`) is now bundled and used as the
 fallback font in the theme, so Arabic shows at once, even offline.
+
+## 15. Timer measured with the clock, not by counting ticks (milestone 4)
+`FocusController` stores when each run started and calculates focus time from
+the clock. A once-a-second tick only redraws the screen. If ticks are delayed
+(slow device, browser tab in the background), the time is still correct.
+
+## 16. One clock for the whole app (milestone 4)
+`clockProvider` returns the current time. Tests replace it with a fake clock to
+run a 25-minute session in a second, and to test daily limits across midnight.
+
+## 17. Self-test XP only on sessions that counted (milestone 4)
+The 10 self-test XP are given only when the focus session itself earned XP, so
+many tiny sessions cannot be used to collect self-test XP.
