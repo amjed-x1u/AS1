@@ -1270,4 +1270,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nextSession => 'Start next session';
+
+  @override
+  String subjectWeekMinutes(int minutes) {
+    return '$minutes min in the last 7 days';
+  }
 }

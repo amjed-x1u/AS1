@@ -168,6 +168,9 @@ void main() {
 
     await tapText(tester, 'Back to Study');
     expect(find.text('25 min focused today'), findsOneWidget);
+    // The subject now shows its minutes for the last 7 days.
+    expect(find.text('25 min in the last 7 days'), findsOneWidget);
+    expect(find.text('Tap to start a focus session'), findsNothing);
     expect(find.text('1 session'), findsOneWidget);
 
     final sessions = await tester.runAsync(

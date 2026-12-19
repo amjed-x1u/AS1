@@ -744,5 +744,13 @@
   "breakTitle": "Break",
   "breakTip": "Stand up, stretch or get some water. Leave your phone where it is.",
   "breakOver": "Break over. Ready for the next session?",
-  "nextSession": "Start next session"
+  "nextSession": "Start next session",
+  "subjectWeekMinutes": "{minutes} min in the last 7 days",
+  "@subjectWeekMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  }
 }

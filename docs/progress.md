@@ -368,3 +368,13 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   session, with no extra session saved. The web build compiles; the break
   screen itself was checked in the widget test, since reaching it in a
   browser needs a real 10+ minute session.
+
+## Study time per subject (after M9)
+
+- **Built:** each subject on the Study tab shows its focused minutes for
+  the last 7 days and a thin bar in the subject's colour, compared with the
+  most-studied subject, so it is easy to see which subjects get less time.
+  The 7-day window is now one shared provider, used by weekly goals too.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (105 tests
+  pass): after a 25-minute session the subject shows "25 min in the last 7
+  days".
