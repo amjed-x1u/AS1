@@ -415,7 +415,9 @@ class _DoneState extends State<_Done> {
           const SizedBox(height: AppSpacing.sm),
           PrimaryButton(
             label: l10n.backToStudy,
-            onPressed: () => context.pop(),
+            // Always the Study tab, even when the session was opened from
+            // Today.
+            onPressed: () => context.go(AppRoutes.study),
           ),
         ],
       ),
@@ -515,7 +517,7 @@ class _BreakState extends ConsumerState<_Break> {
           ),
           const SizedBox(height: AppSpacing.sm),
           TextButton(
-            onPressed: () => context.pop(),
+            onPressed: () => context.go(AppRoutes.study),
             child: Text(l10n.backToStudy),
           ),
         ],
