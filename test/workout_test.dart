@@ -36,7 +36,7 @@ void main() {
 
   group('content', () {
     test('every plan and exercise is complete in English and Arabic', () {
-      expect(plans, hasLength(8));
+      expect(plans, hasLength(10));
       for (final p in plans) {
         expect(p.title.values.keys, containsAll(['en', 'ar']), reason: p.id);
         expect(p.summary.values.keys, containsAll(['en', 'ar']), reason: p.id);
@@ -72,6 +72,20 @@ void main() {
         expect(WorkoutPlanner.suggested(plans, profile())!.id, 'beginner_full');
       },
     );
+
+    test('restricted users still get the short gentle plans', () {
+      final available = WorkoutPlanner.available(
+        plans,
+        profile(restricted: true),
+      );
+      expect(available.every((p) => p.gentle), isTrue);
+      expect(
+        available.map((p) => p.id),
+        containsAll(['gentle_start', 'study_break', 'gentle_stretch']),
+      );
+      final studyBreak = plans.firstWhere((p) => p.id == 'study_break');
+      expect(studyBreak.minutes, lessThanOrEqualTo(5));
+    });
 
     test('equipment unlocks plans, and a gym has everything', () {
       final withDumbbells = WorkoutPlanner.available(

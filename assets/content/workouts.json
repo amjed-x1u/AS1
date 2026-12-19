@@ -271,6 +271,111 @@
     "en": "Step back instead of jumping if you are tired.",
     "ar": "أرجع قدميك خطوةً بدل القفز إذا شعرت بالتعب."
    }
+  },
+  {
+   "id": "shoulder_rolls",
+   "name": {
+    "en": "Shoulder rolls",
+    "ar": "تدوير الكتفين"
+   },
+   "level": "beginner",
+   "equipment": [
+    "none"
+   ],
+   "cardio": false,
+   "gentle": true,
+   "steps": {
+    "en": "Sit or stand tall with arms relaxed. Slowly roll your shoulders up, back and down in big circles, then switch direction.",
+    "ar": "اجلس أو قف باستقامة وذراعاك مرتخيتان. دوّر كتفيك ببطء للأعلى ثم للخلف ثم للأسفل في دوائر كبيرة، ثم اعكس الاتجاه."
+   },
+   "safety": {
+    "en": "Move slowly and stay in a comfortable range.",
+    "ar": "تحرك ببطء وابقَ في مدى حركة مريح."
+   }
+  },
+  {
+   "id": "overhead_reach",
+   "name": {
+    "en": "Overhead reach",
+    "ar": "المد فوق الرأس"
+   },
+   "level": "beginner",
+   "equipment": [
+    "none"
+   ],
+   "cardio": false,
+   "gentle": true,
+   "steps": {
+    "en": "Stand tall and reach both arms up as high as is comfortable. Breathe out and lean gently to one side, come back to the middle, then lean to the other side.",
+    "ar": "قف باستقامة ومدّ ذراعيك للأعلى بقدر ما يريحك. أخرج النفس ومِل بلطف إلى جانب، ثم عد إلى المنتصف، ثم مِل إلى الجانب الآخر."
+   },
+   "safety": {
+    "en": "Stretch until you feel a gentle pull, never pain. Do not bounce.",
+    "ar": "تمدد حتى تشعر بشد لطيف وليس ألمًا. لا تقم بحركات ارتدادية."
+   }
+  },
+  {
+   "id": "calf_raise",
+   "name": {
+    "en": "Calf raise",
+    "ar": "رفع الكعبين"
+   },
+   "level": "beginner",
+   "equipment": [
+    "none"
+   ],
+   "cardio": false,
+   "gentle": true,
+   "steps": {
+    "en": "Stand with your feet hip-width apart, holding a wall or chair. Rise onto your toes, pause, and lower your heels slowly.",
+    "ar": "قف وقدماك بعرض الوركين مع الإمساك بحائط أو كرسي. ارتفع على أطراف أصابعك ثم توقف قليلًا وأنزل كعبيك ببطء."
+   },
+   "safety": {
+    "en": "Hold on to something steady for balance.",
+    "ar": "أمسك شيئًا ثابتًا لتحافظ على توازنك."
+   }
+  },
+  {
+   "id": "hamstring_stretch",
+   "name": {
+    "en": "Standing hamstring stretch",
+    "ar": "تمدد العضلة الخلفية وقوفًا"
+   },
+   "level": "beginner",
+   "equipment": [
+    "none"
+   ],
+   "cardio": false,
+   "gentle": true,
+   "steps": {
+    "en": "Put one heel forward on the floor with the toes up and the knee straight. Bend the back knee and lean forward from the hips with a straight back. Switch legs halfway.",
+    "ar": "ضع كعب قدم أمامك على الأرض مع رفع الأصابع وفرد الركبة. اثنِ الركبة الخلفية ومِل للأمام من الوركين مع استقامة الظهر. بدّل الساقين في منتصف الوقت."
+   },
+   "safety": {
+    "en": "Stretch until you feel a gentle pull, never pain. Keep breathing.",
+    "ar": "تمدد حتى تشعر بشد لطيف وليس ألمًا. واصل التنفس."
+   }
+  },
+  {
+   "id": "chest_opener",
+   "name": {
+    "en": "Chest opener",
+    "ar": "فتح الصدر"
+   },
+   "level": "beginner",
+   "equipment": [
+    "none"
+   ],
+   "cardio": false,
+   "gentle": true,
+   "steps": {
+    "en": "Stand tall and clasp your hands behind your back, or hold a towel. Gently squeeze your shoulder blades together and lift your chest. Breathe slowly.",
+    "ar": "قف باستقامة وشبّك يديك خلف ظهرك أو أمسك منشفة. اضمم لوحي كتفيك بلطف وارفع صدرك. تنفّس ببطء."
+   },
+   "safety": {
+    "en": "Keep the stretch gentle. Do not arch your lower back.",
+    "ar": "اجعل التمدد لطيفًا. لا تقوّس أسفل ظهرك."
+   }
   }
  ],
  "templates": [
@@ -599,6 +704,112 @@
      "sets": 3,
      "rest": 45,
      "seconds": 60
+    }
+   ]
+  },
+  {
+   "id": "study_break",
+   "title": {
+    "en": "Study break moves",
+    "ar": "حركات استراحة المذاكرة"
+   },
+   "level": "beginner",
+   "equipment": [
+    "none"
+   ],
+   "cardio": false,
+   "gentle": true,
+   "minutes": 5,
+   "summary": {
+    "en": "Five easy minutes to stand up and move between study sessions. No sweat needed.",
+    "ar": "خمس دقائق سهلة للوقوف والحركة بين جلسات المذاكرة. لا تحتاج إلى تعرّق."
+   },
+   "items": [
+    {
+     "exercise": "march",
+     "sets": 1,
+     "rest": 15,
+     "seconds": 60
+    },
+    {
+     "exercise": "shoulder_rolls",
+     "sets": 1,
+     "rest": 15,
+     "seconds": 30
+    },
+    {
+     "exercise": "overhead_reach",
+     "sets": 1,
+     "rest": 15,
+     "seconds": 30
+    },
+    {
+     "exercise": "calf_raise",
+     "sets": 1,
+     "rest": 15,
+     "reps": 12
+    },
+    {
+     "exercise": "chest_opener",
+     "sets": 1,
+     "rest": 0,
+     "seconds": 30
+    }
+   ]
+  },
+  {
+   "id": "gentle_stretch",
+   "title": {
+    "en": "Gentle stretching",
+    "ar": "تمدد لطيف"
+   },
+   "level": "beginner",
+   "equipment": [
+    "none"
+   ],
+   "cardio": false,
+   "gentle": true,
+   "minutes": 10,
+   "summary": {
+    "en": "Slow stretches for tight shoulders, back and legs, for example after a long day of sitting.",
+    "ar": "تمددات بطيئة للكتفين والظهر والساقين، مثلًا بعد يوم طويل من الجلوس."
+   },
+   "items": [
+    {
+     "exercise": "march",
+     "sets": 1,
+     "rest": 30,
+     "seconds": 60
+    },
+    {
+     "exercise": "shoulder_rolls",
+     "sets": 2,
+     "rest": 20,
+     "seconds": 30
+    },
+    {
+     "exercise": "overhead_reach",
+     "sets": 2,
+     "rest": 20,
+     "seconds": 30
+    },
+    {
+     "exercise": "chest_opener",
+     "sets": 2,
+     "rest": 20,
+     "seconds": 30
+    },
+    {
+     "exercise": "hamstring_stretch",
+     "sets": 2,
+     "rest": 20,
+     "seconds": 40
+    },
+    {
+     "exercise": "calf_raise",
+     "sets": 2,
+     "rest": 30,
+     "reps": 10
     }
    ]
   }

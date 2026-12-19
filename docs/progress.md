@@ -154,7 +154,7 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
 - **Objective:** safe, simple bodyweight-first workouts that fit the user's
   level and equipment, with XP for the effort.
 - **Built:**
-    - 15 exercises and 8 plans in English and Arabic
+    - 15 exercises and 8 plans (now 20 and 10, see below) in English and Arabic
       (`assets/content/workouts.json`): 4 beginner (one gentle, one cardio,
       one with a band), 3 intermediate (one with dumbbells), 1 advanced.
       Every exercise has text steps; harder ones have a safety note.
@@ -378,3 +378,18 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
 - **Tested:** `flutter analyze` (no issues), `flutter test` (105 tests
   pass): after a 25-minute session the subject shows "25 min in the last 7
   days".
+
+## More gentle workout plans (after M9)
+
+- **Built:** two new no-equipment plans for every level, both marked
+  gentle so they also show for people who said exercise is limited for them:
+  "Study break moves" (5 minutes, to stand up between study sessions) and
+  "Gentle stretching" (10 minutes, for shoulders, back and legs after a lot
+  of sitting). Five new gentle exercises with English and Arabic steps and a
+  safety note each: shoulder rolls, overhead reach, calf raise, standing
+  hamstring stretch and chest opener. The plans make no health claims.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (106 tests
+  pass): all 10 plans are complete in both languages, gentle plans use only
+  gentle exercises, and restricted users get the new plans. Checked in the
+  Arabic web build: both plans appear on the Train tab and the study-break
+  plan opens with its 5 exercises.
