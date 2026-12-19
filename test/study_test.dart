@@ -128,6 +128,42 @@ void main() {
       expect(await db.select(db.studySessions).get(), hasLength(1));
     });
 
+    test('check-out notes and rating survive a closed app', () async {
+      container.listen(focusControllerProvider(subjectId), (_, _) {});
+      controller().start();
+      clock.advance(const Duration(minutes: 25));
+      controller().finish();
+      controller().saveDraft(notes: 'Cells and their parts', rating: 4);
+      await restart();
+      expect(state().phase, FocusPhase.checkout);
+      expect(controller().draftNotes, 'Cells and their parts');
+      expect(controller().draftRating, 4);
+
+      // Once saved, the draft goes with the session.
+      await controller().saveCheckout(
+        recallNotes: controller().draftNotes,
+        selfRating: controller().draftRating,
+      );
+      await restart();
+      expect(state().phase, FocusPhase.setup);
+      expect(controller().draftNotes, isEmpty);
+    });
+
+    test('a draft is kept only at the check-out', () {
+      container.listen(focusControllerProvider(subjectId), (_, _) {});
+      controller().start();
+      controller().saveDraft(notes: 'too early', rating: 2);
+      expect(controller().draftNotes, isEmpty);
+      expect(
+        ActiveFocus.decode(
+          '{"subjectId":1,"plannedMinutes":25,"startedAt":0,'
+          '"focusedBefore":0,"runningSince":null,"atCheckout":true,'
+          '"notes":"hi","rating":9}',
+        )!.rating,
+        isNull,
+      );
+    });
+
     test('cancelled and very old sessions are forgotten', () async {
       container.listen(focusControllerProvider(subjectId), (_, _) {});
       controller().start();
@@ -389,6 +425,42 @@ void main() {
     await settle(tester);
     expect(find.text('Your subjects'), findsOneWidget);
     expect(find.text('Your Maths session is still open'), findsNothing);
+  });
+
+  testWidgets('the check-out shows notes typed before a restart', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+    final clock = FakeClock(DateTime(2026, 12, 19, 9));
+    final db = memoryDatabase();
+    addTearDown(db.close);
+    await tester.runAsync(() async {
+      final maths = await DriftStudyRepository(db).addSubject('Maths', 0);
+      await DriftSettingsRepository(db).write(
+        'activeFocus',
+        ActiveFocus(
+          subjectId: maths.id,
+          plannedMinutes: 25,
+          startedAt: clock.now,
+          focusedBefore: const Duration(minutes: 25),
+          runningSince: null,
+          atCheckout: true,
+          notes: 'Adding fractions',
+          rating: 3,
+        ).encode(),
+      );
+    });
+    clock.advance(const Duration(minutes: 30));
+    await pumpApp(tester, db: db, withProfile: true, clock: clock.call);
+
+    await tapText(tester, 'Keep going');
+    expect(find.text('Adding fractions'), findsOneWidget);
+    final chip = tester.widget<ChoiceChip>(
+      find.widgetWithText(ChoiceChip, '3'),
+    );
+    expect(chip.selected, isTrue);
   });
 
   testWidgets('cancelling a session asks first and saves nothing', (

@@ -238,14 +238,28 @@ class _Checkout extends StatefulWidget {
 }
 
 class _CheckoutState extends State<_Checkout> {
-  final _notes = TextEditingController();
-  int? _rating;
+  late final _notes = TextEditingController(text: widget.controller.draftNotes);
+  late int? _rating = widget.controller.draftRating;
   bool _saving = false;
+  Timer? _draftTimer;
 
   @override
   void dispose() {
+    // Typing that has not been saved yet.
+    if (_draftTimer?.isActive ?? false) _keepDraft();
+    _draftTimer?.cancel();
     _notes.dispose();
     super.dispose();
+  }
+
+  /// Saves the notes and rating typed so far.
+  void _keepDraft() =>
+      widget.controller.saveDraft(notes: _notes.text, rating: _rating);
+
+  /// Saves the notes a moment after typing stops, not on every key.
+  void _onNotesChanged(String _) {
+    _draftTimer?.cancel();
+    _draftTimer = Timer(const Duration(milliseconds: 600), _keepDraft);
   }
 
   @override
@@ -269,6 +283,7 @@ class _CheckoutState extends State<_Checkout> {
               const SizedBox(height: AppSpacing.sm),
               TextField(
                 controller: _notes,
+                onChanged: _onNotesChanged,
                 minLines: 4,
                 maxLines: 8,
                 decoration: const InputDecoration(border: OutlineInputBorder()),
@@ -285,7 +300,10 @@ class _CheckoutState extends State<_Checkout> {
                     ChoiceChip(
                       label: Text('$r'),
                       selected: _rating == r,
-                      onSelected: (_) => setState(() => _rating = r),
+                      onSelected: (_) {
+                        setState(() => _rating = r);
+                        _keepDraft();
+                      },
                     ),
                 ],
               ),
@@ -307,6 +325,7 @@ class _CheckoutState extends State<_Checkout> {
             onPressed: _saving
                 ? null
                 : () async {
+                    _draftTimer?.cancel();
                     setState(() => _saving = true);
                     await widget.controller.saveCheckout(
                       recallNotes: _notes.text,

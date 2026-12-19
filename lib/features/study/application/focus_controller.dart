@@ -106,6 +106,16 @@ class FocusController extends Notifier<FocusState> {
   final int subjectId;
   Timer? _ticker;
 
+  /// The check-out notes and rating typed so far, kept with the session.
+  String _notes = '';
+  int? _rating;
+
+  /// The check-out notes saved before the app was closed.
+  String get draftNotes => _notes;
+
+  /// The check-out rating chosen before the app was closed.
+  int? get draftRating => _rating;
+
   DateTime _now() => ref.read(clockProvider)();
 
   @override
@@ -128,6 +138,8 @@ class FocusController extends Notifier<FocusState> {
     if (saved == null || saved.subjectId != subjectId) {
       return FocusState(now: now);
     }
+    _notes = saved.notes;
+    _rating = saved.rating;
     final open = FocusState(
       phase: saved.atCheckout
           ? FocusPhase.checkout
@@ -158,8 +170,20 @@ class FocusController extends Notifier<FocusState> {
           focusedBefore: state.focusedBefore,
           runningSince: state.runningSince,
           atCheckout: state.phase == FocusPhase.checkout,
+          notes: _notes,
+          rating: _rating,
         ),
       );
+
+  /// Keeps what the user has typed at the check-out, in case the app is
+  /// closed before they save.
+  void saveDraft({required String notes, int? rating}) {
+    if (!ref.mounted || state.phase != FocusPhase.checkout) return;
+    if (notes == _notes && rating == _rating) return;
+    _notes = notes;
+    _rating = rating;
+    _remember();
+  }
 
   void _forget() => ref.read(activeFocusProvider.notifier).clear(subjectId);
 
