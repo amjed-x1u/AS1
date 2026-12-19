@@ -356,3 +356,15 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
 - **Tested:** `flutter test` (104 tests pass): rows start on Sunday,
   Saturday or Monday as asked, future days stay empty, XP lands on the
   right day, and the shade levels. Checked in Arabic in Chrome.
+
+## Break timer (after M9)
+
+- **Built:** after saving a focus session, "Take a 5-minute break" shows a
+  countdown with a tip (stand up, stretch, get water, leave the phone), then
+  "Break over" and one tap to "Start next session". Breaks give no XP. It
+  follows the "Short breaks" Knowledge Card.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (105 tests
+  pass): the countdown, the "Break over" message and starting the next
+  session, with no extra session saved. The web build compiles; the break
+  screen itself was checked in the widget test, since reaching it in a
+  browser needs a real 10+ minute session.

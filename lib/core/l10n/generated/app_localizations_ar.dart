@@ -1253,4 +1253,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get calendarMore => 'أكثر';
+
+  @override
+  String breakStart(int minutes) {
+    return 'خذ استراحة $minutes دقائق';
+  }
+
+  @override
+  String get breakTitle => 'استراحة';
+
+  @override
+  String get breakTip => 'قف أو تمدّد أو اشرب بعض الماء، واترك هاتفك في مكانه.';
+
+  @override
+  String get breakOver => 'انتهت الاستراحة. هل أنت مستعد للجلسة التالية؟';
+
+  @override
+  String get nextSession => 'ابدأ الجلسة التالية';
 }

@@ -37,15 +37,12 @@ void main() {
   });
 
   test('XP lands on the right day and sets the shade', () {
-    final grid = History.calendar(
-      [
-        ev(DateTime(2026, 12, 19, 9), 30),
-        ev(DateTime(2026, 12, 19, 20), 40),
-        ev(DateTime(2026, 12, 17, 9), 10),
-        ev(DateTime(2026, 10, 1), 99), // too old for the grid
-      ],
-      now,
-    );
+    final grid = History.calendar([
+      ev(DateTime(2026, 12, 19, 9), 30),
+      ev(DateTime(2026, 12, 19, 20), 40),
+      ev(DateTime(2026, 12, 17, 9), 10),
+      ev(DateTime(2026, 10, 1), 99), // too old for the grid
+    ], now);
     final days = {
       for (final d in grid.expand((r) => r).whereType<DayXp>()) d.day: d.xp,
     };

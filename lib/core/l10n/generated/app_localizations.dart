@@ -2218,6 +2218,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More'**
   String get calendarMore;
+
+  /// No description provided for @breakStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a {minutes}-minute break'**
+  String breakStart(int minutes);
+
+  /// No description provided for @breakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Break'**
+  String get breakTitle;
+
+  /// No description provided for @breakTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand up, stretch or get some water. Leave your phone where it is.'**
+  String get breakTip;
+
+  /// No description provided for @breakOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Break over. Ready for the next session?'**
+  String get breakOver;
+
+  /// No description provided for @nextSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Start next session'**
+  String get nextSession;
 }
 
 class _AppLocalizationsDelegate

@@ -353,5 +353,10 @@
   "calendarTitle": "تقويم النشاط",
   "calendarSemantics": "نشِط في {active} من آخر {days} يومًا",
   "calendarLess": "أقل",
-  "calendarMore": "أكثر"
+  "calendarMore": "أكثر",
+  "breakStart": "خذ استراحة {minutes} دقائق",
+  "breakTitle": "استراحة",
+  "breakTip": "قف أو تمدّد أو اشرب بعض الماء، واترك هاتفك في مكانه.",
+  "breakOver": "انتهت الاستراحة. هل أنت مستعد للجلسة التالية؟",
+  "nextSession": "ابدأ الجلسة التالية"
 }
