@@ -2165,6 +2165,363 @@
      "url": "https://doi.org/10.1136/bjsports-2020-102955"
     }
    ]
+  },
+  {
+   "id": "warm_up",
+   "topic": "body",
+   "attribute": "endurance",
+   "evidence": "emerging",
+   "minutes": 2,
+   "icon": "local_fire_department",
+   "title": {
+    "en": "Warm up first",
+    "ar": "ابدأ بالإحماء"
+   },
+   "summary": {
+    "en": "A few minutes of easy movement before training often helps you perform a little better.",
+    "ar": "بضع دقائق من الحركة السهلة قبل التمرين غالبًا ما تساعدك على أداء أفضل قليلًا."
+   },
+   "body": {
+    "en": "A warm-up is 5 to 10 minutes of easy movement that slowly gets harder, such as marching, light jogging or gentle versions of the exercises you are about to do. It raises your heart rate and body temperature step by step.\n\nA 2010 review of many studies found that warming up improved performance in most of the studies that measured it. Whether it prevents injuries is less clear, because fewer good studies have tested that.\n\nA good warm-up should leave you feeling ready, not tired. Save the hard work for the main session.",
+    "ar": "الإحماء هو 5 إلى 10 دقائق من الحركة السهلة التي تزداد صعوبتها تدريجيًا، مثل المشي في المكان أو الهرولة الخفيفة أو نسخ سهلة من التمارين التي ستؤديها. يرفع الإحماء نبضك وحرارة جسمك خطوة بخطوة.\n\nوجدت مراجعة عام 2010 لعدد كبير من الدراسات أن الإحماء حسّن الأداء في معظم الدراسات التي قاسته. أما هل يمنع الإصابات فهذا أقل وضوحًا، لأن عدد الدراسات الجيدة التي اختبرت ذلك أقل.\n\nالإحماء الجيد يجعلك تشعر بالاستعداد لا بالتعب. احتفظ بالجهد الكبير للتمرين الأساسي."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "What does a warm-up do step by step?",
+      "ar": "ماذا يفعل الإحماء خطوة بخطوة؟"
+     },
+     "options": [
+      {
+       "en": "Raises heart rate and body temperature",
+       "ar": "يرفع النبض وحرارة الجسم"
+      },
+      {
+       "en": "Makes you as tired as possible",
+       "ar": "يُتعبك قدر الإمكان"
+      },
+      {
+       "en": "Replaces the main workout",
+       "ar": "يحلّ محل التمرين الأساسي"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "It prepares the body gradually.",
+      "ar": "يُهيّئ الجسم تدريجيًا."
+     }
+    },
+    {
+     "prompt": {
+      "en": "What did the 2010 review find?",
+      "ar": "ماذا وجدت مراجعة 2010؟"
+     },
+     "options": [
+      {
+       "en": "Warm-ups made performance worse",
+       "ar": "الإحماء جعل الأداء أسوأ"
+      },
+      {
+       "en": "Warm-ups improved performance in most studies",
+       "ar": "الإحماء حسّن الأداء في معظم الدراسات"
+      },
+      {
+       "en": "Warm-ups prevent every injury",
+       "ar": "الإحماء يمنع كل الإصابات"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "Performance improved in most studies; injury effects are less clear.",
+      "ar": "تحسّن الأداء في معظم الدراسات، أما أثره على الإصابات فأقل وضوحًا."
+     }
+    },
+    {
+     "prompt": {
+      "en": "How should you feel after a warm-up?",
+      "ar": "كيف يجب أن تشعر بعد الإحماء؟"
+     },
+     "options": [
+      {
+       "en": "Exhausted",
+       "ar": "مُنهكًا"
+      },
+      {
+       "en": "Ready to train",
+       "ar": "مستعدًا للتمرين"
+      },
+      {
+       "en": "Out of breath for minutes",
+       "ar": "لاهثًا لعدة دقائق"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "A warm-up prepares you; it should not tire you out.",
+      "ar": "الإحماء يُجهّزك ولا ينبغي أن يُتعبك."
+     }
+    }
+   ],
+   "action": {
+    "kind": "workout",
+    "minutes": 10,
+    "instructions": {
+     "en": "Before your next workout, warm up for 5 minutes: 1 minute marching in place, 1 minute of arm circles and shoulder rolls, 1 minute of slow squats, then 2 minutes marching a little faster. Then do your workout and notice how the first exercise feels.",
+     "ar": "قبل تمرينك القادم، قم بالإحماء 5 دقائق: دقيقة مشي في المكان، ثم دقيقة تدوير للذراعين والكتفين، ثم دقيقة قرفصاء بطيئة، ثم دقيقتان مشي أسرع قليلًا. بعدها أدِّ تمرينك ولاحظ شعورك في التمرين الأول."
+    },
+    "gentle": {
+     "en": "March in place slowly for 2 minutes and roll your shoulders for 1 minute, then do the Study break moves plan on the Train tab.",
+     "ar": "امشِ في مكانك ببطء دقيقتين ودوّر كتفيك دقيقة، ثم أدِّ خطة «حركات استراحة المذاكرة» في تبويب التمرين."
+    },
+    "safety": {
+     "en": "Stop if you feel chest pain, dizziness or unusual shortness of breath.",
+     "ar": "توقّف إذا شعرت بألم في الصدر أو دوخة أو ضيق تنفس غير معتاد."
+    }
+   },
+   "reflection": {
+    "en": "Did the first exercise feel different after warming up? Will you add a warm-up to every workout?",
+    "ar": "هل شعرت بفرق في التمرين الأول بعد الإحماء؟ هل ستضيف الإحماء إلى كل تمرين؟"
+   },
+   "sources": [
+    {
+     "title": "Fradkin et al. (2010), Effects of warming-up on physical performance: a systematic review with meta-analysis",
+     "url": "https://doi.org/10.1519/JSC.0b013e3181c643a0"
+    }
+   ]
+  },
+  {
+   "id": "phone_away",
+   "topic": "mind",
+   "attribute": "focus",
+   "evidence": "emerging",
+   "minutes": 2,
+   "icon": "phonelink_erase",
+   "title": {
+    "en": "Put the phone in another room",
+    "ar": "ضع الهاتف في غرفة أخرى"
+   },
+   "summary": {
+    "en": "Your phone can pull at your attention even when it is silent. Distance makes it easier to ignore.",
+    "ar": "قد يشدّ هاتفك انتباهك حتى وهو صامت. والمسافة تجعل تجاهله أسهل."
+   },
+   "body": {
+    "en": "Every notification is an invitation to switch tasks, and switching has a cost: it takes time to get back into what you were doing.\n\nIn a 2017 study, students did slightly better on attention and memory tasks when their phone was in another room than when it was on the desk, even turned face down and silent. Later studies have found weaker or mixed results, so the size of the effect is still debated.\n\nWhat is clear is simpler: a phone you cannot reach is a phone you cannot check. Leaving it in another room removes the choice for the length of a session.",
+    "ar": "كل إشعار هو دعوة للتبديل بين المهام، وللتبديل ثمن: تحتاج وقتًا لتعود إلى ما كنت تفعله.\n\nفي دراسة عام 2017، أدّى الطلاب أداءً أفضل قليلًا في مهام الانتباه والذاكرة عندما كان الهاتف في غرفة أخرى، مقارنة بوجوده على المكتب حتى لو كان مقلوبًا وصامتًا. ووجدت دراسات لاحقة نتائج أضعف أو متباينة، لذا ما زال حجم هذا الأثر محل نقاش.\n\nلكن الأمر الواضح أبسط: الهاتف الذي لا تصل إليه لا يمكنك تفقّده. تركه في غرفة أخرى يُلغي الخيار طوال الجلسة."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "Why do notifications cost focus?",
+      "ar": "لماذا تكلّف الإشعارات من تركيزك؟"
+     },
+     "options": [
+      {
+       "en": "They invite you to switch tasks",
+       "ar": "تدعوك للتبديل بين المهام"
+      },
+      {
+       "en": "They make the phone heavier",
+       "ar": "تجعل الهاتف أثقل"
+      },
+      {
+       "en": "They have no effect at all",
+       "ar": "ليس لها أي أثر"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "Switching takes time to recover from.",
+      "ar": "التبديل يحتاج وقتًا للعودة."
+     }
+    },
+    {
+     "prompt": {
+      "en": "How sure is the 2017 finding?",
+      "ar": "ما مدى ثبات نتيجة دراسة 2017؟"
+     },
+     "options": [
+      {
+       "en": "Proven beyond doubt",
+       "ar": "مُثبتة بلا شك"
+      },
+      {
+       "en": "Later studies found weaker or mixed results",
+       "ar": "دراسات لاحقة وجدت نتائج أضعف أو متباينة"
+      },
+      {
+       "en": "It was shown to be false",
+       "ar": "ثبت أنها خاطئة"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "That is why this card is marked as emerging evidence.",
+      "ar": "لهذا صُنّفت هذه البطاقة كأدلة ناشئة."
+     }
+    },
+    {
+     "prompt": {
+      "en": "What is the simplest reason to move the phone away?",
+      "ar": "ما أبسط سبب لإبعاد الهاتف؟"
+     },
+     "options": [
+      {
+       "en": "It charges faster",
+       "ar": "يشحن أسرع"
+      },
+      {
+       "en": "You cannot check a phone you cannot reach",
+       "ar": "لا يمكنك تفقّد هاتف لا تصل إليه"
+      },
+      {
+       "en": "It improves the signal",
+       "ar": "يحسّن الإشارة"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "Distance removes the choice during the session.",
+      "ar": "المسافة تُلغي الخيار أثناء الجلسة."
+     }
+    }
+   ],
+   "action": {
+    "kind": "study",
+    "minutes": 25,
+    "instructions": {
+     "en": "Do one 25-minute focus session with your phone in another room (or in a bag out of reach). Afterwards, rate your focus from 1 to 10 and compare it with a usual session.",
+     "ar": "قم بجلسة تركيز واحدة مدتها 25 دقيقة وهاتفك في غرفة أخرى (أو في حقيبة بعيدة عن متناولك). بعدها قيّم تركيزك من 1 إلى 10 وقارنه بجلسة عادية."
+    },
+    "gentle": null,
+    "safety": null
+   },
+   "reflection": {
+    "en": "Was it harder or easier to focus without the phone nearby? Where will you keep it when you study?",
+    "ar": "هل كان التركيز أصعب أم أسهل دون الهاتف بقربك؟ أين ستضعه عندما تذاكر؟"
+   },
+   "sources": [
+    {
+     "title": "Ward et al. (2017), Brain drain: the mere presence of one's own smartphone reduces available cognitive capacity",
+     "url": "https://doi.org/10.1086/691462"
+    }
+   ]
+  },
+  {
+   "id": "specific_goals",
+   "topic": "mind",
+   "attribute": "discipline",
+   "evidence": "established",
+   "minutes": 2,
+   "icon": "track_changes",
+   "title": {
+    "en": "Make goals specific",
+    "ar": "اجعل أهدافك محدّدة"
+   },
+   "summary": {
+    "en": "\"Do your best\" is vague. A clear, challenging goal usually leads to more effort.",
+    "ar": "«ابذل قصارى جهدك» هدف غامض. أما الهدف الواضح والصعب نسبيًا فيؤدي عادة إلى جهد أكبر."
+   },
+   "body": {
+    "en": "Decades of research on goal setting found that specific, challenging goals usually lead to better performance than easy goals or simply \"doing your best\".\n\nA specific goal says what and how much: \"solve 10 practice problems\" instead of \"study maths\". It tells you when you are done and lets you see your progress.\n\nThe goal should be hard but possible. Feedback helps too: checking how far you got shows whether to keep going or adjust. Weekly goals in this app work the same way.",
+    "ar": "وجدت عقود من الأبحاث حول تحديد الأهداف أن الأهداف المحدّدة والصعبة نسبيًا تؤدي عادة إلى أداء أفضل من الأهداف السهلة أو مجرد «بذل قصارى الجهد».\n\nالهدف المحدّد يقول ماذا وكم: «حلّ 10 مسائل تدريبية» بدلًا من «ذاكر الرياضيات». فهو يخبرك متى تنتهي ويُريك تقدّمك.\n\nيجب أن يكون الهدف صعبًا لكنه ممكن. والمتابعة تساعد أيضًا: معرفة أين وصلت تُظهر لك هل تستمر أم تعدّل. الأهداف الأسبوعية في هذا التطبيق تعمل بالطريقة نفسها."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "Which goal is the most specific?",
+      "ar": "أي هدف هو الأكثر تحديدًا؟"
+     },
+     "options": [
+      {
+       "en": "Study maths",
+       "ar": "ذاكر الرياضيات"
+      },
+      {
+       "en": "Do my best",
+       "ar": "أبذل قصارى جهدي"
+      },
+      {
+       "en": "Solve 10 practice problems",
+       "ar": "حلّ 10 مسائل تدريبية"
+      }
+     ],
+     "answer": 2,
+     "explanation": {
+      "en": "It says what and how much.",
+      "ar": "يقول ماذا وكم."
+     }
+    },
+    {
+     "prompt": {
+      "en": "How hard should a goal be?",
+      "ar": "ما مدى صعوبة الهدف المناسب؟"
+     },
+     "options": [
+      {
+       "en": "Hard but possible",
+       "ar": "صعب لكنه ممكن"
+      },
+      {
+       "en": "As easy as possible",
+       "ar": "أسهل ما يمكن"
+      },
+      {
+       "en": "Impossible",
+       "ar": "مستحيل"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "Challenging goals lead to more effort when they are reachable.",
+      "ar": "الأهداف الصعبة تؤدي إلى جهد أكبر عندما تكون قابلة للتحقيق."
+     }
+    },
+    {
+     "prompt": {
+      "en": "Why does feedback help?",
+      "ar": "لماذا تساعد المتابعة؟"
+     },
+     "options": [
+      {
+       "en": "It shows whether to keep going or adjust",
+       "ar": "تُظهر هل تستمر أم تعدّل"
+      },
+      {
+       "en": "It makes the goal easier",
+       "ar": "تجعل الهدف أسهل"
+      },
+      {
+       "en": "It replaces the goal",
+       "ar": "تحلّ محل الهدف"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "Seeing progress lets you adjust your effort.",
+      "ar": "رؤية التقدّم تساعدك على تعديل جهدك."
+     }
+    }
+   ],
+   "action": {
+    "kind": "reflection",
+    "minutes": 5,
+    "instructions": {
+     "en": "Rewrite one vague goal you have as a specific one: what will you do, how much, and by when? Then set or adjust your weekly goals on the Progress tab to match.",
+     "ar": "أعد كتابة هدف غامض لديك ليصبح محدّدًا: ماذا ستفعل، وكم، ومتى؟ ثم اضبط أهدافك الأسبوعية في تبويب التقدّم بما يتوافق معه."
+    },
+    "gentle": null,
+    "safety": null
+   },
+   "reflection": {
+    "en": "What was your vague goal and what is the specific version? How will you know you reached it?",
+    "ar": "ما هدفك الغامض وما نسخته المحدّدة؟ كيف ستعرف أنك حققته؟"
+   },
+   "sources": [
+    {
+     "title": "Locke & Latham (2002), Building a practically useful theory of goal setting and task motivation",
+     "url": "https://doi.org/10.1037/0003-066X.57.9.705"
+    }
+   ]
   }
  ]
 }

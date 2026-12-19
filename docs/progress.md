@@ -441,3 +441,16 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   kept.
 - **Tested:** `flutter analyze` (no issues), `flutter test` (113 tests
   pass), and a page reload in the middle of a session in Edge.
+
+## Three more Knowledge Cards (21 in total)
+
+- **Built:** "Warm up first" (body, emerging evidence, workout action with
+  a gentle version and a safety note), "Put the phone in another room"
+  (mind, emerging, says plainly that later studies found weaker or mixed
+  results) and "Make goals specific" (mind, established, links to weekly
+  goals). Each has English and Arabic text, 3 questions, an action, a
+  reflection and a source.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (109 tests
+  pass): the content test now expects 21 complete cards with real icons.
+  Checked in the Arabic web build: the three cards show at the end of the
+  Learn tab.
