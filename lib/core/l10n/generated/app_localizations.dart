@@ -202,6 +202,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'العربية'**
   String get languageArabic;
+
+  /// No description provided for @greeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, {name}'**
+  String greeting(String name);
+
+  /// No description provided for @welcomeBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'Student System connects what you study with what you do, for your mind, your body and your habits.'**
+  String get welcomeBody1;
+
+  /// No description provided for @welcomeTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Knowledge becomes action'**
+  String get welcomeTitle2;
+
+  /// No description provided for @welcomeBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'Read a short idea, check what you understood, then try it in real life: a workout, a study technique or a small experiment.'**
+  String get welcomeBody2;
+
+  /// No description provided for @welcomeTitle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress that means something'**
+  String get welcomeTitle3;
+
+  /// No description provided for @welcomeBody3.
+  ///
+  /// In en, this message translates to:
+  /// **'You earn XP for real effort only. Rest days never cost you anything.'**
+  String get welcomeBody3;
+
+  /// No description provided for @notMedicalAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Student System shares general information. It is not medical advice.'**
+  String get notMedicalAdvice;
+
+  /// No description provided for @chooseLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your language'**
+  String get chooseLanguage;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get getStarted;
+
+  /// No description provided for @continueButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueButton;
+
+  /// No description provided for @finish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get finish;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get profileTitle;
+
+  /// No description provided for @profileNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What should we call you? (optional)'**
+  String get profileNameLabel;
+
+  /// No description provided for @profileAgeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your age'**
+  String get profileAgeLabel;
+
+  /// No description provided for @ageUnder16.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 16'**
+  String get ageUnder16;
+
+  /// No description provided for @age16to17.
+  ///
+  /// In en, this message translates to:
+  /// **'16 to 17'**
+  String get age16to17;
+
+  /// No description provided for @age18to24.
+  ///
+  /// In en, this message translates to:
+  /// **'18 to 24'**
+  String get age18to24;
+
+  /// No description provided for @age25to34.
+  ///
+  /// In en, this message translates to:
+  /// **'25 to 34'**
+  String get age25to34;
+
+  /// No description provided for @age35plus.
+  ///
+  /// In en, this message translates to:
+  /// **'35 or older'**
+  String get age35plus;
+
+  /// No description provided for @under16Notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Student System is for people aged 16 and over for now. A version designed for younger students is planned.'**
+  String get under16Notice;
+
+  /// No description provided for @profileGoalsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to improve? (optional)'**
+  String get profileGoalsLabel;
+
+  /// No description provided for @goalStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Study better'**
+  String get goalStudy;
+
+  /// No description provided for @goalFitness.
+  ///
+  /// In en, this message translates to:
+  /// **'Get fitter'**
+  String get goalFitness;
+
+  /// No description provided for @goalMind.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharpen my mind'**
+  String get goalMind;
+
+  /// No description provided for @goalHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Build better habits'**
+  String get goalHabits;
+
+  /// No description provided for @profileFitnessLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your fitness level'**
+  String get profileFitnessLabel;
+
+  /// No description provided for @fitnessBeginner.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner'**
+  String get fitnessBeginner;
+
+  /// No description provided for @fitnessIntermediate.
+  ///
+  /// In en, this message translates to:
+  /// **'Intermediate'**
+  String get fitnessIntermediate;
+
+  /// No description provided for @fitnessAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get fitnessAdvanced;
+
+  /// No description provided for @profileEquipmentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment you can use'**
+  String get profileEquipmentLabel;
+
+  /// No description provided for @equipmentNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No equipment'**
+  String get equipmentNone;
+
+  /// No description provided for @equipmentDumbbells.
+  ///
+  /// In en, this message translates to:
+  /// **'Dumbbells'**
+  String get equipmentDumbbells;
+
+  /// No description provided for @equipmentPullUpBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull-up bar'**
+  String get equipmentPullUpBar;
+
+  /// No description provided for @equipmentBands.
+  ///
+  /// In en, this message translates to:
+  /// **'Resistance bands'**
+  String get equipmentBands;
+
+  /// No description provided for @equipmentGym.
+  ///
+  /// In en, this message translates to:
+  /// **'Gym'**
+  String get equipmentGym;
+
+  /// No description provided for @safetyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you exercise'**
+  String get safetyTitle;
+
+  /// No description provided for @safetyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Two quick questions help us keep workouts safe for you.'**
+  String get safetyIntro;
+
+  /// No description provided for @safetyQuestionDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Has a doctor told you to avoid exercise, or that you have a heart condition?'**
+  String get safetyQuestionDoctor;
+
+  /// No description provided for @safetyQuestionSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you feel chest pain, faintness or dizziness during physical activity?'**
+  String get safetyQuestionSymptoms;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
+
+  /// No description provided for @safetyRestrictedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'We will suggest gentle activity only. Please talk to a doctor or qualified professional before starting harder exercise.'**
+  String get safetyRestrictedNotice;
+
+  /// No description provided for @settingsProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile'**
+  String get settingsProfile;
+
+  /// No description provided for @settingsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get settingsPrivacy;
+
+  /// No description provided for @privacyLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is stored only on this device. Nothing is sent to a server.'**
+  String get privacyLocal;
+
+  /// No description provided for @resetData.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset all data'**
+  String get resetData;
+
+  /// No description provided for @resetConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all your data?'**
+  String get resetConfirmTitle;
+
+  /// No description provided for @resetConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile and settings will be removed from this device. This cannot be undone.'**
+  String get resetConfirmBody;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @noName.
+  ///
+  /// In en, this message translates to:
+  /// **'No name set'**
+  String get noName;
 }
 
 class _AppLocalizationsDelegate

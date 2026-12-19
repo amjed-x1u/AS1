@@ -16,12 +16,73 @@
   "@comingInMilestone": {
     "description": "Shown on screens that are not built yet.",
     "placeholders": {
-      "number": { "type": "int" }
+      "number": {
+        "type": "int"
+      }
     }
   },
   "settingsTitle": "Settings",
   "settingsLanguage": "Language",
   "languageSystem": "Same as device",
   "languageEnglish": "English",
-  "languageArabic": "العربية"
+  "languageArabic": "العربية",
+  "greeting": "Hello, {name}",
+  "@greeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBody1": "Student System connects what you study with what you do, for your mind, your body and your habits.",
+  "welcomeTitle2": "Knowledge becomes action",
+  "welcomeBody2": "Read a short idea, check what you understood, then try it in real life: a workout, a study technique or a small experiment.",
+  "welcomeTitle3": "Progress that means something",
+  "welcomeBody3": "You earn XP for real effort only. Rest days never cost you anything.",
+  "notMedicalAdvice": "Student System shares general information. It is not medical advice.",
+  "chooseLanguage": "Choose your language",
+  "next": "Next",
+  "getStarted": "Get started",
+  "continueButton": "Continue",
+  "finish": "Finish",
+  "profileTitle": "About you",
+  "profileNameLabel": "What should we call you? (optional)",
+  "profileAgeLabel": "Your age",
+  "ageUnder16": "Under 16",
+  "age16to17": "16 to 17",
+  "age18to24": "18 to 24",
+  "age25to34": "25 to 34",
+  "age35plus": "35 or older",
+  "under16Notice": "Student System is for people aged 16 and over for now. A version designed for younger students is planned.",
+  "profileGoalsLabel": "What do you want to improve? (optional)",
+  "goalStudy": "Study better",
+  "goalFitness": "Get fitter",
+  "goalMind": "Sharpen my mind",
+  "goalHabits": "Build better habits",
+  "profileFitnessLabel": "Your fitness level",
+  "fitnessBeginner": "Beginner",
+  "fitnessIntermediate": "Intermediate",
+  "fitnessAdvanced": "Advanced",
+  "profileEquipmentLabel": "Equipment you can use",
+  "equipmentNone": "No equipment",
+  "equipmentDumbbells": "Dumbbells",
+  "equipmentPullUpBar": "Pull-up bar",
+  "equipmentBands": "Resistance bands",
+  "equipmentGym": "Gym",
+  "safetyTitle": "Before you exercise",
+  "safetyIntro": "Two quick questions help us keep workouts safe for you.",
+  "safetyQuestionDoctor": "Has a doctor told you to avoid exercise, or that you have a heart condition?",
+  "safetyQuestionSymptoms": "Do you feel chest pain, faintness or dizziness during physical activity?",
+  "yes": "Yes",
+  "no": "No",
+  "safetyRestrictedNotice": "We will suggest gentle activity only. Please talk to a doctor or qualified professional before starting harder exercise.",
+  "settingsProfile": "Your profile",
+  "settingsPrivacy": "Privacy",
+  "privacyLocal": "Your data is stored only on this device. Nothing is sent to a server.",
+  "resetData": "Reset all data",
+  "resetConfirmTitle": "Delete all your data?",
+  "resetConfirmBody": "Your profile and settings will be removed from this device. This cannot be undone.",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "noName": "No name set"
 }

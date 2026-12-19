@@ -66,4 +66,172 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get languageArabic => 'العربية';
+
+  @override
+  String greeting(String name) {
+    return 'مرحبًا، $name';
+  }
+
+  @override
+  String get welcomeBody1 =>
+      'يربط نظام الطالب ما تدرسه بما تفعله، لعقلك وجسدك وعاداتك.';
+
+  @override
+  String get welcomeTitle2 => 'المعرفة تصبح فعلًا';
+
+  @override
+  String get welcomeBody2 =>
+      'اقرأ فكرة قصيرة، وتحقّق مما فهمته، ثم جرّبها في حياتك: تمرين أو أسلوب دراسة أو تجربة صغيرة.';
+
+  @override
+  String get welcomeTitle3 => 'تقدّم له معنى';
+
+  @override
+  String get welcomeBody3 =>
+      'تكسب نقاط الخبرة مقابل الجهد الحقيقي فقط، وأيام الراحة لا تُنقص منك شيئًا.';
+
+  @override
+  String get notMedicalAdvice =>
+      'يقدّم نظام الطالب معلومات عامة، وليس نصيحة طبية.';
+
+  @override
+  String get chooseLanguage => 'اختر لغتك';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get getStarted => 'ابدأ';
+
+  @override
+  String get continueButton => 'متابعة';
+
+  @override
+  String get finish => 'إنهاء';
+
+  @override
+  String get profileTitle => 'عنك';
+
+  @override
+  String get profileNameLabel => 'بماذا نناديك؟ (اختياري)';
+
+  @override
+  String get profileAgeLabel => 'عمرك';
+
+  @override
+  String get ageUnder16 => 'أقل من 16';
+
+  @override
+  String get age16to17 => '16 إلى 17';
+
+  @override
+  String get age18to24 => '18 إلى 24';
+
+  @override
+  String get age25to34 => '25 إلى 34';
+
+  @override
+  String get age35plus => '35 أو أكثر';
+
+  @override
+  String get under16Notice =>
+      'نظام الطالب مخصّص حاليًا لمن هم في سن 16 فما فوق، ونخطط لنسخة مصمّمة للطلاب الأصغر سنًا.';
+
+  @override
+  String get profileGoalsLabel => 'ما الذي تريد تحسينه؟ (اختياري)';
+
+  @override
+  String get goalStudy => 'الدراسة بفعالية';
+
+  @override
+  String get goalFitness => 'اللياقة البدنية';
+
+  @override
+  String get goalMind => 'تنمية التفكير';
+
+  @override
+  String get goalHabits => 'بناء عادات أفضل';
+
+  @override
+  String get profileFitnessLabel => 'مستوى لياقتك';
+
+  @override
+  String get fitnessBeginner => 'مبتدئ';
+
+  @override
+  String get fitnessIntermediate => 'متوسط';
+
+  @override
+  String get fitnessAdvanced => 'متقدّم';
+
+  @override
+  String get profileEquipmentLabel => 'الأدوات المتاحة لك';
+
+  @override
+  String get equipmentNone => 'بدون أدوات';
+
+  @override
+  String get equipmentDumbbells => 'أثقال يدوية';
+
+  @override
+  String get equipmentPullUpBar => 'عقلة';
+
+  @override
+  String get equipmentBands => 'أحزمة مقاومة';
+
+  @override
+  String get equipmentGym => 'نادٍ رياضي';
+
+  @override
+  String get safetyTitle => 'قبل أن تتمرّن';
+
+  @override
+  String get safetyIntro => 'سؤالان سريعان يساعداننا على جعل التمارين آمنة لك.';
+
+  @override
+  String get safetyQuestionDoctor =>
+      'هل أخبرك طبيب بتجنّب التمارين، أو بأن لديك مشكلة في القلب؟';
+
+  @override
+  String get safetyQuestionSymptoms =>
+      'هل تشعر بألم في الصدر أو إغماء أو دوخة أثناء النشاط البدني؟';
+
+  @override
+  String get yes => 'نعم';
+
+  @override
+  String get no => 'لا';
+
+  @override
+  String get safetyRestrictedNotice =>
+      'سنقترح عليك نشاطًا خفيفًا فقط. يُرجى استشارة طبيب أو مختص مؤهّل قبل البدء بتمارين أصعب.';
+
+  @override
+  String get settingsProfile => 'ملفك الشخصي';
+
+  @override
+  String get settingsPrivacy => 'الخصوصية';
+
+  @override
+  String get privacyLocal =>
+      'تُحفظ بياناتك على هذا الجهاز فقط، ولا يُرسل أي شيء إلى خادم.';
+
+  @override
+  String get resetData => 'حذف جميع البيانات';
+
+  @override
+  String get resetConfirmTitle => 'حذف جميع بياناتك؟';
+
+  @override
+  String get resetConfirmBody =>
+      'ستُحذف بيانات ملفك الشخصي وإعداداتك من هذا الجهاز، ولا يمكن التراجع عن ذلك.';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get noName => 'لم يُحدَّد اسم';
 }
