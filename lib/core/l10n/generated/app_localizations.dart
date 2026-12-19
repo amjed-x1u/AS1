@@ -590,7 +590,7 @@ abstract class AppLocalizations {
   /// No description provided for @xpHow1.
   ///
   /// In en, this message translates to:
-  /// **'Study sessions, workouts and Knowledge Cards earn XP. They arrive in milestones 4 to 6.'**
+  /// **'Study sessions, workouts, Knowledge Cards and daily quests earn XP.'**
   String get xpHow1;
 
   /// No description provided for @xpHow2.
@@ -1292,7 +1292,7 @@ abstract class AppLocalizations {
   /// No description provided for @xpWorkoutTooShort.
   ///
   /// In en, this message translates to:
-  /// **'Finish at least half of the sets to earn XP. The workout is still saved.'**
+  /// **'Finish at least half the sets, over at least half the planned time, to earn workout XP. The workout is still saved.'**
   String get xpWorkoutTooShort;
 
   /// No description provided for @xpWorkoutLimit.
@@ -1624,6 +1624,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'+{xp} XP · {attribute}'**
   String questBonus(int xp, String attribute);
+
+  /// No description provided for @topicAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get topicAll;
+
+  /// No description provided for @topicLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get topicLearning;
+
+  /// No description provided for @topicBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Body'**
+  String get topicBody;
+
+  /// No description provided for @topicHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get topicHealth;
+
+  /// No description provided for @topicMind.
+  ///
+  /// In en, this message translates to:
+  /// **'Mind'**
+  String get topicMind;
 }
 
 class _AppLocalizationsDelegate

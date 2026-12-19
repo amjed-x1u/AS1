@@ -131,7 +131,7 @@
   "attrDiscipline": "Discipline",
   "attrConsistency": "Consistency",
   "xpHowTitle": "How you earn XP",
-  "xpHow1": "Study sessions, workouts and Knowledge Cards earn XP. They arrive in milestones 4 to 6.",
+  "xpHow1": "Study sessions, workouts, Knowledge Cards and daily quests earn XP.",
   "xpHow2": "Each activity pays once, with fair daily limits.",
   "xpHow3": "Rest days never remove XP or attribute points.",
   "studyTodayMinutes": "{minutes} min focused today",
@@ -439,7 +439,7 @@
       }
     }
   },
-  "xpWorkoutTooShort": "Finish at least half of the sets to earn XP. The workout is still saved.",
+  "xpWorkoutTooShort": "Finish at least half the sets, over at least half the planned time, to earn workout XP. The workout is still saved.",
   "xpWorkoutLimit": "You already earned workout XP today. Rest is part of training too.",
   "backToTrain": "Back to Train",
   "leaveWorkoutTitle": "Leave the workout?",
@@ -538,5 +538,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "topicAll": "All",
+  "topicLearning": "Learning",
+  "topicBody": "Body",
+  "topicHealth": "Health",
+  "topicMind": "Mind"
 }

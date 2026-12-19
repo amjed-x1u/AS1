@@ -144,6 +144,7 @@ void main() {
         c.completeSet(p);
         c.skipRest();
       }
+      clock.advance(Duration(minutes: p.minutes ~/ 2));
       c.stop(); // no-op when already finished
       expect(container.read(provider).phase, WorkoutPhase.summary);
       await c.save(p, effort: 6, notes: '  felt good  ');
@@ -191,6 +192,24 @@ void main() {
       await run(plan('beginner_cardio'));
       final events = await DriftXpRepository(db).all();
       expect(events.single.attribute, Attribute.endurance);
+    });
+
+    test('tapping through too fast is saved without XP', () async {
+      final p = plan('beginner_full');
+      final provider = workoutControllerProvider(p.id);
+      container.listen(provider, (_, _) {});
+      final c = container.read(provider.notifier);
+      c.start();
+      for (var i = 0; i < p.totalSets; i++) {
+        clock.advance(const Duration(seconds: 2));
+        c.completeSet(p);
+        c.skipRest();
+      }
+      await c.save(p);
+      final result = container.read(provider).result!;
+      expect(result.setsDone, 8);
+      expect(result.outcome, AwardOutcome.notEligible);
+      expect(result.xp, 0);
     });
 
     test('less than half the sets is saved without XP', () async {
@@ -242,6 +261,7 @@ void main() {
     }
     expect(find.text('How did it go?'), findsOneWidget);
     expect(find.text('8 of 8 sets done'), findsOneWidget);
+    clock.advance(const Duration(minutes: 20));
     await tapText(tester, 'Save workout');
     expect(find.text('Workout saved'), findsOneWidget);
     expect(find.text('+30 XP'), findsOneWidget);
