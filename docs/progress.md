@@ -508,3 +508,11 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   and Arabic wording, and a widget test with a saved workout 3 days ago.
   The web build compiles; the label was checked in widget tests, because a
   browser check needs a finished workout first.
+
+## Fix: "Back to Study" after continuing from Today
+
+- **Fixed:** a session continued with "Keep going" on the Today tab ended
+  with "Back to Study" taking you to Today. Both "Back to Study" buttons
+  (after saving and on the break screen) now always open the Study tab.
+- **Tested:** a new widget test failed before the fix and passes after it;
+  `flutter test` (125 tests pass).

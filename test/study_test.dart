@@ -529,6 +529,38 @@ void main() {
     expect(find.textContaining('No sessions yet.'), findsOneWidget);
   });
 
+  testWidgets('Back to Study goes to Study after a session from Today', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+    final clock = FakeClock(DateTime(2026, 12, 19, 9));
+    final db = memoryDatabase();
+    addTearDown(db.close);
+    await tester.runAsync(() async {
+      final maths = await DriftStudyRepository(db).addSubject('Maths', 0);
+      await DriftSettingsRepository(db).write(
+        'activeFocus',
+        ActiveFocus(
+          subjectId: maths.id,
+          plannedMinutes: 25,
+          startedAt: clock.now,
+          focusedBefore: const Duration(minutes: 25),
+          runningSince: null,
+          atCheckout: true,
+        ).encode(),
+      );
+    });
+    await pumpApp(tester, db: db, withProfile: true, clock: clock.call);
+
+    // Continue from the Today tab.
+    await tapText(tester, 'Keep going');
+    await tapText(tester, 'Save session');
+    await tapText(tester, 'Back to Study');
+    expect(find.text('Your subjects'), findsOneWidget);
+  });
+
   testWidgets('cancelling a session asks first and saves nothing', (
     tester,
   ) async {
