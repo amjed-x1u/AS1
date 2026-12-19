@@ -1454,6 +1454,717 @@
      "url": "https://doi.org/10.1016/S0065-2601(06)38002-1"
     }
    ]
+  },
+  {
+   "id": "worked_examples",
+   "topic": "learning",
+   "attribute": "intelligence",
+   "evidence": "established",
+   "minutes": 2,
+   "icon": "menu_book",
+   "title": {
+    "en": "Learn from worked examples",
+    "ar": "تعلّم من الأمثلة المحلولة"
+   },
+   "summary": {
+    "en": "When a topic is new, studying solved examples first helps more than struggling alone.",
+    "ar": "عندما يكون الموضوع جديدًا، تساعدك دراسة أمثلة محلولة أولًا أكثر من المحاولة وحدك."
+   },
+   "body": {
+    "en": "When you meet a new kind of problem, your working memory is busy just keeping track of everything. Trying to solve it alone can use all that effort on searching, with little left for learning how it works.\n\nStudies, starting with algebra classes in the 1980s, found that beginners who studied step-by-step solved examples learned faster than those who only practised solving. A good way is to alternate: study one solved example, then solve a similar problem yourself.\n\nThis works best for beginners. Once you know a topic well, solving problems on your own becomes more useful than reading more examples.",
+    "ar": "عندما تقابل نوعًا جديدًا من المسائل، تنشغل ذاكرتك العاملة بمتابعة كل شيء. وقد تستهلك محاولة الحل وحدك هذا الجهد كله في البحث، فلا يبقى الكثير لفهم طريقة الحل.\n\nوجدت دراسات، بدأت في فصول الجبر في الثمانينيات، أن المبتدئين الذين درسوا أمثلة محلولة خطوة بخطوة تعلّموا أسرع ممن اكتفوا بالتدريب على الحل. والطريقة الجيدة هي التناوب: ادرس مثالًا محلولًا واحدًا، ثم حلّ مسألة مشابهة بنفسك.\n\nينجح هذا أكثر مع المبتدئين. فعندما تتقن الموضوع، يصبح حل المسائل وحدك أنفع من قراءة المزيد من الأمثلة."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "Who gains the most from worked examples?",
+      "ar": "من يستفيد أكثر من الأمثلة المحلولة؟"
+     },
+     "options": [
+      {
+       "en": "Beginners in a topic",
+       "ar": "المبتدئون في الموضوع"
+      },
+      {
+       "en": "Experts in a topic",
+       "ar": "الخبراء في الموضوع"
+      },
+      {
+       "en": "Everyone equally, always",
+       "ar": "الجميع بالتساوي دائمًا"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "For experts, solving problems alone becomes more useful.",
+      "ar": "بالنسبة للخبراء، يصبح حل المسائل وحدهم أنفع."
+     }
+    },
+    {
+     "prompt": {
+      "en": "What is a good way to use worked examples?",
+      "ar": "ما الطريقة الجيدة لاستخدام الأمثلة المحلولة؟"
+     },
+     "options": [
+      {
+       "en": "Read ten examples and never practise",
+       "ar": "اقرأ عشرة أمثلة ولا تتدرّب أبدًا"
+      },
+      {
+       "en": "Study one example, then solve a similar problem yourself",
+       "ar": "ادرس مثالًا واحدًا، ثم حلّ مسألة مشابهة بنفسك"
+      },
+      {
+       "en": "Skip examples and guess",
+       "ar": "تجاوز الأمثلة وخمّن"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "Alternating examples and practice combines both benefits.",
+      "ar": "التناوب بين الأمثلة والتدريب يجمع الفائدتين."
+     }
+    },
+    {
+     "prompt": {
+      "en": "Why can solving alone be hard at the start?",
+      "ar": "لماذا قد يكون الحل وحدك صعبًا في البداية؟"
+     },
+     "options": [
+      {
+       "en": "Working memory is busy searching for a way",
+       "ar": "لأن الذاكرة العاملة مشغولة بالبحث عن طريقة"
+      },
+      {
+       "en": "Problems are always too long",
+       "ar": "لأن المسائل طويلة دائمًا"
+      },
+      {
+       "en": "Examples are not allowed",
+       "ar": "لأن الأمثلة غير مسموحة"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "Searching uses effort that could go into learning the method.",
+      "ar": "البحث يستهلك جهدًا كان يمكن أن يذهب لتعلّم الطريقة."
+     }
+    }
+   ],
+   "action": {
+    "kind": "study",
+    "minutes": 25,
+    "instructions": {
+     "en": "Pick a subject with problems to solve. In a 25-minute focus session, take turns: study one solved example step by step, then close it and solve a similar problem yourself. Repeat with two or three pairs.",
+     "ar": "اختر مادة فيها مسائل للحل. في جلسة تركيز مدتها 25 دقيقة، ناوب: ادرس مثالًا محلولًا خطوة بخطوة، ثم أغلقه وحلّ مسألة مشابهة بنفسك. كرّر ذلك مع زوجين أو ثلاثة."
+    },
+    "gentle": null,
+    "safety": null
+   },
+   "reflection": {
+    "en": "Did solving the similar problem feel easier after the example? Where did you still get stuck?",
+    "ar": "هل شعرت أن حل المسألة المشابهة أسهل بعد المثال؟ وأين ما زلت تتعثّر؟"
+   },
+   "sources": [
+    {
+     "title": "Sweller & Cooper (1985), The use of worked examples as a substitute for problem solving in learning algebra",
+     "url": "https://doi.org/10.1207/s1532690xci0201_3"
+    }
+   ]
+  },
+  {
+   "id": "dual_coding",
+   "topic": "learning",
+   "attribute": "intelligence",
+   "evidence": "established",
+   "minutes": 2,
+   "icon": "image",
+   "title": {
+    "en": "Words plus pictures",
+    "ar": "الكلمات مع الصور"
+   },
+   "summary": {
+    "en": "Pairing what you read with a simple drawing or diagram gives your memory two ways in.",
+    "ar": "ربط ما تقرأه برسم بسيط أو مخطط يمنح ذاكرتك طريقين للتذكّر."
+   },
+   "body": {
+    "en": "Dual coding means learning the same idea in two forms: words and a picture. A timeline for history, a labelled sketch of a cell, or a flow chart of a process all count.\n\nResearch on dual coding and on learning with words and pictures suggests that people often remember and understand better when both are used together, because there are two connected memories to find later.\n\nThe drawing does not need to be beautiful. Making it yourself, and checking it matches the text, is part of the learning. Pictures that only decorate the page, without explaining anything, do not help.",
+    "ar": "الترميز المزدوج يعني تعلّم الفكرة نفسها بشكلين: كلمات وصورة. خط زمني في التاريخ، أو رسم مبسّط لخلية مع أسماء أجزائها، أو مخطط لخطوات عملية، كلها أمثلة.\n\nتشير الأبحاث حول الترميز المزدوج والتعلّم بالكلمات والصور إلى أن الناس يتذكرون ويفهمون غالبًا بشكل أفضل عند استخدام الاثنين معًا، لأن هناك ذكريين مترابطين يمكن الوصول إليهما لاحقًا.\n\nلا يلزم أن يكون الرسم جميلًا. رسمه بنفسك والتأكد من مطابقته للنص جزء من التعلّم. أما الصور التي تزيّن الصفحة فقط دون أن تشرح شيئًا فلا تساعد."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "What is dual coding?",
+      "ar": "ما هو الترميز المزدوج؟"
+     },
+     "options": [
+      {
+       "en": "Reading the same page twice",
+       "ar": "قراءة الصفحة نفسها مرتين"
+      },
+      {
+       "en": "Learning an idea as words and as a picture",
+       "ar": "تعلّم الفكرة بالكلمات وبالصورة"
+      },
+      {
+       "en": "Studying two subjects at once",
+       "ar": "مذاكرة مادتين في الوقت نفسه"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "Two forms of the same idea give two ways to remember it.",
+      "ar": "شكلان للفكرة نفسها يمنحان طريقين لتذكّرها."
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which picture helps learning most?",
+      "ar": "أي صورة تساعد التعلّم أكثر؟"
+     },
+     "options": [
+      {
+       "en": "A diagram that explains the steps in the text",
+       "ar": "مخطط يشرح الخطوات الموجودة في النص"
+      },
+      {
+       "en": "A nice photo unrelated to the topic",
+       "ar": "صورة جميلة لا علاقة لها بالموضوع"
+      },
+      {
+       "en": "Coloured borders around the page",
+       "ar": "حدود ملوّنة حول الصفحة"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "Pictures help when they explain, not when they only decorate.",
+      "ar": "الصور تساعد عندما تشرح، لا عندما تزيّن فقط."
+     }
+    },
+    {
+     "prompt": {
+      "en": "Does your drawing need to be beautiful?",
+      "ar": "هل يجب أن يكون رسمك جميلًا؟"
+     },
+     "options": [
+      {
+       "en": "Yes, or it will not work",
+       "ar": "نعم، وإلا فلن ينجح"
+      },
+      {
+       "en": "No, simple is fine if it matches the text",
+       "ar": "لا، البسيط يكفي إذا طابق النص"
+      },
+      {
+       "en": "Only if someone else draws it",
+       "ar": "فقط إذا رسمه شخص آخر"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "Making it and checking it against the text is what helps.",
+      "ar": "ما يساعد هو رسمه بنفسك ومطابقته مع النص."
+     }
+    }
+   ],
+   "action": {
+    "kind": "study",
+    "minutes": 25,
+    "instructions": {
+     "en": "In a 25-minute focus session, take one page of notes and turn it into a simple diagram: a timeline, a flow chart or a labelled sketch. Then cover the notes and explain the diagram out loud.",
+     "ar": "في جلسة تركيز مدتها 25 دقيقة، خذ صفحة واحدة من ملاحظاتك وحوّلها إلى مخطط بسيط: خط زمني أو مخطط خطوات أو رسم مع أسماء الأجزاء. ثم غطِّ الملاحظات واشرح المخطط بصوت مسموع."
+    },
+    "gentle": null,
+    "safety": null
+   },
+   "reflection": {
+    "en": "What did you draw? Was any part of the notes hard to turn into a picture, and why?",
+    "ar": "ماذا رسمت؟ هل كان جزء من الملاحظات صعب التحويل إلى صورة، ولماذا؟"
+   },
+   "sources": [
+    {
+     "title": "Clark & Paivio (1991), Dual coding theory and education",
+     "url": "https://doi.org/10.1007/BF01320076"
+    }
+   ]
+  },
+  {
+   "id": "study_breaks",
+   "topic": "mind",
+   "attribute": "focus",
+   "evidence": "emerging",
+   "minutes": 2,
+   "icon": "coffee",
+   "title": {
+    "en": "Short breaks",
+    "ar": "استراحات قصيرة"
+   },
+   "summary": {
+    "en": "Breaks of a few minutes can leave you feeling less tired during long study.",
+    "ar": "الاستراحات القصيرة لبضع دقائق قد تخفف شعورك بالتعب أثناء المذاكرة الطويلة."
+   },
+   "body": {
+    "en": "Long stretches of work without a pause can leave you drained. A microbreak is a short pause of up to about 10 minutes: standing up, stretching, getting water or looking out of a window.\n\nA 2022 review of many studies found that microbreaks made people feel more energetic and less tired. The effect on how well they performed was smaller and less clear, so breaks are best seen as a way to keep going, not a shortcut to better grades.\n\nWhat you do in the break matters. Scrolling on your phone can pull you away for much longer than planned, while moving your body or resting your eyes is easy to end.",
+    "ar": "العمل لفترات طويلة دون توقف قد يُنهكك. الاستراحة القصيرة هي توقف لمدة تصل إلى نحو 10 دقائق: أن تقف، أو تتمدّد، أو تشرب ماءً، أو تنظر من النافذة.\n\nوجدت مراجعة عام 2022 لعدد كبير من الدراسات أن الاستراحات القصيرة جعلت الناس يشعرون بنشاط أكبر وتعب أقل. أما أثرها على مستوى الأداء فكان أصغر وأقل وضوحًا، لذا من الأفضل اعتبار الاستراحات وسيلة للاستمرار، لا طريقًا مختصرًا لدرجات أعلى.\n\nما تفعله في الاستراحة مهم. تصفّح الهاتف قد يأخذك وقتًا أطول بكثير مما خططت، بينما تحريك جسمك أو إراحة عينيك من السهل إنهاؤه."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "What did the 2022 review find most clearly?",
+      "ar": "ما الذي وجدته مراجعة 2022 بوضوح أكبر؟"
+     },
+     "options": [
+      {
+       "en": "Breaks double test scores",
+       "ar": "الاستراحات تضاعف درجات الاختبارات"
+      },
+      {
+       "en": "People felt more energetic and less tired",
+       "ar": "شعر الناس بنشاط أكبر وتعب أقل"
+      },
+      {
+       "en": "Breaks are never useful",
+       "ar": "الاستراحات غير مفيدة أبدًا"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "The effect on feeling was clear; the effect on performance was smaller.",
+      "ar": "الأثر على الشعور كان واضحًا، أما الأثر على الأداء فكان أصغر."
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which break is easiest to end on time?",
+      "ar": "أي استراحة أسهل في إنهائها في وقتها؟"
+     },
+     "options": [
+      {
+       "en": "Stretching and getting water",
+       "ar": "التمدّد وشرب الماء"
+      },
+      {
+       "en": "Scrolling social media",
+       "ar": "تصفّح مواقع التواصل"
+      },
+      {
+       "en": "Starting a TV episode",
+       "ar": "بدء حلقة مسلسل"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "Moving or resting your eyes has a natural end; feeds do not.",
+      "ar": "الحركة أو إراحة العينين لها نهاية طبيعية، أما التصفّح فلا."
+     }
+    },
+    {
+     "prompt": {
+      "en": "How long is a microbreak?",
+      "ar": "كم تدوم الاستراحة القصيرة؟"
+     },
+     "options": [
+      {
+       "en": "Up to about 10 minutes",
+       "ar": "حتى نحو 10 دقائق"
+      },
+      {
+       "en": "At least an hour",
+       "ar": "ساعة على الأقل"
+      },
+      {
+       "en": "Exactly 30 seconds",
+       "ar": "30 ثانية بالضبط"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "Microbreaks are short pauses of a few minutes.",
+      "ar": "الاستراحات القصيرة توقفات لبضع دقائق."
+     }
+    }
+   ],
+   "action": {
+    "kind": "study",
+    "minutes": 55,
+    "instructions": {
+     "en": "Do two 25-minute focus sessions with a 5-minute break between them. In the break, stand up, stretch or get water, and leave your phone where it is. Notice how you feel at the start of the second session.",
+     "ar": "قم بجلستي تركيز مدة كل منهما 25 دقيقة، مع استراحة 5 دقائق بينهما. في الاستراحة، قف أو تمدّد أو اشرب ماءً، واترك هاتفك في مكانه. لاحظ شعورك في بداية الجلسة الثانية."
+    },
+    "gentle": null,
+    "safety": null
+   },
+   "reflection": {
+    "en": "How did you feel when the second session started? What will you do in your breaks from now on?",
+    "ar": "كيف شعرت عند بداية الجلسة الثانية؟ وماذا ستفعل في استراحاتك من الآن؟"
+   },
+   "sources": [
+    {
+     "title": "Albulescu et al. (2022), Give me a break! A systematic review and meta-analysis on the efficacy of micro-breaks",
+     "url": "https://doi.org/10.1371/journal.pone.0272460"
+    }
+   ]
+  },
+  {
+   "id": "slow_breathing",
+   "topic": "mind",
+   "attribute": "focus",
+   "evidence": "emerging",
+   "minutes": 2,
+   "icon": "air",
+   "title": {
+    "en": "Slow breathing",
+    "ar": "التنفس البطيء"
+   },
+   "summary": {
+    "en": "A few minutes of slow, calm breathing may help you feel more relaxed before a test.",
+    "ar": "بضع دقائق من التنفس البطيء والهادئ قد تساعدك على الشعور بالاسترخاء قبل الاختبار."
+   },
+   "body": {
+    "en": "Slow breathing means breathing in and out more slowly than usual, often around six breaths a minute: about five seconds in and five seconds out.\n\nA systematic review of studies on slow breathing found links with feeling calmer and more relaxed, and with changes in heart rhythm that go with relaxation. Many studies were small, so the evidence is still emerging.\n\nIt is a simple tool to try before an exam or when you feel tense. It is not a treatment. If worry or panic often gets in the way of your life, talk to someone you trust or a doctor.",
+    "ar": "التنفس البطيء يعني أن تشهق وتزفر أبطأ من المعتاد، غالبًا نحو ست مرات في الدقيقة: قرابة خمس ثوانٍ شهيقًا وخمس ثوانٍ زفيرًا.\n\nوجدت مراجعة منهجية لدراسات التنفس البطيء ارتباطًا بالشعور بالهدوء والاسترخاء، وبتغيرات في نظم القلب تصاحب الاسترخاء. كثير من هذه الدراسات كان صغيرًا، لذا ما زالت الأدلة ناشئة.\n\nإنها أداة بسيطة تجرّبها قبل الامتحان أو عندما تشعر بالتوتر، وليست علاجًا. إذا كان القلق أو الهلع يعيق حياتك كثيرًا، فتحدّث مع شخص تثق به أو مع طبيب."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "About how many breaths a minute is slow breathing?",
+      "ar": "كم نفسًا في الدقيقة تقريبًا في التنفس البطيء؟"
+     },
+     "options": [
+      {
+       "en": "About 6",
+       "ar": "نحو 6"
+      },
+      {
+       "en": "About 30",
+       "ar": "نحو 30"
+      },
+      {
+       "en": "About 60",
+       "ar": "نحو 60"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "Around five seconds in and five seconds out gives about six a minute.",
+      "ar": "خمس ثوانٍ شهيقًا وخمس زفيرًا تعطي نحو ست مرات في الدقيقة."
+     }
+    },
+    {
+     "prompt": {
+      "en": "How strong is the evidence?",
+      "ar": "ما مدى قوة الأدلة؟"
+     },
+     "options": [
+      {
+       "en": "Proven to cure anxiety",
+       "ar": "ثبت أنه يعالج القلق"
+      },
+      {
+       "en": "Emerging: promising, but many studies were small",
+       "ar": "ناشئة: واعدة، لكن كثيرًا من الدراسات كان صغيرًا"
+      },
+      {
+       "en": "There is no research at all",
+       "ar": "لا توجد أبحاث إطلاقًا"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "Results are promising, but more and larger studies are needed.",
+      "ar": "النتائج واعدة، لكن نحتاج إلى دراسات أكثر وأكبر."
+     }
+    },
+    {
+     "prompt": {
+      "en": "What should you do if worry often gets in the way of your life?",
+      "ar": "ماذا تفعل إذا كان القلق يعيق حياتك كثيرًا؟"
+     },
+     "options": [
+      {
+       "en": "Only breathe slowly and tell no one",
+       "ar": "اكتفِ بالتنفس البطيء ولا تخبر أحدًا"
+      },
+      {
+       "en": "Talk to someone you trust or a doctor",
+       "ar": "تحدّث مع شخص تثق به أو مع طبيب"
+      },
+      {
+       "en": "Stop studying for good",
+       "ar": "توقّف عن المذاكرة نهائيًا"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "Breathing is a simple tool, not a treatment.",
+      "ar": "التنفس أداة بسيطة، وليس علاجًا."
+     }
+    }
+   ],
+   "action": {
+    "kind": "experiment",
+    "minutes": 5,
+    "instructions": {
+     "en": "Sit comfortably. For 3 minutes, breathe in through your nose for about 5 seconds and out slowly for about 5 seconds. Before and after, rate how tense you feel from 1 to 10.",
+     "ar": "اجلس بشكل مريح. لمدة 3 دقائق، تنفّس من أنفك نحو 5 ثوانٍ، ثم ازفر ببطء نحو 5 ثوانٍ. قبل التمرين وبعده، قيّم مدى توترك من 1 إلى 10."
+    },
+    "gentle": null,
+    "safety": {
+     "en": "If you feel dizzy or short of breath, go back to normal breathing.",
+     "ar": "إذا شعرت بدوخة أو ضيق في التنفس، فعُد إلى تنفسك الطبيعي."
+    }
+   },
+   "reflection": {
+    "en": "What were your tension scores before and after? When could this help you this week?",
+    "ar": "ما تقييمك للتوتر قبل التمرين وبعده؟ ومتى قد يساعدك هذا هذا الأسبوع؟"
+   },
+   "sources": [
+    {
+     "title": "Zaccaro et al. (2018), How breath-control can change your life: a systematic review on psycho-physiological correlates of slow breathing",
+     "url": "https://doi.org/10.3389/fnhum.2018.00353"
+    }
+   ]
+  },
+  {
+   "id": "sleep_schedule",
+   "topic": "health",
+   "attribute": "discipline",
+   "evidence": "emerging",
+   "minutes": 2,
+   "icon": "schedule",
+   "title": {
+    "en": "A regular sleep schedule",
+    "ar": "مواعيد نوم منتظمة"
+   },
+   "summary": {
+    "en": "Going to bed and waking at similar times each day is linked with better grades.",
+    "ar": "النوم والاستيقاظ في أوقات متقاربة كل يوم يرتبط بدرجات أفضل."
+   },
+   "body": {
+    "en": "It is not only how long you sleep. When you sleep also matters. A study of university students tracked their sleep for a month. Students with the most irregular sleep times had lower grades than those with regular times, even when total sleep was similar.\n\nIrregular students also had a later body clock, as if they were living in a different time zone from their classes.\n\nThis study shows a link, not proof of cause: other things could explain part of it. Still, keeping your wake-up time similar on school days and weekends is a simple and safe habit to try.",
+    "ar": "ليست مدة النوم وحدها ما يهم، بل توقيته أيضًا. تابعت دراسة نوم طلاب جامعيين لمدة شهر، فكانت درجات الطلاب الأكثر عدم انتظام في مواعيد نومهم أقل من درجات أصحاب المواعيد المنتظمة، حتى عندما كانت مدة النوم الإجمالية متقاربة.\n\nوكانت ساعة الجسم لدى غير المنتظمين متأخرة، وكأنهم يعيشون في منطقة زمنية مختلفة عن مواعيد محاضراتهم.\n\nهذه الدراسة تُظهر ارتباطًا وليست دليلًا على السببية، فقد تفسّر عوامل أخرى جزءًا منها. ومع ذلك، فإن الحفاظ على موعد استيقاظ متقارب في أيام الدراسة وعطلة نهاية الأسبوع عادة بسيطة وآمنة تستحق التجربة."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "What did the study find about irregular sleepers?",
+      "ar": "ماذا وجدت الدراسة عن غير المنتظمين في النوم؟"
+     },
+     "options": [
+      {
+       "en": "They had lower grades",
+       "ar": "كانت درجاتهم أقل"
+      },
+      {
+       "en": "They had higher grades",
+       "ar": "كانت درجاتهم أعلى"
+      },
+      {
+       "en": "They always slept less",
+       "ar": "كانوا ينامون أقل دائمًا"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "Grades were lower even when total sleep was similar.",
+      "ar": "كانت الدرجات أقل حتى عندما كانت مدة النوم متقاربة."
+     }
+    },
+    {
+     "prompt": {
+      "en": "Does this study prove irregular sleep causes lower grades?",
+      "ar": "هل تثبت الدراسة أن عدم انتظام النوم يسبب انخفاض الدرجات؟"
+     },
+     "options": [
+      {
+       "en": "Yes, it is proven",
+       "ar": "نعم، هذا مثبت"
+      },
+      {
+       "en": "No, it shows a link; other things may explain part of it",
+       "ar": "لا، إنها تُظهر ارتباطًا وقد تفسّر عوامل أخرى جزءًا منه"
+      },
+      {
+       "en": "It shows the opposite",
+       "ar": "إنها تُظهر العكس"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "Studies that observe people show links, not proof of cause.",
+      "ar": "الدراسات التي تراقب الناس تُظهر ارتباطات، لا أدلة على السببية."
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which is a simple habit to try?",
+      "ar": "أي عادة بسيطة يمكن تجربتها؟"
+     },
+     "options": [
+      {
+       "en": "Sleeping until noon at weekends",
+       "ar": "النوم حتى الظهر في العطلة"
+      },
+      {
+       "en": "Changing bedtime every night",
+       "ar": "تغيير موعد النوم كل ليلة"
+      },
+      {
+       "en": "Waking at a similar time every day",
+       "ar": "الاستيقاظ في وقت متقارب كل يوم"
+      }
+     ],
+     "answer": 2,
+     "explanation": {
+      "en": "A steady wake-up time helps keep your body clock regular.",
+      "ar": "موعد استيقاظ ثابت يساعد على انتظام ساعة الجسم."
+     }
+    }
+   ],
+   "action": {
+    "kind": "experiment",
+    "minutes": 5,
+    "instructions": {
+     "en": "For the next 7 days, pick one wake-up time and keep it within 30 minutes every day, weekends too. Each morning, write the time you woke up.",
+     "ar": "خلال الأيام السبعة القادمة، اختر موعد استيقاظ واحدًا والتزم به بفارق لا يتجاوز 30 دقيقة كل يوم، حتى في العطلة. واكتب كل صباح الوقت الذي استيقظت فيه."
+    },
+    "gentle": null,
+    "safety": null
+   },
+   "reflection": {
+    "en": "What wake-up time did you choose? Which day do you think will be hardest, and what will you do about it?",
+    "ar": "ما موعد الاستيقاظ الذي اخترته؟ وأي يوم تتوقع أن يكون الأصعب، وماذا ستفعل حياله؟"
+   },
+   "sources": [
+    {
+     "title": "Phillips et al. (2017), Irregular sleep/wake patterns are associated with poorer academic performance and delayed circadian and sleep/wake timing",
+     "url": "https://doi.org/10.1038/s41598-017-03171-4"
+    }
+   ]
+  },
+  {
+   "id": "move_more",
+   "topic": "body",
+   "attribute": "endurance",
+   "evidence": "established",
+   "minutes": 2,
+   "icon": "directions_run",
+   "title": {
+    "en": "How much movement?",
+    "ar": "كم نحتاج من الحركة؟"
+   },
+   "summary": {
+    "en": "The WHO gives clear weekly targets for activity, and every bit of movement counts.",
+    "ar": "تضع منظمة الصحة العالمية أهدافًا أسبوعية واضحة للنشاط، وكل حركة تُحسب."
+   },
+   "body": {
+    "en": "The World Health Organization (WHO) reviewed a large body of research and published guidelines in 2020.\n\nFor 5 to 17 year olds: an average of at least 60 minutes a day of moderate to vigorous activity, mostly aerobic, plus muscle- and bone-strengthening activity on at least 3 days a week. For adults: at least 150 to 300 minutes of moderate activity a week (or 75 to 150 of vigorous), plus muscle strengthening on 2 or more days.\n\nModerate means you breathe faster but can still talk, like brisk walking. The guidelines also say that some activity is better than none, and that sitting less helps too. If you have a health condition, ask a doctor which amount is right for you.",
+    "ar": "راجعت منظمة الصحة العالمية عددًا كبيرًا من الأبحاث ونشرت إرشادات عام 2020.\n\nللأعمار من 5 إلى 17 سنة: 60 دقيقة يوميًا في المتوسط على الأقل من نشاط متوسط إلى قوي، معظمه هوائي، مع نشاط يقوّي العضلات والعظام 3 أيام في الأسبوع على الأقل. وللبالغين: من 150 إلى 300 دقيقة على الأقل من النشاط المتوسط أسبوعيًا (أو من 75 إلى 150 دقيقة من النشاط القوي)، مع تقوية العضلات يومين أو أكثر.\n\nالنشاط المتوسط يعني أنك تتنفس أسرع لكن تستطيع الكلام، مثل المشي السريع. وتقول الإرشادات أيضًا إن قليلًا من النشاط أفضل من لا شيء، وإن تقليل الجلوس مفيد أيضًا. إذا كانت لديك حالة صحية، فاسأل طبيبًا عن المقدار المناسب لك."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "What does WHO advise for 5 to 17 year olds?",
+      "ar": "بماذا توصي منظمة الصحة العالمية للأعمار من 5 إلى 17 سنة؟"
+     },
+     "options": [
+      {
+       "en": "An average of at least 60 minutes of activity a day",
+       "ar": "60 دقيقة يوميًا في المتوسط على الأقل من النشاط"
+      },
+      {
+       "en": "10 minutes a week",
+       "ar": "10 دقائق في الأسبوع"
+      },
+      {
+       "en": "Only weekend sports",
+       "ar": "رياضة في العطلة فقط"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "Mostly aerobic, plus strengthening on at least 3 days a week.",
+      "ar": "معظمه هوائي، مع تقوية 3 أيام في الأسبوع على الأقل."
+     }
+    },
+    {
+     "prompt": {
+      "en": "What does moderate activity feel like?",
+      "ar": "كيف يكون الشعور أثناء النشاط المتوسط؟"
+     },
+     "options": [
+      {
+       "en": "You cannot speak at all",
+       "ar": "لا تستطيع الكلام إطلاقًا"
+      },
+      {
+       "en": "You breathe faster but can still talk",
+       "ar": "تتنفس أسرع لكن تستطيع الكلام"
+      },
+      {
+       "en": "No change in breathing",
+       "ar": "لا تغيير في التنفس"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "Brisk walking is a common example.",
+      "ar": "المشي السريع مثال شائع."
+     }
+    },
+    {
+     "prompt": {
+      "en": "If you cannot reach the target yet, what do the guidelines say?",
+      "ar": "إذا لم تصل إلى الهدف بعد، ماذا تقول الإرشادات؟"
+     },
+     "options": [
+      {
+       "en": "Do nothing until you can do it all",
+       "ar": "لا تفعل شيئًا حتى تستطيع القيام به كله"
+      },
+      {
+       "en": "Some activity is better than none",
+       "ar": "قليل من النشاط أفضل من لا شيء"
+      },
+      {
+       "en": "Only vigorous exercise counts",
+       "ar": "التمارين القوية وحدها تُحسب"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "Start small and build up over time.",
+      "ar": "ابدأ بالقليل وزِد تدريجيًا."
+     }
+    }
+   ],
+   "action": {
+    "kind": "workout",
+    "minutes": 20,
+    "instructions": {
+     "en": "Today, add up your movement: take a 20-minute brisk walk, or two 10-minute walks. Afterwards, estimate how many active minutes you usually get in a day.",
+     "ar": "اليوم، اجمع دقائق حركتك: امشِ 20 دقيقة بخطى سريعة، أو مرتين لمدة 10 دقائق. بعد ذلك، قدّر كم دقيقة نشاط تحصل عليها عادة في اليوم."
+    },
+    "gentle": {
+     "en": "Take a relaxed 10-minute walk at an easy pace, or stand up and move around for 2 minutes every half hour while you study.",
+     "ar": "امشِ 10 دقائق بوتيرة مريحة، أو قف وتحرّك دقيقتين كل نصف ساعة أثناء المذاكرة."
+    },
+    "safety": {
+     "en": "Stop if you feel chest pain, dizziness or unusual shortness of breath.",
+     "ar": "توقّف إذا شعرت بألم في الصدر أو دوخة أو ضيق تنفس غير معتاد."
+    }
+   },
+   "reflection": {
+    "en": "How many active minutes do you think you get on a normal day? What is one place in your week to add 10 more?",
+    "ar": "كم دقيقة نشاط تعتقد أنك تحصل عليها في يوم عادي؟ وما المكان الواحد في أسبوعك الذي يمكنك أن تضيف فيه 10 دقائق؟"
+   },
+   "sources": [
+    {
+     "title": "Bull et al. (2020), World Health Organization 2020 guidelines on physical activity and sedentary behaviour",
+     "url": "https://doi.org/10.1136/bjsports-2020-102955"
+    }
+   ]
   }
  ]
 }
