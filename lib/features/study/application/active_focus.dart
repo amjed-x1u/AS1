@@ -21,6 +21,8 @@ class ActiveFocus {
     required this.focusedBefore,
     required this.runningSince,
     required this.atCheckout,
+    this.notes = '',
+    this.rating,
   });
 
   final int subjectId;
@@ -32,6 +34,13 @@ class ActiveFocus {
   final DateTime? runningSince;
   final bool atCheckout;
 
+  /// What the user has typed at the check-out so far, so closing the app
+  /// does not lose it.
+  final String notes;
+
+  /// The self-rating chosen at the check-out so far, 1 to 5.
+  final int? rating;
+
   String encode() => jsonEncode({
     'subjectId': subjectId,
     'plannedMinutes': plannedMinutes,
@@ -39,6 +48,8 @@ class ActiveFocus {
     'focusedBefore': focusedBefore.inMilliseconds,
     'runningSince': runningSince?.millisecondsSinceEpoch,
     'atCheckout': atCheckout,
+    if (notes.isNotEmpty) 'notes': notes,
+    if (rating != null) 'rating': rating,
   });
 
   /// Returns `null` when [text] is missing or damaged.
@@ -56,6 +67,8 @@ class ActiveFocus {
             'atCheckout': final bool atCheckout,
           }
           when plannedMinutes > 0) {
+        final notes = json['notes'];
+        final rating = json['rating'];
         return ActiveFocus(
           subjectId: subjectId,
           plannedMinutes: plannedMinutes,
@@ -65,6 +78,8 @@ class ActiveFocus {
               ? null
               : DateTime.fromMillisecondsSinceEpoch(runningSince),
           atCheckout: atCheckout,
+          notes: notes is String ? notes : '',
+          rating: rating is int && rating >= 1 && rating <= 5 ? rating : null,
         );
       }
     } on FormatException {

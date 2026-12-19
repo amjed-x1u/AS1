@@ -437,8 +437,8 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   "Your Math session is still open" with "Keep going". The countdown
   goes on while the app is closed, up to the planned length; a paused
   session stays paused. Only one session can be open at a time. Sessions
-  older than 12 hours are forgotten. Notes typed at the check-out are not
-  kept.
+  older than 12 hours are forgotten. Notes typed at the check-out are kept
+  too (see below).
 - **Tested:** `flutter analyze` (no issues), `flutter test` (113 tests
   pass), and a page reload in the middle of a session in Edge.
 
@@ -454,3 +454,17 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   pass): the content test now expects 21 complete cards with real icons.
   Checked in the Arabic web build: the three cards show at the end of the
   Learn tab.
+
+## Check-out notes survive a closed app
+
+- **Built:** what you type from memory at the check-out, and the 1 to 5
+  rating, are saved with the open session a moment after you stop typing.
+  If the app closes or the page reloads before "Save session", "Keep going"
+  brings you back to the check-out with your notes and rating filled in.
+  The draft is dropped once the session is saved or cancelled.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (118 tests
+  pass): notes and rating come back after a restart, are cleared after
+  saving, are only kept at the check-out, and a bad saved rating is
+  ignored; a widget test shows the restored notes and rating on screen.
+  Not tried in a browser, because reaching the check-out there needs a real
+  session of 10 minutes or more.
