@@ -84,5 +84,54 @@
   "resetConfirmBody": "Your profile and settings will be removed from this device. This cannot be undone.",
   "cancel": "Cancel",
   "delete": "Delete",
-  "noName": "No name set"
+  "noName": "No name set",
+  "levelLabel": "Level {level}",
+  "@levelLabel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "xpProgress": "{current} / {needed} XP to level {next}",
+  "@xpProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "needed": {
+        "type": "int"
+      },
+      "next": {
+        "type": "int"
+      }
+    }
+  },
+  "totalXp": "{xp} XP in total",
+  "@totalXp": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "activeDays": "{count, plural, =0{No active days yet} =1{1 active day} other{{count} active days}}",
+  "@activeDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attributesTitle": "Attributes",
+  "attrIntelligence": "Intelligence",
+  "attrStrength": "Strength",
+  "attrEndurance": "Endurance",
+  "attrFocus": "Focus",
+  "attrDiscipline": "Discipline",
+  "attrConsistency": "Consistency",
+  "xpHowTitle": "How you earn XP",
+  "xpHow1": "Study sessions, workouts and Knowledge Cards earn XP. They arrive in milestones 4 to 6.",
+  "xpHow2": "Each activity pays once, with fair daily limits.",
+  "xpHow3": "Rest days never remove XP or attribute points."
 }

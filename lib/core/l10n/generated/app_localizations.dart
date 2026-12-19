@@ -514,6 +514,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No name set'**
   String get noName;
+
+  /// No description provided for @levelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String levelLabel(int level);
+
+  /// No description provided for @xpProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {needed} XP to level {next}'**
+  String xpProgress(int current, int needed, int next);
+
+  /// No description provided for @totalXp.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP in total'**
+  String totalXp(int xp);
+
+  /// No description provided for @activeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No active days yet} =1{1 active day} other{{count} active days}}'**
+  String activeDays(int count);
+
+  /// No description provided for @attributesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attributes'**
+  String get attributesTitle;
+
+  /// No description provided for @attrIntelligence.
+  ///
+  /// In en, this message translates to:
+  /// **'Intelligence'**
+  String get attrIntelligence;
+
+  /// No description provided for @attrStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get attrStrength;
+
+  /// No description provided for @attrEndurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Endurance'**
+  String get attrEndurance;
+
+  /// No description provided for @attrFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get attrFocus;
+
+  /// No description provided for @attrDiscipline.
+  ///
+  /// In en, this message translates to:
+  /// **'Discipline'**
+  String get attrDiscipline;
+
+  /// No description provided for @attrConsistency.
+  ///
+  /// In en, this message translates to:
+  /// **'Consistency'**
+  String get attrConsistency;
+
+  /// No description provided for @xpHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How you earn XP'**
+  String get xpHowTitle;
+
+  /// No description provided for @xpHow1.
+  ///
+  /// In en, this message translates to:
+  /// **'Study sessions, workouts and Knowledge Cards earn XP. They arrive in milestones 4 to 6.'**
+  String get xpHow1;
+
+  /// No description provided for @xpHow2.
+  ///
+  /// In en, this message translates to:
+  /// **'Each activity pays once, with fair daily limits.'**
+  String get xpHow2;
+
+  /// No description provided for @xpHow3.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest days never remove XP or attribute points.'**
+  String get xpHow3;
 }
 
 class _AppLocalizationsDelegate

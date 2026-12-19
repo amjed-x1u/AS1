@@ -238,4 +238,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noName => 'No name set';
+
+  @override
+  String levelLabel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String xpProgress(int current, int needed, int next) {
+    return '$current / $needed XP to level $next';
+  }
+
+  @override
+  String totalXp(int xp) {
+    return '$xp XP in total';
+  }
+
+  @override
+  String activeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active days',
+      one: '1 active day',
+      zero: 'No active days yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attributesTitle => 'Attributes';
+
+  @override
+  String get attrIntelligence => 'Intelligence';
+
+  @override
+  String get attrStrength => 'Strength';
+
+  @override
+  String get attrEndurance => 'Endurance';
+
+  @override
+  String get attrFocus => 'Focus';
+
+  @override
+  String get attrDiscipline => 'Discipline';
+
+  @override
+  String get attrConsistency => 'Consistency';
+
+  @override
+  String get xpHowTitle => 'How you earn XP';
+
+  @override
+  String get xpHow1 =>
+      'Study sessions, workouts and Knowledge Cards earn XP. They arrive in milestones 4 to 6.';
+
+  @override
+  String get xpHow2 => 'Each activity pays once, with fair daily limits.';
+
+  @override
+  String get xpHow3 => 'Rest days never remove XP or attribute points.';
 }
