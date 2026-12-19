@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:student_system/core/database/app_database.dart';
@@ -85,6 +86,27 @@ void main() {
       );
       final studyBreak = plans.firstWhere((p) => p.id == 'study_break');
       expect(studyBreak.minutes, lessThanOrEqualTo(5));
+    });
+
+    test('plan filters pick short, strength, cardio and gentle plans', () {
+      List<String> ids(PlanFilter f) => [
+        for (final p in plans)
+          if (f.matches(p)) p.id,
+      ];
+      expect(ids(PlanFilter.all), hasLength(plans.length));
+      expect(
+        ids(PlanFilter.short),
+        containsAll(['study_break', 'gentle_stretch']),
+      );
+      expect(ids(PlanFilter.short), isNot(contains('beginner_full')));
+      expect(ids(PlanFilter.cardio), contains('beginner_cardio'));
+      expect(ids(PlanFilter.cardio), isNot(contains('beginner_full')));
+      expect(ids(PlanFilter.strength), contains('beginner_full'));
+      expect(ids(PlanFilter.strength), isNot(contains('gentle_start')));
+      expect(
+        ids(PlanFilter.gentle),
+        containsAll(['gentle_start', 'study_break']),
+      );
     });
 
     test('equipment unlocks plans, and a gym has everything', () {
@@ -242,6 +264,41 @@ void main() {
         clock.advance(const Duration(days: 1));
         expect((await run(plan('beginner_cardio'))).xp, 30);
       },
+    );
+  });
+
+  testWidgets('filters narrow the list of plans on Train', (tester) async {
+    // The asset cache keeps a load from this test's fake clock zone, which
+    // the next test could not finish waiting for.
+    addTearDown(rootBundle.clear);
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+    final clock = FakeClock(DateTime(2026, 12, 19, 17));
+    final db = await pumpApp(tester, withProfile: true, clock: clock.call);
+    addTearDown(db.close);
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Train'),
+      ),
+    );
+    await settle(tester);
+
+    // Filters narrow the list of other plans.
+    await tapText(tester, 'Cardio');
+    await tester.scrollUntilVisible(
+      find.text('Beginner cardio'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Gentle stretching'), findsNothing);
+    await tapText(tester, '15 min or less');
+    await tester.scrollUntilVisible(
+      find.text('Study break moves'),
+      200,
+      scrollable: find.byType(Scrollable).first,
     );
   });
 

@@ -365,5 +365,11 @@
   "noCardsFound": "لا توجد بطاقات تطابق بحثك.",
   "clearSearch": "مسح البحث",
   "focusStillOpen": "جلسة {subject} ما زالت مفتوحة",
-  "focusFinishFirst": "أنهِ جلسة {subject} أو ألغِها أولًا."
+  "focusFinishFirst": "أنهِ جلسة {subject} أو ألغِها أولًا.",
+  "planFilterAll": "الكل",
+  "planFilterShort": "15 دقيقة أو أقل",
+  "planFilterStrength": "قوة",
+  "planFilterCardio": "كارديو",
+  "planFilterGentle": "لطيف",
+  "trainNoMatch": "لا توجد خطط أخرى من هذا النوع تناسب مستواك ومعداتك بعد."
 }

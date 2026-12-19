@@ -1297,4 +1297,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String focusFinishFirst(String subject) {
     return 'أنهِ جلسة $subject أو ألغِها أولًا.';
   }
+
+  @override
+  String get planFilterAll => 'الكل';
+
+  @override
+  String get planFilterShort => '15 دقيقة أو أقل';
+
+  @override
+  String get planFilterStrength => 'قوة';
+
+  @override
+  String get planFilterCardio => 'كارديو';
+
+  @override
+  String get planFilterGentle => 'لطيف';
+
+  @override
+  String get trainNoMatch =>
+      'لا توجد خطط أخرى من هذا النوع تناسب مستواك ومعداتك بعد.';
 }

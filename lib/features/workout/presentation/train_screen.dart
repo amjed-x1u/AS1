@@ -18,17 +18,37 @@ import '../domain/workout.dart';
 
 /// The Train tab: this week's workouts, a suggested plan for the user's
 /// level and equipment, and every other plan that fits them.
-class TrainScreen extends ConsumerWidget {
+class TrainScreen extends ConsumerStatefulWidget {
   const TrainScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TrainScreen> createState() => _TrainScreenState();
+}
+
+class _TrainScreenState extends ConsumerState<TrainScreen> {
+  PlanFilter _filter = PlanFilter.all;
+
+  String _filterLabel(AppLocalizations l10n, PlanFilter f) => switch (f) {
+    PlanFilter.all => l10n.planFilterAll,
+    PlanFilter.short => l10n.planFilterShort,
+    PlanFilter.strength => l10n.planFilterStrength,
+    PlanFilter.cardio => l10n.planFilterCardio,
+    PlanFilter.gentle => l10n.planFilterGentle,
+  };
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final restricted =
         ref.watch(profileControllerProvider).value?.exerciseRestricted ?? false;
     final suggested = ref.watch(suggestedWorkoutProvider);
     final plans = ref.watch(availableWorkoutsProvider);
+    // The suggested plan is already shown above the list.
+    final shown = [
+      for (final p in plans)
+        if (p.id != suggested?.id && _filter.matches(p)) p,
+    ];
     final week = ref.watch(weekWorkoutsProvider).value ?? const [];
     final now = ref.watch(nowProvider);
     final doneToday = week.any(
@@ -90,17 +110,36 @@ class TrainScreen extends ConsumerWidget {
           const SizedBox(height: AppSpacing.lg),
           Text(l10n.trainAllPlans, style: text.titleMedium),
           const SizedBox(height: AppSpacing.sm),
+          if (plans.isNotEmpty) ...[
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
+              children: [
+                for (final f in PlanFilter.values)
+                  ChoiceChip(
+                    label: Text(_filterLabel(l10n, f)),
+                    selected: _filter == f,
+                    onSelected: (_) => setState(() => _filter = f),
+                  ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.sm),
+          ],
           if (plans.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
               child: Text(l10n.trainNoPlans, textAlign: TextAlign.center),
+            )
+          else if (shown.isEmpty && _filter != PlanFilter.all)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
+              child: Text(l10n.trainNoMatch, textAlign: TextAlign.center),
             ),
-          for (final plan in plans)
-            if (plan.id != suggested?.id)
-              Padding(
-                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                child: _PlanTile(plan: plan),
-              ),
+          for (final plan in shown)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: _PlanTile(plan: plan),
+            ),
         ],
       ),
     );

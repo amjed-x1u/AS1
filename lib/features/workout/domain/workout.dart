@@ -178,3 +178,24 @@ abstract final class WorkoutPlanner {
     );
   }
 }
+
+/// Quick filters for the list of plans on the Train tab.
+enum PlanFilter {
+  all,
+
+  /// 15 minutes or less.
+  short,
+  strength,
+  cardio,
+  gentle;
+
+  static const shortMinutes = 15;
+
+  bool matches(WorkoutTemplate plan) => switch (this) {
+    PlanFilter.all => true,
+    PlanFilter.short => plan.minutes <= shortMinutes,
+    PlanFilter.strength => !plan.cardio && !plan.gentle,
+    PlanFilter.cardio => plan.cardio,
+    PlanFilter.gentle => plan.gentle,
+  };
+}

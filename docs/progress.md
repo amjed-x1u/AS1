@@ -468,3 +468,18 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   ignored; a widget test shows the restored notes and rating on screen.
   Not tried in a browser, because reaching the check-out there needs a real
   session of 10 minutes or more.
+
+## Filter workout plans (after M9)
+
+- **Built:** buttons above the list of plans on the Train tab: All,
+  "15 min or less", Strength, Cardio and Gentle. They only narrow the plans
+  that already fit the user's level, equipment and limits; the suggested
+  plan stays at the top. A short message shows when no other plan of that
+  kind fits yet.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (120 tests
+  pass): what each filter picks, and a widget test of Cardio and "15 min or
+  less" on the Train tab. Checked in the Arabic web build: the Gentle filter
+  shows the three gentle plans.
+- **Test tip:** a widget test that loads an asset leaves it in the asset
+  cache; the next widget test in the same file may wait forever for it, so
+  such tests clear `rootBundle` when they end.
