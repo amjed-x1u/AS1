@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -405,6 +406,9 @@ class _DoneState extends State<_Done> {
 
 /// A short break between sessions: a countdown and a tip, then one tap to
 /// start the next session. Breaks give no XP.
+/// The short no-equipment plan offered during a study break.
+const breakPlanId = 'study_break';
+
 class _Break extends ConsumerStatefulWidget {
   const _Break({required this.onNextSession});
 
@@ -477,6 +481,14 @@ class _BreakState extends ConsumerState<_Break> {
             color: over ? AppColors.fitness : AppColors.mind,
             icon: over ? Icons.play_circle_outline : Icons.self_improvement,
           ),
+          if (!over) ...[
+            const SizedBox(height: AppSpacing.sm),
+            OutlinedButton.icon(
+              onPressed: () => context.push(AppRoutes.workout(breakPlanId)),
+              icon: const Icon(Icons.accessibility_new),
+              label: Text(l10n.breakMoves),
+            ),
+          ],
           const Spacer(),
           PrimaryButton(
             label: l10n.nextSession,

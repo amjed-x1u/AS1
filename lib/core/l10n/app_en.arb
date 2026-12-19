@@ -752,5 +752,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "breakMoves": "Do the 5-minute study break moves"
 }

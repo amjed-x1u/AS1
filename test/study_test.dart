@@ -218,6 +218,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('00:00'), findsOneWidget);
     expect(find.textContaining('Break over.'), findsOneWidget);
+    expect(find.text('Do the 5-minute study break moves'), findsNothing);
 
     // One tap back to choosing the next session's length.
     await tapText(tester, 'Start next session');
@@ -226,6 +227,43 @@ void main() {
       () => db.select(db.studySessions).get(),
     );
     expect(sessions, hasLength(1));
+  });
+
+  testWidgets('a break offers the study break moves plan', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+    final clock = FakeClock(DateTime(2026, 12, 19, 9));
+    final db = memoryDatabase();
+    addTearDown(db.close);
+    await tester.runAsync(
+      () => DriftStudyRepository(db).addSubject('Maths', 0),
+    );
+    await pumpApp(tester, db: db, withProfile: true, clock: clock.call);
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Study'),
+      ),
+    );
+    await settle(tester);
+    await tapText(tester, 'Maths');
+    await tapText(tester, 'Start');
+    clock.advance(const Duration(minutes: 25));
+    await tester.pump(const Duration(seconds: 1));
+    await settle(tester);
+    await tapText(tester, 'Save session');
+    await tapText(tester, 'Take a 5-minute break');
+
+    await tapText(tester, 'Do the 5-minute study break moves');
+    expect(find.text('Study break moves'), findsWidgets);
+    expect(find.text('Shoulder rolls'), findsOneWidget);
+
+    // Back from the plan, the break is still running.
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+    expect(find.text('Break'), findsOneWidget);
   });
 
   testWidgets('cancelling a session asks first and saves nothing', (

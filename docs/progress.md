@@ -393,3 +393,14 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   gentle exercises, and restricted users get the new plans. Checked in the
   Arabic web build: both plans appear on the Train tab and the study-break
   plan opens with its 5 exercises.
+
+## Study break moves from the break timer (after M9)
+
+- **Built:** while a study break is counting down, a "Do the 5-minute study
+  break moves" button opens the new no-equipment "Study break moves" plan.
+  Coming back from the plan returns to the running break. The button hides
+  once the break is over.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (107 tests
+  pass): the button opens the plan, back returns to the break, and it is
+  gone after the break ends. Like the break screen, it was checked in widget
+  tests, since reaching a break in a browser needs a real 10+ minute session.

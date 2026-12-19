@@ -1275,4 +1275,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String subjectWeekMinutes(int minutes) {
     return '$minutes دقيقة في آخر 7 أيام';
   }
+
+  @override
+  String get breakMoves => 'جرّب حركات استراحة المذاكرة (5 دقائق)';
 }

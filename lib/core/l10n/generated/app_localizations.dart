@@ -2254,6 +2254,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{minutes} min in the last 7 days'**
   String subjectWeekMinutes(int minutes);
+
+  /// No description provided for @breakMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Do the 5-minute study break moves'**
+  String get breakMoves;
 }
 
 class _AppLocalizationsDelegate

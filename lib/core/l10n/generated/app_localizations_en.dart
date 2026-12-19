@@ -1275,4 +1275,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String subjectWeekMinutes(int minutes) {
     return '$minutes min in the last 7 days';
   }
+
+  @override
+  String get breakMoves => 'Do the 5-minute study break moves';
 }
