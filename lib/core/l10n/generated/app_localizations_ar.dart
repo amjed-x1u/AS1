@@ -900,7 +900,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteSubjectBody =>
-      'ستُحذف جلسات التركيز الخاصة بها أيضًا. نقاط الخبرة التي حصلت عليها تبقى.';
+      'ستُحذف جلسات التركيز والبطاقات التعليمية الخاصة بها أيضًا. نقاط الخبرة التي حصلت عليها تبقى.';
 
   @override
   String get editProfile => 'تعديل الملف الشخصي';
@@ -1366,5 +1366,75 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String workoutSetsDone(int done, int planned) {
     return '$done من $planned مجموعات';
+  }
+
+  @override
+  String get flashcards => 'البطاقات التعليمية';
+
+  @override
+  String get flashcardsIntro =>
+      'اكتب سؤالًا على الوجه الأمامي والإجابة على الخلفي. في كل مرة تعرفها تتأخر المراجعة التالية: بعد 1 ثم 2 ثم 4 ثم 8 ثم 16 يومًا.';
+
+  @override
+  String get flashcardsEmpty =>
+      'لا توجد بطاقات بعد. أضف أول بطاقة بالزر في الأسفل.';
+
+  @override
+  String get addFlashcard => 'إضافة بطاقة';
+
+  @override
+  String get editFlashcard => 'تعديل البطاقة';
+
+  @override
+  String get flashcardQuestion => 'السؤال (الوجه الأمامي)';
+
+  @override
+  String get flashcardAnswer => 'الإجابة (الوجه الخلفي)';
+
+  @override
+  String get flashcardDueNow => 'مستحقة الآن';
+
+  @override
+  String flashcardsDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بطاقة للمراجعة',
+      few: '$count بطاقات للمراجعة',
+      two: 'بطاقتان للمراجعة',
+      one: 'بطاقة واحدة للمراجعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewFlashcards => 'راجع الآن';
+
+  @override
+  String get showAnswer => 'أظهر الإجابة';
+
+  @override
+  String get knewIt => 'عرفتها';
+
+  @override
+  String get notYet => 'ليس بعد';
+
+  @override
+  String flashcardsReviewDone(int known, int total) {
+    return 'انتهت المراجعة. عرفت $known من $total.';
+  }
+
+  @override
+  String get flashcardsNoneDue => 'لا شيء للمراجعة الآن. عد لاحقًا.';
+
+  @override
+  String get flashcardsTip => 'حاول أن تجيب بصوت عالٍ أو على ورقة قبل أن تنظر.';
+
+  @override
+  String get deleteFlashcard => 'حذف البطاقة';
+
+  @override
+  String flashcardNext(String date) {
+    return 'المراجعة التالية: $date';
   }
 }

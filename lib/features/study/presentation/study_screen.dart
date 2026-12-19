@@ -8,6 +8,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/tab_page.dart';
 import '../application/active_focus.dart';
+import '../../flashcards/presentation/flashcards_due_card.dart';
 import '../application/study_providers.dart';
 import '../domain/study.dart';
 import 'resume_focus_card.dart';
@@ -72,6 +73,7 @@ class StudyScreen extends ConsumerWidget {
               ),
             ),
           ),
+          const FlashcardsDueCard(),
           const SizedBox(height: AppSpacing.lg),
           Text(l10n.subjectsTitle, style: text.titleMedium),
           const SizedBox(height: AppSpacing.sm),
@@ -123,6 +125,12 @@ class StudyScreen extends ConsumerWidget {
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      IconButton(
+                        tooltip: l10n.flashcards,
+                        icon: const Icon(Icons.style_outlined),
+                        onPressed: () =>
+                            context.push(AppRoutes.flashcards(subject.id)),
+                      ),
                       IconButton(
                         tooltip: l10n.subjectHistory,
                         icon: const Icon(Icons.history),
