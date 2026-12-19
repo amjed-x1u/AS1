@@ -672,5 +672,21 @@
   "habitDeleteBody": "Its ticks are deleted. XP you already earned stays.",
   "habitDelete": "Delete habit",
   "habitsMax": "You have 5 habits. A few habits are easier to keep than many.",
-  "activityHabit": "Habit"
+  "activityHabit": "Habit",
+  "settingsBackup": "Backup",
+  "backupCopy": "Copy backup",
+  "backupCopyHint": "Copies all your data as text. Paste it somewhere safe, like a note to yourself.",
+  "backupCopied": "Backup copied. It includes your notes, so keep it private.",
+  "backupRestore": "Restore from backup",
+  "backupRestoreHint": "Replaces the data on this device with a backup.",
+  "backupPasteLabel": "Paste your backup here",
+  "backupRestoreBody": "Paste the backup text you copied earlier. Everything on this device will be replaced by it.",
+  "backupRestoreButton": "Restore",
+  "backupConfirmTitle": "Replace all data?",
+  "backupConfirmBody": "Your current data on this device will be deleted and replaced by the backup. This cannot be undone.",
+  "backupReplace": "Replace",
+  "backupRestored": "Backup restored.",
+  "backupErrorNotBackup": "This text is not a Student System backup, or part of it is missing.",
+  "backupErrorTooNew": "This backup is from a newer version of the app. Update the app first.",
+  "backupCopyFailed": "Copying did not work here. Try again, or use another browser."
 }

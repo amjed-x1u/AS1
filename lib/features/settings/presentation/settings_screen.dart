@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +8,7 @@ import '../../../app/router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../backup/data/backup_service.dart';
 import '../../onboarding/application/profile_controller.dart';
 import '../../onboarding/presentation/profile_labels.dart';
 import '../application/locale_controller.dart';
@@ -62,6 +64,19 @@ class SettingsScreen extends ConsumerWidget {
                 onTap: () => context.push(AppRoutes.editProfile),
               ),
             ],
+            _Heading(l10n.settingsBackup),
+            ListTile(
+              leading: const Icon(Icons.copy_all_outlined),
+              title: Text(l10n.backupCopy),
+              subtitle: Text(l10n.backupCopyHint),
+              onTap: () => _copyBackup(context, ref),
+            ),
+            ListTile(
+              leading: const Icon(Icons.settings_backup_restore),
+              title: Text(l10n.backupRestore),
+              subtitle: Text(l10n.backupRestoreHint),
+              onTap: () => context.push(AppRoutes.restore),
+            ),
             _Heading(l10n.settingsPrivacy),
             ListTile(
               leading: const Icon(Icons.lock_outline),
@@ -79,6 +94,20 @@ class SettingsScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _copyBackup(BuildContext context, WidgetRef ref) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context);
+    final text = await ref.read(backupServiceProvider).export();
+    var message = l10n.backupCopied;
+    try {
+      await Clipboard.setData(ClipboardData(text: text));
+    } on PlatformException {
+      // Some browsers refuse clipboard access.
+      message = l10n.backupCopyFailed;
+    }
+    messenger.showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _confirmReset(BuildContext context, WidgetRef ref) async {

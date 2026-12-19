@@ -18,6 +18,13 @@ class ProfileController extends AsyncNotifier<UserProfile?> {
     state = AsyncData(profile);
   }
 
+  /// Reads the profile and language again, after a backup was restored.
+  Future<void> reload() async {
+    ref.invalidate(localeControllerProvider);
+    ref.invalidate(onboardingDraftProvider);
+    state = AsyncData(await ref.read(profileRepositoryProvider).load());
+  }
+
   /// Deletes the profile and every setting, then starts over at onboarding.
   Future<void> resetAllData() async {
     await ref.read(settingsRepositoryProvider).resetAllData();

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/widgets/app_shell.dart';
+import '../features/backup/presentation/restore_screen.dart';
 import '../features/checkin/presentation/check_in_screen.dart';
 import '../features/dashboard/presentation/today_screen.dart';
 import '../features/knowledge/presentation/card_screen.dart';
@@ -33,6 +34,7 @@ abstract final class AppRoutes {
   static const settings = '/settings';
   static const editProfile = '/edit-profile';
   static const checkIn = '/check-in';
+  static const restore = '/restore';
   static String focus(int subjectId) => '/focus/$subjectId';
   static String card(String cardId) => '/card/$cardId';
   static String review(String cardId) => '/review/$cardId';
@@ -119,6 +121,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.checkIn,
         builder: (context, state) => const CheckInScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.restore,
+        builder: (context, state) => const RestoreScreen(),
       ),
       // Settings opens on top of the tabs, with a back button.
       GoRoute(

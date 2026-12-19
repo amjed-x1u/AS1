@@ -182,3 +182,11 @@ A few habits are easier to keep than many, so the app allows 5. XP is
 limited to 3 habits a day so adding many tiny habits cannot farm points.
 A tick is one row per habit per day; unticking deletes the row but keeps
 the XP, following the rule that nothing ever takes XP away.
+
+## 35. Backup as text on the clipboard (after M9)
+All data lives on the device (in the browser on the web), so clearing the
+browser loses it. Until accounts (M10) exist, a backup the user keeps
+themselves is the safest fix. Copying text needs no new package and works
+on web, Android and iOS. Saving a file would need a package per platform.
+The backup has the raw rows of every table plus the schema version, so
+older backups can always be restored into newer versions.

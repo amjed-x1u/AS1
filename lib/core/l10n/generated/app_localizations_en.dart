@@ -1147,4 +1147,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get activityHabit => 'Habit';
+
+  @override
+  String get settingsBackup => 'Backup';
+
+  @override
+  String get backupCopy => 'Copy backup';
+
+  @override
+  String get backupCopyHint =>
+      'Copies all your data as text. Paste it somewhere safe, like a note to yourself.';
+
+  @override
+  String get backupCopied =>
+      'Backup copied. It includes your notes, so keep it private.';
+
+  @override
+  String get backupRestore => 'Restore from backup';
+
+  @override
+  String get backupRestoreHint =>
+      'Replaces the data on this device with a backup.';
+
+  @override
+  String get backupPasteLabel => 'Paste your backup here';
+
+  @override
+  String get backupRestoreBody =>
+      'Paste the backup text you copied earlier. Everything on this device will be replaced by it.';
+
+  @override
+  String get backupRestoreButton => 'Restore';
+
+  @override
+  String get backupConfirmTitle => 'Replace all data?';
+
+  @override
+  String get backupConfirmBody =>
+      'Your current data on this device will be deleted and replaced by the backup. This cannot be undone.';
+
+  @override
+  String get backupReplace => 'Replace';
+
+  @override
+  String get backupRestored => 'Backup restored.';
+
+  @override
+  String get backupErrorNotBackup =>
+      'This text is not a Student System backup, or part of it is missing.';
+
+  @override
+  String get backupErrorTooNew =>
+      'This backup is from a newer version of the app. Update the app first.';
+
+  @override
+  String get backupCopyFailed =>
+      'Copying did not work here. Try again, or use another browser.';
 }

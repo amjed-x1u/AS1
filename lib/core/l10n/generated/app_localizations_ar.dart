@@ -1149,4 +1149,59 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get activityHabit => 'عادة';
+
+  @override
+  String get settingsBackup => 'النسخ الاحتياطي';
+
+  @override
+  String get backupCopy => 'انسخ نسخة احتياطية';
+
+  @override
+  String get backupCopyHint =>
+      'ينسخ كل بياناتك كنص. الصقه في مكان آمن، مثل ملاحظة لنفسك.';
+
+  @override
+  String get backupCopied =>
+      'تم نسخ النسخة الاحتياطية. فيها ملاحظاتك، فاحتفظ بها لنفسك.';
+
+  @override
+  String get backupRestore => 'استعد من نسخة احتياطية';
+
+  @override
+  String get backupRestoreHint => 'يستبدل بيانات هذا الجهاز بنسخة احتياطية.';
+
+  @override
+  String get backupPasteLabel => 'الصق النسخة الاحتياطية هنا';
+
+  @override
+  String get backupRestoreBody =>
+      'الصق نص النسخة الاحتياطية الذي نسخته سابقًا. سيحل محل كل ما على هذا الجهاز.';
+
+  @override
+  String get backupRestoreButton => 'استعد';
+
+  @override
+  String get backupConfirmTitle => 'استبدال كل البيانات؟';
+
+  @override
+  String get backupConfirmBody =>
+      'ستُحذف بياناتك الحالية على هذا الجهاز وتحل محلها النسخة الاحتياطية. لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get backupReplace => 'استبدل';
+
+  @override
+  String get backupRestored => 'تمت استعادة النسخة الاحتياطية.';
+
+  @override
+  String get backupErrorNotBackup =>
+      'هذا النص ليس نسخة احتياطية من نظام الطالب، أو أن جزءًا منه مفقود.';
+
+  @override
+  String get backupErrorTooNew =>
+      'هذه النسخة من إصدار أحدث من التطبيق. حدّث التطبيق أولًا.';
+
+  @override
+  String get backupCopyFailed =>
+      'لم ينجح النسخ هنا. حاول مرة أخرى، أو استخدم متصفحًا آخر.';
 }
