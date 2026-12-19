@@ -1316,4 +1316,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get trainNoMatch =>
       'No other plans of this kind fit your level and equipment yet.';
+
+  @override
+  String get subjectHistory => 'Past sessions';
+
+  @override
+  String get subjectHistoryEmpty =>
+      'No sessions yet. Finished focus sessions and the notes you write from memory will show here.';
+
+  @override
+  String subjectHistoryTotal(int count, int minutes) {
+    return '$count sessions · $minutes min in total';
+  }
+
+  @override
+  String sessionFocused(int minutes) {
+    return '$minutes min focused';
+  }
+
+  @override
+  String sessionRating(int rating) {
+    return 'Understanding: $rating of 5';
+  }
+
+  @override
+  String get sessionNoNotes => 'No notes written';
 }

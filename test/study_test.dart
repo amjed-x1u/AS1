@@ -463,6 +463,72 @@ void main() {
     expect(chip.selected, isTrue);
   });
 
+  testWidgets('a subject shows its past sessions and notes', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+    final clock = FakeClock(DateTime(2026, 12, 19, 18));
+    final db = memoryDatabase();
+    addTearDown(db.close);
+    await tester.runAsync(() async {
+      final repo = DriftStudyRepository(db);
+      final maths = await repo.addSubject('Maths', 0);
+      await repo.addSubject('Art', 1);
+      await repo.saveSession(
+        subjectId: maths.id,
+        plannedMinutes: 25,
+        focusedMinutes: 25,
+        startedAt: DateTime(2026, 12, 18, 9),
+        endedAt: DateTime(2026, 12, 18, 9, 25),
+        recallNotes: 'Fractions: common denominators',
+        selfRating: 4,
+      );
+      await repo.saveSession(
+        subjectId: maths.id,
+        plannedMinutes: 50,
+        focusedMinutes: 40,
+        startedAt: DateTime(2026, 12, 19, 10),
+        endedAt: DateTime(2026, 12, 19, 10, 45),
+      );
+    });
+    await pumpApp(tester, db: db, withProfile: true, clock: clock.call);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Study'),
+      ),
+    );
+    await settle(tester);
+
+    await tester.tap(
+      find.descendant(
+        of: find.widgetWithText(ListTile, 'Maths'),
+        matching: find.byTooltip('Past sessions'),
+      ),
+    );
+    await settle(tester);
+    expect(find.text('2 sessions · 65 min in total'), findsOneWidget);
+    expect(find.text('Fractions: common denominators'), findsOneWidget);
+    expect(find.text('Understanding: 4 of 5'), findsOneWidget);
+    expect(find.text('No notes written'), findsOneWidget);
+    // Newest first.
+    expect(
+      tester.getTopLeft(find.text('40 min focused')).dy,
+      lessThan(tester.getTopLeft(find.text('25 min focused')).dy),
+    );
+
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+    await tester.tap(
+      find.descendant(
+        of: find.widgetWithText(ListTile, 'Art'),
+        matching: find.byTooltip('Past sessions'),
+      ),
+    );
+    await settle(tester);
+    expect(find.textContaining('No sessions yet.'), findsOneWidget);
+  });
+
   testWidgets('cancelling a session asks first and saves nothing', (
     tester,
   ) async {

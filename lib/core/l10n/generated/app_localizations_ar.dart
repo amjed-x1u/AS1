@@ -1316,4 +1316,29 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get trainNoMatch =>
       'لا توجد خطط أخرى من هذا النوع تناسب مستواك ومعداتك بعد.';
+
+  @override
+  String get subjectHistory => 'الجلسات السابقة';
+
+  @override
+  String get subjectHistoryEmpty =>
+      'لا توجد جلسات بعد. ستظهر هنا جلسات التركيز المنتهية والملاحظات التي تكتبها من ذاكرتك.';
+
+  @override
+  String subjectHistoryTotal(int count, int minutes) {
+    return 'عدد الجلسات: $count · المجموع $minutes دقيقة';
+  }
+
+  @override
+  String sessionFocused(int minutes) {
+    return '$minutes دقيقة تركيز';
+  }
+
+  @override
+  String sessionRating(int rating) {
+    return 'الفهم: $rating من 5';
+  }
+
+  @override
+  String get sessionNoNotes => 'لم تُكتب ملاحظات';
 }

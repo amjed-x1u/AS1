@@ -778,5 +778,35 @@
   "planFilterStrength": "Strength",
   "planFilterCardio": "Cardio",
   "planFilterGentle": "Gentle",
-  "trainNoMatch": "No other plans of this kind fit your level and equipment yet."
+  "trainNoMatch": "No other plans of this kind fit your level and equipment yet.",
+  "subjectHistory": "Past sessions",
+  "subjectHistoryEmpty": "No sessions yet. Finished focus sessions and the notes you write from memory will show here.",
+  "subjectHistoryTotal": "{count} sessions · {minutes} min in total",
+  "@subjectHistoryTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionFocused": "{minutes} min focused",
+  "@sessionFocused": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionRating": "Understanding: {rating} of 5",
+  "@sessionRating": {
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionNoNotes": "No notes written"
 }

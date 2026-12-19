@@ -120,11 +120,22 @@ class StudyScreen extends ConsumerWidget {
                       ],
                     ],
                   ),
-                  trailing: IconButton(
-                    tooltip: l10n.editSubject,
-                    icon: const Icon(Icons.edit_outlined),
-                    onPressed: () =>
-                        showSubjectEditor(context, subject: subject),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        tooltip: l10n.subjectHistory,
+                        icon: const Icon(Icons.history),
+                        onPressed: () =>
+                            context.push(AppRoutes.subjectHistory(subject.id)),
+                      ),
+                      IconButton(
+                        tooltip: l10n.editSubject,
+                        icon: const Icon(Icons.edit_outlined),
+                        onPressed: () =>
+                            showSubjectEditor(context, subject: subject),
+                      ),
+                    ],
                   ),
                   onTap: () {
                     // One session at a time, so the open one is never lost.
