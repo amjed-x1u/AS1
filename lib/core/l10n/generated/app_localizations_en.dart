@@ -1252,4 +1252,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calendarMore => 'More';
+
+  @override
+  String breakStart(int minutes) {
+    return 'Take a $minutes-minute break';
+  }
+
+  @override
+  String get breakTitle => 'Break';
+
+  @override
+  String get breakTip =>
+      'Stand up, stretch or get some water. Leave your phone where it is.';
+
+  @override
+  String get breakOver => 'Break over. Ready for the next session?';
+
+  @override
+  String get nextSession => 'Start next session';
 }

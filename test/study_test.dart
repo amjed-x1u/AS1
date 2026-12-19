@@ -177,6 +177,54 @@ void main() {
     expect(sessions.single.recallNotes, 'Newton laws and forces');
   });
 
+  testWidgets('a break after a session counts down, then starts the next', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+    final clock = FakeClock(DateTime(2026, 12, 19, 9));
+    final db = memoryDatabase();
+    addTearDown(db.close);
+    await tester.runAsync(
+      () => DriftStudyRepository(db).addSubject('Maths', 0),
+    );
+    await pumpApp(tester, db: db, withProfile: true, clock: clock.call);
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Study'),
+      ),
+    );
+    await settle(tester);
+    await tapText(tester, 'Maths');
+    await tapText(tester, 'Start');
+    clock.advance(const Duration(minutes: 25));
+    await tester.pump(const Duration(seconds: 1));
+    await settle(tester);
+    await tapText(tester, 'Save session');
+
+    await tapText(tester, 'Take a 5-minute break');
+    expect(find.text('05:00'), findsOneWidget);
+    expect(find.textContaining('Stand up, stretch'), findsOneWidget);
+    clock.advance(const Duration(minutes: 2));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('03:00'), findsOneWidget);
+    clock.advance(const Duration(minutes: 4));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('00:00'), findsOneWidget);
+    expect(find.textContaining('Break over.'), findsOneWidget);
+
+    // One tap back to choosing the next session's length.
+    await tapText(tester, 'Start next session');
+    expect(find.text('Start'), findsOneWidget);
+    final sessions = await tester.runAsync(
+      () => db.select(db.studySessions).get(),
+    );
+    expect(sessions, hasLength(1));
+  });
+
   testWidgets('cancelling a session asks first and saves nothing', (
     tester,
   ) async {

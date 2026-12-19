@@ -732,5 +732,17 @@
     }
   },
   "calendarLess": "Less",
-  "calendarMore": "More"
+  "calendarMore": "More",
+  "breakStart": "Take a {minutes}-minute break",
+  "@breakStart": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakTitle": "Break",
+  "breakTip": "Stand up, stretch or get some water. Leave your phone where it is.",
+  "breakOver": "Break over. Ready for the next session?",
+  "nextSession": "Start next session"
 }

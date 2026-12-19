@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/time/clock.dart';
 import '../../../core/widgets/notice_card.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../../progression/domain/progression.dart';
@@ -38,7 +41,7 @@ class FocusScreen extends ConsumerWidget {
       FocusPhase.running ||
       FocusPhase.paused => _Countdown(state: state, controller: controller),
       FocusPhase.checkout => _Checkout(state: state, controller: controller),
-      FocusPhase.done => _Done(result: state.result!),
+      FocusPhase.done => _Done(result: state.result!, controller: controller),
     };
 
     return PopScope(
@@ -316,13 +319,26 @@ class _CheckoutState extends State<_Checkout> {
   }
 }
 
-class _Done extends StatelessWidget {
-  const _Done({required this.result});
+class _Done extends StatefulWidget {
+  const _Done({required this.result, required this.controller});
 
   final FocusResult result;
+  final FocusController controller;
+
+  @override
+  State<_Done> createState() => _DoneState();
+}
+
+class _DoneState extends State<_Done> {
+  bool _onBreak = false;
+
+  FocusResult get result => widget.result;
 
   @override
   Widget build(BuildContext context) {
+    if (_onBreak) {
+      return _Break(onNextSession: widget.controller.cancel);
+    }
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final notes = <String>[
@@ -371,9 +387,105 @@ class _Done extends StatelessWidget {
             NoticeCard(text: note, color: AppColors.discipline),
           ],
           const Spacer(),
+          OutlinedButton.icon(
+            onPressed: () => setState(() => _onBreak = true),
+            icon: const Icon(Icons.coffee_outlined),
+            label: Text(l10n.breakStart(_Break.length.inMinutes)),
+          ),
+          const SizedBox(height: AppSpacing.sm),
           PrimaryButton(
             label: l10n.backToStudy,
             onPressed: () => context.pop(),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A short break between sessions: a countdown and a tip, then one tap to
+/// start the next session. Breaks give no XP.
+class _Break extends ConsumerStatefulWidget {
+  const _Break({required this.onNextSession});
+
+  static const length = Duration(minutes: 5);
+
+  final VoidCallback onNextSession;
+
+  @override
+  ConsumerState<_Break> createState() => _BreakState();
+}
+
+class _BreakState extends ConsumerState<_Break> {
+  late final DateTime _start = ref.read(clockProvider)();
+  Timer? _ticker;
+
+  @override
+  void initState() {
+    super.initState();
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
+      setState(() {});
+      if (_remaining == Duration.zero) _ticker?.cancel();
+    });
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    super.dispose();
+  }
+
+  Duration get _remaining {
+    final left = _Break.length - ref.read(clockProvider)().difference(_start);
+    return left.isNegative ? Duration.zero : left;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final left = _remaining;
+    final over = left == Duration.zero;
+    String two(int n) => n.toString().padLeft(2, '0');
+    final clock = '${two(left.inMinutes)}:${two(left.inSeconds % 60)}';
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Spacer(),
+          const Icon(Icons.coffee_outlined, size: 56, color: AppColors.mind),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            l10n.breakTitle,
+            textAlign: TextAlign.center,
+            style: text.headlineMedium,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            clock,
+            textAlign: TextAlign.center,
+            textDirection: TextDirection.ltr,
+            style: text.displayMedium?.copyWith(
+              color: over ? AppColors.fitness : AppColors.textPrimary,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          NoticeCard(
+            text: over ? l10n.breakOver : l10n.breakTip,
+            color: over ? AppColors.fitness : AppColors.mind,
+            icon: over ? Icons.play_circle_outline : Icons.self_improvement,
+          ),
+          const Spacer(),
+          PrimaryButton(
+            label: l10n.nextSession,
+            onPressed: widget.onNextSession,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          TextButton(
+            onPressed: () => context.pop(),
+            child: Text(l10n.backToStudy),
           ),
         ],
       ),
