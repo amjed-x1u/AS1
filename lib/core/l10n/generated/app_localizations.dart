@@ -2290,6 +2290,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finish or cancel your {subject} session first.'**
   String focusFinishFirst(String subject);
+
+  /// No description provided for @planFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get planFilterAll;
+
+  /// No description provided for @planFilterShort.
+  ///
+  /// In en, this message translates to:
+  /// **'15 min or less'**
+  String get planFilterShort;
+
+  /// No description provided for @planFilterStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get planFilterStrength;
+
+  /// No description provided for @planFilterCardio.
+  ///
+  /// In en, this message translates to:
+  /// **'Cardio'**
+  String get planFilterCardio;
+
+  /// No description provided for @planFilterGentle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle'**
+  String get planFilterGentle;
+
+  /// No description provided for @trainNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No other plans of this kind fit your level and equipment yet.'**
+  String get trainNoMatch;
 }
 
 class _AppLocalizationsDelegate

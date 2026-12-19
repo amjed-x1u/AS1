@@ -772,5 +772,11 @@
         "type": "String"
       }
     }
-  }
+  },
+  "planFilterAll": "All",
+  "planFilterShort": "15 min or less",
+  "planFilterStrength": "Strength",
+  "planFilterCardio": "Cardio",
+  "planFilterGentle": "Gentle",
+  "trainNoMatch": "No other plans of this kind fit your level and equipment yet."
 }

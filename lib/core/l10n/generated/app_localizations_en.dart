@@ -1297,4 +1297,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String focusFinishFirst(String subject) {
     return 'Finish or cancel your $subject session first.';
   }
+
+  @override
+  String get planFilterAll => 'All';
+
+  @override
+  String get planFilterShort => '15 min or less';
+
+  @override
+  String get planFilterStrength => 'Strength';
+
+  @override
+  String get planFilterCardio => 'Cardio';
+
+  @override
+  String get planFilterGentle => 'Gentle';
+
+  @override
+  String get trainNoMatch =>
+      'No other plans of this kind fit your level and equipment yet.';
 }
