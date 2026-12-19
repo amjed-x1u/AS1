@@ -167,3 +167,12 @@ They are recalculated from the ledger, so they cannot get out of step with
 it, and giving no XP means they cannot be used to farm points. Wording avoids
 "streaks": 7 active days do not need to be in a row, so a missed day never
 feels like losing.
+
+## 33. Daily check-in: small XP, local only, no health claims (after M9)
+The check-in pays only 5 XP once a day, so it rewards the habit of noticing
+how you feel without being a way to farm points. One row per day (the date
+is the key) keeps it simple: a second check-in edits the first. The app
+never interprets the answers as a diagnosis. It only shows averages, and
+after several low days it suggests talking to a trusted person, which is
+safe advice for anyone. Answers stay in the local database until accounts
+(M10) are decided.

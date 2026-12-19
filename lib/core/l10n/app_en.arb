@@ -587,5 +587,56 @@
   "achSevenDays": "Week of effort",
   "achSevenDaysHint": "Be active on 7 different days. They do not need to be in a row.",
   "achLevelThree": "Rising",
-  "achLevelThreeHint": "Reach level 3."
+  "achLevelThreeHint": "Reach level 3.",
+  "checkInTitle": "Daily check-in",
+  "checkInPrompt": "How are you today? It takes about 20 seconds.",
+  "checkInStart": "Check in",
+  "checkInEdit": "Edit",
+  "checkInDoneLine": "You checked in today.",
+  "checkInMood": "Mood",
+  "checkInEnergy": "Energy",
+  "checkInSleep": "Sleep last night",
+  "score1": "Very low",
+  "score2": "Low",
+  "score3": "Okay",
+  "score4": "Good",
+  "score5": "Very good",
+  "checkInNoteHint": "Anything on your mind? (optional)",
+  "checkInSave": "Save check-in",
+  "checkInSavedXp": "Saved. +{xp} XP",
+  "@checkInSavedXp": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "checkInUpdated": "Today's check-in is updated.",
+  "checkInPrivacy": "Your answers stay on this device. They help you notice patterns. They are not a health test.",
+  "checkInSupport": "You have had several low days this week. Talking to someone you trust, like a friend, family member, teacher or doctor, can help. If you are in danger, call your local emergency number.",
+  "checkInWeekTitle": "Check-ins this week",
+  "checkInWeekEmpty": "No check-ins this week yet. Check in from the Today tab.",
+  "checkInCount": "{count} of 7 days",
+  "@checkInCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checkInAverages": "Average out of 5: mood {mood}, energy {energy}, sleep {sleep}",
+  "@checkInAverages": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      },
+      "energy": {
+        "type": "String"
+      },
+      "sleep": {
+        "type": "String"
+      }
+    }
+  },
+  "activityCheckIn": "Daily check-in"
 }

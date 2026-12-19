@@ -267,3 +267,21 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
 - **Tested:** `flutter test` (89 tests pass): new user has none, counts from
   the ledger, quests on the same day, active days not in a row, unlock
   message and Progress list on screen. Web build checked in Chrome.
+
+## Daily check-in (after M9)
+
+- **Built:** a daily check-in for the mind pillar. On Today, "Check in"
+  opens three quick questions (mood, energy, last night's sleep, each from
+  "Very low" to "Very good") and an optional note. It earns 5 XP
+  (Discipline) once a day; checking in again the same day updates the
+  answers without more XP. Progress shows the last 7 days with averages. When
+  3 or more days that week had low mood, a gentle note suggests talking to
+  someone you trust, and to call the local emergency number if in danger.
+  The answers stay on the device and are described as notes, not a health
+  test. New table `check_ins` (schema v6), one row per day.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (94 tests pass):
+  averages and the low-day note, XP once a day with updates on the same day,
+  scores outside 1 to 5 refused, and the full flow from Today to Progress on
+  screen. In Chrome (Arabic), an existing schema v5 database upgraded
+  without losing data, and the check-in, Today card and Progress card show
+  correctly from right to left.

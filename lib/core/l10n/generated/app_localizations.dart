@@ -1816,6 +1816,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reach level 3.'**
   String get achLevelThreeHint;
+
+  /// No description provided for @checkInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily check-in'**
+  String get checkInTitle;
+
+  /// No description provided for @checkInPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How are you today? It takes about 20 seconds.'**
+  String get checkInPrompt;
+
+  /// No description provided for @checkInStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in'**
+  String get checkInStart;
+
+  /// No description provided for @checkInEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get checkInEdit;
+
+  /// No description provided for @checkInDoneLine.
+  ///
+  /// In en, this message translates to:
+  /// **'You checked in today.'**
+  String get checkInDoneLine;
+
+  /// No description provided for @checkInMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood'**
+  String get checkInMood;
+
+  /// No description provided for @checkInEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get checkInEnergy;
+
+  /// No description provided for @checkInSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep last night'**
+  String get checkInSleep;
+
+  /// No description provided for @score1.
+  ///
+  /// In en, this message translates to:
+  /// **'Very low'**
+  String get score1;
+
+  /// No description provided for @score2.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get score2;
+
+  /// No description provided for @score3.
+  ///
+  /// In en, this message translates to:
+  /// **'Okay'**
+  String get score3;
+
+  /// No description provided for @score4.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get score4;
+
+  /// No description provided for @score5.
+  ///
+  /// In en, this message translates to:
+  /// **'Very good'**
+  String get score5;
+
+  /// No description provided for @checkInNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything on your mind? (optional)'**
+  String get checkInNoteHint;
+
+  /// No description provided for @checkInSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save check-in'**
+  String get checkInSave;
+
+  /// No description provided for @checkInSavedXp.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. +{xp} XP'**
+  String checkInSavedXp(int xp);
+
+  /// No description provided for @checkInUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s check-in is updated.'**
+  String get checkInUpdated;
+
+  /// No description provided for @checkInPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers stay on this device. They help you notice patterns. They are not a health test.'**
+  String get checkInPrivacy;
+
+  /// No description provided for @checkInSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'You have had several low days this week. Talking to someone you trust, like a friend, family member, teacher or doctor, can help. If you are in danger, call your local emergency number.'**
+  String get checkInSupport;
+
+  /// No description provided for @checkInWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-ins this week'**
+  String get checkInWeekTitle;
+
+  /// No description provided for @checkInWeekEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No check-ins this week yet. Check in from the Today tab.'**
+  String get checkInWeekEmpty;
+
+  /// No description provided for @checkInCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 7 days'**
+  String checkInCount(int count);
+
+  /// No description provided for @checkInAverages.
+  ///
+  /// In en, this message translates to:
+  /// **'Average out of 5: mood {mood}, energy {energy}, sleep {sleep}'**
+  String checkInAverages(String mood, String energy, String sleep);
+
+  /// No description provided for @activityCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily check-in'**
+  String get activityCheckIn;
 }
 
 class _AppLocalizationsDelegate
