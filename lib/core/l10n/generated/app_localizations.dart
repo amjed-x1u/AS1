@@ -1654,6 +1654,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mind'**
   String get topicMind;
+
+  /// No description provided for @achievementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get achievementsTitle;
+
+  /// No description provided for @achievementsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{unlocked} of {total} unlocked'**
+  String achievementsCount(int unlocked, int total);
+
+  /// No description provided for @achievementUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement unlocked: {name}'**
+  String achievementUnlocked(String name);
+
+  /// No description provided for @achFirstCard.
+  ///
+  /// In en, this message translates to:
+  /// **'First step'**
+  String get achFirstCard;
+
+  /// No description provided for @achFirstCardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your first Knowledge Card.'**
+  String get achFirstCardHint;
+
+  /// No description provided for @achFiveCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Curious mind'**
+  String get achFiveCards;
+
+  /// No description provided for @achFiveCardsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete 5 Knowledge Cards.'**
+  String get achFiveCardsHint;
+
+  /// No description provided for @achFirstMastery.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastered'**
+  String get achFirstMastery;
+
+  /// No description provided for @achFirstMasteryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass all 5 reviews of one card.'**
+  String get achFirstMasteryHint;
+
+  /// No description provided for @achFirstFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'In the zone'**
+  String get achFirstFocus;
+
+  /// No description provided for @achFirstFocusHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a focus session that earns XP.'**
+  String get achFirstFocusHint;
+
+  /// No description provided for @achTenFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep worker'**
+  String get achTenFocus;
+
+  /// No description provided for @achTenFocusHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish 10 focus sessions that earn XP.'**
+  String get achTenFocusHint;
+
+  /// No description provided for @achFiveSelfTests.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-tester'**
+  String get achFiveSelfTests;
+
+  /// No description provided for @achFiveSelfTestsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write 5 self-tests after studying.'**
+  String get achFiveSelfTestsHint;
+
+  /// No description provided for @achFirstWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'First sweat'**
+  String get achFirstWorkout;
+
+  /// No description provided for @achFirstWorkoutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your first workout.'**
+  String get achFirstWorkoutHint;
+
+  /// No description provided for @achTenWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong habit'**
+  String get achTenWorkouts;
+
+  /// No description provided for @achTenWorkoutsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish 10 workouts.'**
+  String get achTenWorkoutsHint;
+
+  /// No description provided for @achFiveReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory keeper'**
+  String get achFiveReviews;
+
+  /// No description provided for @achFiveReviewsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass 5 card reviews.'**
+  String get achFiveReviewsHint;
+
+  /// No description provided for @achAllQuests.
+  ///
+  /// In en, this message translates to:
+  /// **'Full day'**
+  String get achAllQuests;
+
+  /// No description provided for @achAllQuestsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim all 3 quests in one day.'**
+  String get achAllQuestsHint;
+
+  /// No description provided for @achSevenDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of effort'**
+  String get achSevenDays;
+
+  /// No description provided for @achSevenDaysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Be active on 7 different days. They do not need to be in a row.'**
+  String get achSevenDaysHint;
+
+  /// No description provided for @achLevelThree.
+  ///
+  /// In en, this message translates to:
+  /// **'Rising'**
+  String get achLevelThree;
+
+  /// No description provided for @achLevelThreeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach level 3.'**
+  String get achLevelThreeHint;
 }
 
 class _AppLocalizationsDelegate

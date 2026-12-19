@@ -255,3 +255,15 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   every card complete in both languages, every icon mapped, a known topic,
   no card trains Consistency (it comes from active days), and the topic
   filter on screen. Web build checked in Arabic.
+
+## Achievements (after M9)
+
+- **Built:** 12 achievements (first card, 5 cards, first mastered card,
+  first and 10 focus sessions, 5 self-tests, first and 10 workouts, 5
+  reviews, all quests in one day, 7 active days, level 3). Progress shows
+  them with progress bars; a message near the top of the screen appears when
+  one unlocks. They are worked out from the XP ledger and card progress, so
+  nothing new is stored, and they give no XP.
+- **Tested:** `flutter test` (89 tests pass): new user has none, counts from
+  the ledger, quests on the same day, active days not in a row, unlock
+  message and Progress list on screen. Web build checked in Chrome.

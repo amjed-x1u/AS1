@@ -161,3 +161,9 @@ your PC (3.50.3). A red cross on a pull request means something broke.
 Tapping "Set done" quickly could finish a plan in seconds and still earn full
 XP. A workout now earns XP only when at least half the sets are done and it
 lasted at least half the plan's minutes. It is still saved either way.
+
+## 32. Achievements are calculated, not stored, and give no XP (after M9)
+They are recalculated from the ledger, so they cannot get out of step with
+it, and giving no XP means they cannot be used to farm points. Wording avoids
+"streaks": 7 active days do not need to be in a row, so a missed day never
+feels like losing.
