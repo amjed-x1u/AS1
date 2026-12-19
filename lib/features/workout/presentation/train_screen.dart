@@ -146,17 +146,19 @@ class _TrainScreenState extends ConsumerState<TrainScreen> {
   }
 }
 
-class _PlanTile extends StatelessWidget {
+class _PlanTile extends ConsumerWidget {
   const _PlanTile({required this.plan, this.highlighted = false});
 
   final WorkoutTemplate plan;
   final bool highlighted;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final lang = contentLanguage(context);
+    final lastDone = ref.watch(planLastDoneProvider).value?[plan.id];
+    final now = ref.watch(nowProvider);
     final color = plan.cardio ? AppColors.study : AppColors.fitness;
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -204,6 +206,25 @@ class _PlanTile extends StatelessWidget {
                         color: AppColors.textSecondary,
                       ),
                     ),
+                    if (lastDone != null) ...[
+                      const SizedBox(height: AppSpacing.xs),
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.history,
+                            size: 14,
+                            color: AppColors.fitness,
+                          ),
+                          const SizedBox(width: AppSpacing.xs),
+                          Text(
+                            l10n.planLastDone(calendarDaysAgo(lastDone, now)),
+                            style: text.labelMedium?.copyWith(
+                              color: AppColors.fitness,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ],
                 ),
               ),

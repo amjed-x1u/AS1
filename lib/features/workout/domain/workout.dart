@@ -199,3 +199,24 @@ enum PlanFilter {
     PlanFilter.gentle => plan.gentle,
   };
 }
+
+/// When each plan was last done, counting only workouts with at least half
+/// of their sets. [sessions] may be in any order.
+Map<String, DateTime> lastDoneByPlan(Iterable<WorkoutSession> sessions) {
+  final last = <String, DateTime>{};
+  for (final s in sessions) {
+    if (!s.counts) continue;
+    final seen = last[s.templateId];
+    if (seen == null || s.startedAt.isAfter(seen)) {
+      last[s.templateId] = s.startedAt;
+    }
+  }
+  return last;
+}
+
+/// Whole calendar days from [then] to [now]: 0 today, 1 yesterday.
+int calendarDaysAgo(DateTime then, DateTime now) {
+  final a = DateTime.utc(then.year, then.month, then.day);
+  final b = DateTime.utc(now.year, now.month, now.day);
+  return b.difference(a).inDays;
+}

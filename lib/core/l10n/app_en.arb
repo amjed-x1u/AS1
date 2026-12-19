@@ -808,5 +808,13 @@
       }
     }
   },
-  "sessionNoNotes": "No notes written"
+  "sessionNoNotes": "No notes written",
+  "planLastDone": "{days, plural, =0{Done today} =1{Done yesterday} other{Last done {days} days ago}}",
+  "@planLastDone": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  }
 }

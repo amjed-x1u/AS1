@@ -496,3 +496,15 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   rating, "No notes written", the newest-first order and the empty page of
   another subject. Checked in the Arabic web build: the history button and
   the empty page (a real session there takes 10+ minutes).
+
+## "Last done" on workout plans (after M9)
+
+- **Built:** each plan on the Train tab shows when it was last done: "Done
+  today", "Done yesterday" or "Last done 3 days ago" (Arabic uses the
+  right plural forms). Only workouts with at least half of their sets
+  count, and it looks back one year.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (124 tests
+  pass): which workouts count, calendar days across midnight, the English
+  and Arabic wording, and a widget test with a saved workout 3 days ago.
+  The web build compiles; the label was checked in widget tests, because a
+  browser check needs a finished workout first.

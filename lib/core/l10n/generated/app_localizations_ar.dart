@@ -1341,4 +1341,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sessionNoNotes => 'لم تُكتب ملاحظات';
+
+  @override
+  String planLastDone(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'آخر مرة قبل $days يومًا',
+      few: 'آخر مرة قبل $days أيام',
+      two: 'آخر مرة قبل يومين',
+      one: 'أنجزتها أمس',
+      zero: 'أنجزتها اليوم',
+    );
+    return '$_temp0';
+  }
 }
