@@ -1324,6 +1324,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Leave'**
   String get leave;
+
+  /// No description provided for @questsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s quests'**
+  String get questsTitle;
+
+  /// No description provided for @questLearnCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a Knowledge Card'**
+  String get questLearnCard;
+
+  /// No description provided for @questLearnCardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Read, check, act and reflect.'**
+  String get questLearnCardHint;
+
+  /// No description provided for @questReviewCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass a card review'**
+  String get questReviewCard;
+
+  /// No description provided for @questReviewCardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer a due review from memory.'**
+  String get questReviewCardHint;
+
+  /// No description provided for @questFocus25.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus for 25 minutes'**
+  String get questFocus25;
+
+  /// No description provided for @questFocus25Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'One focus session of at least 25 minutes.'**
+  String get questFocus25Hint;
+
+  /// No description provided for @questSelfTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test yourself after studying'**
+  String get questSelfTest;
+
+  /// No description provided for @questSelfTestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write what you remember after a focus session.'**
+  String get questSelfTestHint;
+
+  /// No description provided for @questWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a workout'**
+  String get questWorkout;
+
+  /// No description provided for @questWorkoutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least half the sets of any plan.'**
+  String get questWorkoutHint;
+
+  /// No description provided for @questGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Go'**
+  String get questGo;
+
+  /// No description provided for @questClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim +20 XP'**
+  String get questClaim;
+
+  /// No description provided for @questClaimed.
+  ///
+  /// In en, this message translates to:
+  /// **'+20 XP claimed'**
+  String get questClaimed;
+
+  /// No description provided for @questsAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All quests done. See you tomorrow!'**
+  String get questsAllDone;
+
+  /// No description provided for @questsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed quests never cost anything. New quests come every day.'**
+  String get questsNote;
+
+  /// No description provided for @todayStatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today so far'**
+  String get todayStatsTitle;
+
+  /// No description provided for @statXpToday.
+  ///
+  /// In en, this message translates to:
+  /// **'XP today'**
+  String get statXpToday;
+
+  /// No description provided for @statFocusMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus min'**
+  String get statFocusMinutes;
+
+  /// No description provided for @statQuests.
+  ///
+  /// In en, this message translates to:
+  /// **'Quests'**
+  String get statQuests;
+
+  /// No description provided for @questsProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String questsProgress(int done, int total);
 }
 
 class _AppLocalizationsDelegate

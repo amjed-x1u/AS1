@@ -128,3 +128,13 @@ fine and still saved, but a few taps cannot collect workout XP.
 When the safety check suggested caution, the planner only offers plans marked
 gentle, and every gentle plan only uses gentle exercises (a test checks this).
 Every workout starts with a warm-up and stop-if-pain note.
+
+## 25. Quests read the XP ledger (milestone 7)
+No new table: a quest is done when today's ledger has the matching reward
+(for example a card action, or a focus reward of 25 or more). The bonus is
+another ledger entry with the id `quest@day`, so it can only be claimed once
+a day. This keeps quests consistent with everything else and easy to test.
+
+## 26. Claim instead of automatic bonus (milestone 7)
+The user presses "Claim +20 XP". It makes the reward visible and satisfying,
+and it means no XP is ever written in the background.

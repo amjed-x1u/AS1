@@ -753,4 +753,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get leave => 'Leave';
+
+  @override
+  String get questsTitle => 'Today\'s quests';
+
+  @override
+  String get questLearnCard => 'Complete a Knowledge Card';
+
+  @override
+  String get questLearnCardHint => 'Read, check, act and reflect.';
+
+  @override
+  String get questReviewCard => 'Pass a card review';
+
+  @override
+  String get questReviewCardHint => 'Answer a due review from memory.';
+
+  @override
+  String get questFocus25 => 'Focus for 25 minutes';
+
+  @override
+  String get questFocus25Hint => 'One focus session of at least 25 minutes.';
+
+  @override
+  String get questSelfTest => 'Test yourself after studying';
+
+  @override
+  String get questSelfTestHint =>
+      'Write what you remember after a focus session.';
+
+  @override
+  String get questWorkout => 'Finish a workout';
+
+  @override
+  String get questWorkoutHint => 'At least half the sets of any plan.';
+
+  @override
+  String get questGo => 'Go';
+
+  @override
+  String get questClaim => 'Claim +20 XP';
+
+  @override
+  String get questClaimed => '+20 XP claimed';
+
+  @override
+  String get questsAllDone => 'All quests done. See you tomorrow!';
+
+  @override
+  String get questsNote =>
+      'Missed quests never cost anything. New quests come every day.';
+
+  @override
+  String get todayStatsTitle => 'Today so far';
+
+  @override
+  String get statXpToday => 'XP today';
+
+  @override
+  String get statFocusMinutes => 'Focus min';
+
+  @override
+  String get statQuests => 'Quests';
+
+  @override
+  String questsProgress(int done, int total) {
+    return '$done of $total';
+  }
 }
