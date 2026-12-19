@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
 import '../../features/onboarding/domain/user_profile.dart';
+import '../../features/progression/domain/xp_rules.dart';
 
 part 'app_database.g.dart';
 
@@ -33,6 +34,25 @@ class AppSettings extends Table {
   Set<Column> get primaryKey => {key};
 }
 
+/// The XP ledger: one row for every reward ever given.
+///
+/// The unique key on source + source_id is what makes double rewards
+/// impossible: the database itself refuses a second row for the same activity.
+@DataClassName('XpEventRow')
+class XpEvents extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get source => textEnum<XpSource>()();
+  TextColumn get sourceId => text()();
+  IntColumn get amount => integer()();
+  TextColumn get attribute => textEnum<Attribute>()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {source, sourceId},
+  ];
+}
+
 /// Stores a set of enum values as text, for example `study,fitness`.
 class EnumSetConverter<T extends Enum> extends TypeConverter<Set<T>, String> {
   const EnumSetConverter(this.values);
@@ -53,12 +73,21 @@ class EnumSetConverter<T extends Enum> extends TypeConverter<Set<T>, String> {
 ///
 /// [schemaVersion] must go up by one every time a table changes, together
 /// with a migration step, so users never lose data when they update.
-@DriftDatabase(tables: [Profiles, AppSettings])
+@DriftDatabase(tables: [Profiles, AppSettings, XpEvents])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openDefault());
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  /// How to update an existing database to the newest version.
+  /// Version 2 (milestone 3) added the XP ledger.
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (m, from, to) async {
+      if (from < 2) await m.createTable(xpEvents);
+    },
+  );
 
   /// Deletes every row in every table. Used by "Reset all data".
   Future<void> deleteEverything() => transaction(() async {

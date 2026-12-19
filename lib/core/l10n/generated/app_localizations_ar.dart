@@ -234,4 +234,68 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noName => 'لم يُحدَّد اسم';
+
+  @override
+  String levelLabel(int level) {
+    return 'المستوى $level';
+  }
+
+  @override
+  String xpProgress(int current, int needed, int next) {
+    return '$current من $needed نقطة خبرة للوصول إلى المستوى $next';
+  }
+
+  @override
+  String totalXp(int xp) {
+    return 'إجمالي نقاط الخبرة: $xp';
+  }
+
+  @override
+  String activeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم نشاط',
+      many: '$count يومًا من النشاط',
+      few: '$count أيام نشاط',
+      two: 'يوما نشاط',
+      one: 'يوم نشاط واحد',
+      zero: 'لا أيام نشاط بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get attributesTitle => 'السمات';
+
+  @override
+  String get attrIntelligence => 'الذكاء';
+
+  @override
+  String get attrStrength => 'القوة';
+
+  @override
+  String get attrEndurance => 'التحمّل';
+
+  @override
+  String get attrFocus => 'التركيز';
+
+  @override
+  String get attrDiscipline => 'الانضباط';
+
+  @override
+  String get attrConsistency => 'الاستمرارية';
+
+  @override
+  String get xpHowTitle => 'كيف تكسب نقاط الخبرة';
+
+  @override
+  String get xpHow1 =>
+      'جلسات الدراسة والتمارين وبطاقات المعرفة تمنحك نقاط خبرة، وستُضاف في المراحل 4 إلى 6.';
+
+  @override
+  String get xpHow2 => 'كل نشاط يُكافأ مرة واحدة، مع حدود يومية عادلة.';
+
+  @override
+  String get xpHow3 => 'أيام الراحة لا تُنقص نقاط الخبرة أو السمات أبدًا.';
 }

@@ -737,16 +737,432 @@ class AppSettingsCompanion extends UpdateCompanion<SettingRow> {
   }
 }
 
+class $XpEventsTable extends XpEvents
+    with TableInfo<$XpEventsTable, XpEventRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $XpEventsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<XpSource, String> source =
+      GeneratedColumn<String>(
+        'source',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<XpSource>($XpEventsTable.$convertersource);
+  static const VerificationMeta _sourceIdMeta = const VerificationMeta(
+    'sourceId',
+  );
+  @override
+  late final GeneratedColumn<String> sourceId = GeneratedColumn<String>(
+    'source_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
+  @override
+  late final GeneratedColumn<int> amount = GeneratedColumn<int>(
+    'amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<Attribute, String> attribute =
+      GeneratedColumn<String>(
+        'attribute',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<Attribute>($XpEventsTable.$converterattribute);
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    source,
+    sourceId,
+    amount,
+    attribute,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'xp_events';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<XpEventRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('source_id')) {
+      context.handle(
+        _sourceIdMeta,
+        sourceId.isAcceptableOrUnknown(data['source_id']!, _sourceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceIdMeta);
+    }
+    if (data.containsKey('amount')) {
+      context.handle(
+        _amountMeta,
+        amount.isAcceptableOrUnknown(data['amount']!, _amountMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_amountMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {source, sourceId},
+  ];
+  @override
+  XpEventRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return XpEventRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      source: $XpEventsTable.$convertersource.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}source'],
+        )!,
+      ),
+      sourceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_id'],
+      )!,
+      amount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount'],
+      )!,
+      attribute: $XpEventsTable.$converterattribute.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}attribute'],
+        )!,
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $XpEventsTable createAlias(String alias) {
+    return $XpEventsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<XpSource, String, String> $convertersource =
+      const EnumNameConverter<XpSource>(XpSource.values);
+  static JsonTypeConverter2<Attribute, String, String> $converterattribute =
+      const EnumNameConverter<Attribute>(Attribute.values);
+}
+
+class XpEventRow extends DataClass implements Insertable<XpEventRow> {
+  final int id;
+  final XpSource source;
+  final String sourceId;
+  final int amount;
+  final Attribute attribute;
+  final DateTime createdAt;
+  const XpEventRow({
+    required this.id,
+    required this.source,
+    required this.sourceId,
+    required this.amount,
+    required this.attribute,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    {
+      map['source'] = Variable<String>(
+        $XpEventsTable.$convertersource.toSql(source),
+      );
+    }
+    map['source_id'] = Variable<String>(sourceId);
+    map['amount'] = Variable<int>(amount);
+    {
+      map['attribute'] = Variable<String>(
+        $XpEventsTable.$converterattribute.toSql(attribute),
+      );
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  XpEventsCompanion toCompanion(bool nullToAbsent) {
+    return XpEventsCompanion(
+      id: Value(id),
+      source: Value(source),
+      sourceId: Value(sourceId),
+      amount: Value(amount),
+      attribute: Value(attribute),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory XpEventRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return XpEventRow(
+      id: serializer.fromJson<int>(json['id']),
+      source: $XpEventsTable.$convertersource.fromJson(
+        serializer.fromJson<String>(json['source']),
+      ),
+      sourceId: serializer.fromJson<String>(json['sourceId']),
+      amount: serializer.fromJson<int>(json['amount']),
+      attribute: $XpEventsTable.$converterattribute.fromJson(
+        serializer.fromJson<String>(json['attribute']),
+      ),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'source': serializer.toJson<String>(
+        $XpEventsTable.$convertersource.toJson(source),
+      ),
+      'sourceId': serializer.toJson<String>(sourceId),
+      'amount': serializer.toJson<int>(amount),
+      'attribute': serializer.toJson<String>(
+        $XpEventsTable.$converterattribute.toJson(attribute),
+      ),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  XpEventRow copyWith({
+    int? id,
+    XpSource? source,
+    String? sourceId,
+    int? amount,
+    Attribute? attribute,
+    DateTime? createdAt,
+  }) => XpEventRow(
+    id: id ?? this.id,
+    source: source ?? this.source,
+    sourceId: sourceId ?? this.sourceId,
+    amount: amount ?? this.amount,
+    attribute: attribute ?? this.attribute,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  XpEventRow copyWithCompanion(XpEventsCompanion data) {
+    return XpEventRow(
+      id: data.id.present ? data.id.value : this.id,
+      source: data.source.present ? data.source.value : this.source,
+      sourceId: data.sourceId.present ? data.sourceId.value : this.sourceId,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      attribute: data.attribute.present ? data.attribute.value : this.attribute,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('XpEventRow(')
+          ..write('id: $id, ')
+          ..write('source: $source, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('amount: $amount, ')
+          ..write('attribute: $attribute, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, source, sourceId, amount, attribute, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is XpEventRow &&
+          other.id == this.id &&
+          other.source == this.source &&
+          other.sourceId == this.sourceId &&
+          other.amount == this.amount &&
+          other.attribute == this.attribute &&
+          other.createdAt == this.createdAt);
+}
+
+class XpEventsCompanion extends UpdateCompanion<XpEventRow> {
+  final Value<int> id;
+  final Value<XpSource> source;
+  final Value<String> sourceId;
+  final Value<int> amount;
+  final Value<Attribute> attribute;
+  final Value<DateTime> createdAt;
+  const XpEventsCompanion({
+    this.id = const Value.absent(),
+    this.source = const Value.absent(),
+    this.sourceId = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.attribute = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  XpEventsCompanion.insert({
+    this.id = const Value.absent(),
+    required XpSource source,
+    required String sourceId,
+    required int amount,
+    required Attribute attribute,
+    required DateTime createdAt,
+  }) : source = Value(source),
+       sourceId = Value(sourceId),
+       amount = Value(amount),
+       attribute = Value(attribute),
+       createdAt = Value(createdAt);
+  static Insertable<XpEventRow> custom({
+    Expression<int>? id,
+    Expression<String>? source,
+    Expression<String>? sourceId,
+    Expression<int>? amount,
+    Expression<String>? attribute,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (source != null) 'source': source,
+      if (sourceId != null) 'source_id': sourceId,
+      if (amount != null) 'amount': amount,
+      if (attribute != null) 'attribute': attribute,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  XpEventsCompanion copyWith({
+    Value<int>? id,
+    Value<XpSource>? source,
+    Value<String>? sourceId,
+    Value<int>? amount,
+    Value<Attribute>? attribute,
+    Value<DateTime>? createdAt,
+  }) {
+    return XpEventsCompanion(
+      id: id ?? this.id,
+      source: source ?? this.source,
+      sourceId: sourceId ?? this.sourceId,
+      amount: amount ?? this.amount,
+      attribute: attribute ?? this.attribute,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (source.present) {
+      map['source'] = Variable<String>(
+        $XpEventsTable.$convertersource.toSql(source.value),
+      );
+    }
+    if (sourceId.present) {
+      map['source_id'] = Variable<String>(sourceId.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<int>(amount.value);
+    }
+    if (attribute.present) {
+      map['attribute'] = Variable<String>(
+        $XpEventsTable.$converterattribute.toSql(attribute.value),
+      );
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('XpEventsCompanion(')
+          ..write('id: $id, ')
+          ..write('source: $source, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('amount: $amount, ')
+          ..write('attribute: $attribute, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $ProfilesTable profiles = $ProfilesTable(this);
   late final $AppSettingsTable appSettings = $AppSettingsTable(this);
+  late final $XpEventsTable xpEvents = $XpEventsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [profiles, appSettings];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    profiles,
+    appSettings,
+    xpEvents,
+  ];
 }
 
 typedef $$ProfilesTableCreateCompanionBuilder = ProfilesCompanion Function({
@@ -1162,6 +1578,225 @@ typedef $$AppSettingsTableProcessedTableManager =
       SettingRow,
       PrefetchHooks Function()
     >;
+typedef $$XpEventsTableCreateCompanionBuilder = XpEventsCompanion Function({
+  Value<int> id,
+  required XpSource source,
+  required String sourceId,
+  required int amount,
+  required Attribute attribute,
+  required DateTime createdAt,
+});
+typedef $$XpEventsTableUpdateCompanionBuilder = XpEventsCompanion Function({
+  Value<int> id,
+  Value<XpSource> source,
+  Value<String> sourceId,
+  Value<int> amount,
+  Value<Attribute> attribute,
+  Value<DateTime> createdAt,
+});
+
+class $$XpEventsTableFilterComposer
+    extends Composer<_$AppDatabase, $XpEventsTable> {
+  $$XpEventsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<XpSource, XpSource, String> get source =>
+      $composableBuilder(
+        column: $table.source,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<String> get sourceId => $composableBuilder(
+    column: $table.sourceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<Attribute, Attribute, String> get attribute =>
+      $composableBuilder(
+        column: $table.attribute,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$XpEventsTableOrderingComposer
+    extends Composer<_$AppDatabase, $XpEventsTable> {
+  $$XpEventsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceId => $composableBuilder(
+    column: $table.sourceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get attribute => $composableBuilder(
+    column: $table.attribute,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$XpEventsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $XpEventsTable> {
+  $$XpEventsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<XpSource, String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+
+  GeneratedColumn<String> get sourceId =>
+      $composableBuilder(column: $table.sourceId, builder: (column) => column);
+
+  GeneratedColumn<int> get amount =>
+      $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<Attribute, String> get attribute =>
+      $composableBuilder(column: $table.attribute, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$XpEventsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $XpEventsTable,
+          XpEventRow,
+          $$XpEventsTableFilterComposer,
+          $$XpEventsTableOrderingComposer,
+          $$XpEventsTableAnnotationComposer,
+          $$XpEventsTableCreateCompanionBuilder,
+          $$XpEventsTableUpdateCompanionBuilder,
+          (
+            XpEventRow,
+            BaseReferences<_$AppDatabase, $XpEventsTable, XpEventRow>,
+          ),
+          XpEventRow,
+          PrefetchHooks Function()
+        > {
+  $$XpEventsTableTableManager(_$AppDatabase db, $XpEventsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$XpEventsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$XpEventsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$XpEventsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<XpSource> source = const Value.absent(),
+                Value<String> sourceId = const Value.absent(),
+                Value<int> amount = const Value.absent(),
+                Value<Attribute> attribute = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => XpEventsCompanion(
+                id: id,
+                source: source,
+                sourceId: sourceId,
+                amount: amount,
+                attribute: attribute,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required XpSource source,
+                required String sourceId,
+                required int amount,
+                required Attribute attribute,
+                required DateTime createdAt,
+              }) => XpEventsCompanion.insert(
+                id: id,
+                source: source,
+                sourceId: sourceId,
+                amount: amount,
+                attribute: attribute,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$XpEventsTable, XpEventRow>(table),
+                  BaseReferences<_$AppDatabase, $XpEventsTable, XpEventRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$XpEventsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $XpEventsTable,
+      XpEventRow,
+      $$XpEventsTableFilterComposer,
+      $$XpEventsTableOrderingComposer,
+      $$XpEventsTableAnnotationComposer,
+      $$XpEventsTableCreateCompanionBuilder,
+      $$XpEventsTableUpdateCompanionBuilder,
+      (XpEventRow, BaseReferences<_$AppDatabase, $XpEventsTable, XpEventRow>),
+      XpEventRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1170,4 +1805,6 @@ class $AppDatabaseManager {
       $$ProfilesTableTableManager(_db, _db.profiles);
   $$AppSettingsTableTableManager get appSettings =>
       $$AppSettingsTableTableManager(_db, _db.appSettings);
+  $$XpEventsTableTableManager get xpEvents =>
+      $$XpEventsTableTableManager(_db, _db.xpEvents);
 }

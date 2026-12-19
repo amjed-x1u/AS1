@@ -7,8 +7,8 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
 | M0 Tools and repository | Done (Flutter 3.50.3 on your PC, repo amjed-x1u/as1) |
 | M1 App skeleton | Done (2026-12-18) |
 | M2 Onboarding and local storage | Done (2026-12-19), in review |
-| M3 XP and levels engine | Next |
-| M4 Study and focus timer | Not started |
+| M3 XP and levels engine | Done (2026-12-19), in review |
+| M4 Study and focus timer | Next |
 | M5 Knowledge-to-Action | Not started |
 | M6 Workouts | Not started |
 | M7 Quests and dashboard | Not started |
@@ -59,3 +59,31 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
 - **Known limitations:** the profile cannot be edited after onboarding yet
   (only reset); no light theme; no custom fonts.
 - **Next:** M3, the XP ledger, levels and attributes.
+
+## M3 XP, levels and attributes
+
+- **Objective:** a fair XP engine that every later feature uses to reward
+  real effort, plus level and attributes on screen.
+- **Built:**
+    - `XpRules`: XP amounts per activity (focus minutes, self-test, workout by
+      level, Knowledge Card action, reflection, card review, daily quest),
+      minimums (10-minute focus, 10-character reflection) and daily limits
+      (4 focus sessions, 1 workout, 3 quests).
+    - XP ledger table `xp_events` with a unique key on source + source id, so
+      the database itself refuses a second reward for the same activity.
+      Database schema version 2, with a migration from version 1.
+    - `ProgressionService.award()`: the only way to give XP; applies limits.
+    - Levels: level n needs 100 x n squared XP (level 2 at 400, level 5 at
+      2,500). Attributes are the XP earned in each; Consistency adds 10 per
+      active day and never goes down.
+    - Level card on Today; Progress tab shows level, active days, the six
+      attributes and how XP works.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (37 tests pass):
+  rules, level maths, summary, once-per-activity, daily limits and next-day
+  reset, database duplicate refusal, upgrade from a milestone 2 database, and
+  the Progress screen updating live when XP is given. Web build checked in
+  Chrome.
+- **Known limitations:** nothing in the app awards XP yet; milestones 4 to 6
+  connect study, Knowledge Cards and workouts to `ProgressionService`. Ranks
+  and achievements come later.
+- **Next:** M4, subjects, the focus timer and self-tests.

@@ -1,6 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:student_system/features/progression/application/progression_service.dart';
+import 'package:student_system/features/progression/data/xp_repository.dart';
+import 'package:student_system/features/progression/domain/xp_rules.dart';
+
 import 'helpers.dart';
 
 /// Tests for the main app shell, for a user who already finished onboarding.
@@ -12,6 +16,35 @@ void main() {
     expect(appBarTitle('Today'), findsOneWidget);
     expect(find.text('Hello, Sara'), findsOneWidget);
     expect(find.text('Learn. Understand. Apply. Evolve.'), findsOneWidget);
+    expect(find.text('Level 1'), findsOneWidget);
+    expect(find.text('0 / 400 XP to level 2'), findsOneWidget);
+  });
+
+  testWidgets('Progress shows level and attributes, updated live', (
+    tester,
+  ) async {
+    final db = await pumpApp(tester, withProfile: true);
+    addTearDown(db.close);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Progress'),
+      ),
+    );
+    await settle(tester);
+    expect(appBarTitle('Progress'), findsOneWidget);
+    expect(find.text('Strength'), findsOneWidget);
+    expect(find.text('No active days yet'), findsOneWidget);
+
+    // Give XP the way a feature will, and the screen updates by itself.
+    await tester.runAsync(
+      () => ProgressionService(DriftXpRepository(db)).award(
+        XpRules.cardAction(cardId: 'muscles', attribute: Attribute.strength),
+      ),
+    );
+    await settle(tester);
+    expect(find.text('40 XP in total'), findsOneWidget);
+    expect(find.text('1 active day'), findsOneWidget);
   });
 
   testWidgets('each tab opens its own screen', (tester) async {
@@ -22,7 +55,6 @@ void main() {
       'Study': 'Being built in milestone 4',
       'Learn': 'Being built in milestone 5',
       'Train': 'Being built in milestone 6',
-      'Progress': 'Being built in milestone 8',
       'Today': 'Being built in milestone 7',
     };
     for (final MapEntry(key: tab, value: note) in tabs.entries) {

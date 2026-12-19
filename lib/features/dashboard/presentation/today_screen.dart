@@ -7,10 +7,13 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/coming_soon_view.dart';
 import '../../../core/widgets/tab_page.dart';
 import '../../onboarding/application/profile_controller.dart';
+import '../../progression/application/progression_service.dart';
+import '../../progression/domain/progression.dart';
+import '../../progression/presentation/progression_widgets.dart';
 
 /// The Today tab, the first screen users see.
 ///
-/// It greets the user by name when they gave one. Milestone 7 replaces the
+/// It greets the user by name when they gave one and shows their level. Milestone 7 replaces the
 /// placeholder with daily quests, level and reviews.
 class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
@@ -20,6 +23,8 @@ class TodayScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final name = ref.watch(profileControllerProvider).value?.displayName;
+    final summary =
+        ref.watch(progressionSummaryProvider).value ?? ProgressionSummary.empty;
 
     return TabPage(
       title: l10n.tabToday,
@@ -45,6 +50,8 @@ class TodayScreen extends ConsumerWidget {
                       color: AppColors.textSecondary,
                     ),
                   ),
+                  const SizedBox(height: AppSpacing.md),
+                  LevelCard(level: summary.level),
                 ],
               ),
             ),

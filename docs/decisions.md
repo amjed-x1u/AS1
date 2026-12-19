@@ -60,3 +60,15 @@ extra legal safeguards (COPPA, GDPR child consent) that are planned for later.
 ## 11. Safety check, not diagnosis (milestone 2)
 Two simplified readiness questions. A "yes" only limits workouts to gentle
 activity and suggests talking to a professional. The app never diagnoses.
+
+## 12. XP as a ledger (milestone 3)
+XP is never stored as one number. Every reward is a row in `xp_events`, and
+level and attributes are calculated from those rows. A unique key on
+(source, source_id) means the same activity can never pay twice, even if the
+app has a bug. Daily limits are checked in `ProgressionService` before writing.
+Nothing removes XP: missed days do not punish the user.
+
+## 13. Database migrations (milestone 3)
+`schemaVersion` went from 1 to 2. `AppDatabase.migration` adds the new table
+for users who already have version 1, so updating the app never loses data. A
+test opens a version 1 database and checks it upgrades correctly.
