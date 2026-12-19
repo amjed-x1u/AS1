@@ -1108,6 +1108,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get done;
+
+  /// No description provided for @trainSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested for you'**
+  String get trainSuggested;
+
+  /// No description provided for @trainAllPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans that fit you'**
+  String get trainAllPlans;
+
+  /// No description provided for @trainWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No workouts yet this week} =1{1 workout this week} other{{count} workouts this week}}'**
+  String trainWeek(int count);
+
+  /// No description provided for @trainTodayDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s workout is done. Rest helps your muscles adapt.'**
+  String get trainTodayDone;
+
+  /// No description provided for @trainXpNote.
+  ///
+  /// In en, this message translates to:
+  /// **'One workout a day earns XP. Rest days never take XP away.'**
+  String get trainXpNote;
+
+  /// No description provided for @trainRestricted.
+  ///
+  /// In en, this message translates to:
+  /// **'Because of your safety check, only gentle plans are shown. Please ask a doctor or physiotherapist before harder training.'**
+  String get trainRestricted;
+
+  /// No description provided for @trainNoPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'No plans match your equipment yet.'**
+  String get trainNoPlans;
+
+  /// No description provided for @workoutMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String workoutMinutes(int minutes);
+
+  /// No description provided for @workoutSets.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sets'**
+  String workoutSets(int count);
+
+  /// No description provided for @gentleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle'**
+  String get gentleLabel;
+
+  /// No description provided for @startWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Start workout'**
+  String get startWorkout;
+
+  /// No description provided for @workoutSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm up by starting slowly. Stop if you feel sharp pain, dizziness or chest pain.'**
+  String get workoutSafety;
+
+  /// No description provided for @exerciseOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise {current} of {total}'**
+  String exerciseOf(int current, int total);
+
+  /// No description provided for @setOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {current} of {total}'**
+  String setOf(int current, int total);
+
+  /// No description provided for @repsTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'{reps} reps'**
+  String repsTarget(int reps);
+
+  /// No description provided for @secondsTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} seconds'**
+  String secondsTarget(int seconds);
+
+  /// No description provided for @setDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Set done'**
+  String get setDone;
+
+  /// No description provided for @restTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest'**
+  String get restTitle;
+
+  /// No description provided for @restSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip rest'**
+  String get restSkip;
+
+  /// No description provided for @nextUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {name}'**
+  String nextUp(String name);
+
+  /// No description provided for @skipExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip exercise'**
+  String get skipExercise;
+
+  /// No description provided for @stopWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop workout'**
+  String get stopWorkout;
+
+  /// No description provided for @summaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How did it go?'**
+  String get summaryTitle;
+
+  /// No description provided for @effortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Effort: {value} of 10'**
+  String effortLabel(int value);
+
+  /// No description provided for @effortHint.
+  ///
+  /// In en, this message translates to:
+  /// **'1 is very easy, 10 is the hardest you can do.'**
+  String get effortHint;
+
+  /// No description provided for @notesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get notesHint;
+
+  /// No description provided for @saveWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Save workout'**
+  String get saveWorkout;
+
+  /// No description provided for @setsDoneLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} sets done'**
+  String setsDoneLine(int done, int total);
+
+  /// No description provided for @workoutSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout saved'**
+  String get workoutSaved;
+
+  /// No description provided for @xpWorkoutLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout: +{xp} XP'**
+  String xpWorkoutLine(int xp);
+
+  /// No description provided for @xpWorkoutTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish at least half of the sets to earn XP. The workout is still saved.'**
+  String get xpWorkoutTooShort;
+
+  /// No description provided for @xpWorkoutLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You already earned workout XP today. Rest is part of training too.'**
+  String get xpWorkoutLimit;
+
+  /// No description provided for @backToTrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Train'**
+  String get backToTrain;
+
+  /// No description provided for @leaveWorkoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the workout?'**
+  String get leaveWorkoutTitle;
+
+  /// No description provided for @leaveWorkoutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing from this workout will be saved. To save what you did, use Stop workout.'**
+  String get leaveWorkoutBody;
+
+  /// No description provided for @leave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get leave;
 }
 
 class _AppLocalizationsDelegate

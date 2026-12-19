@@ -610,4 +610,150 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get done => 'تم';
+
+  @override
+  String get trainSuggested => 'مقترح لك';
+
+  @override
+  String get trainAllPlans => 'خطط تناسبك';
+
+  @override
+  String trainWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تمرينًا هذا الأسبوع',
+      few: '$count تمارين هذا الأسبوع',
+      two: 'تمرينان هذا الأسبوع',
+      one: 'تمرين واحد هذا الأسبوع',
+      zero: 'لا تمارين بعد هذا الأسبوع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trainTodayDone =>
+      'أنجزت تمرين اليوم. الراحة تساعد عضلاتك على التكيّف.';
+
+  @override
+  String get trainXpNote =>
+      'تمرين واحد في اليوم يمنح XP. أيام الراحة لا تُنقص نقاطك أبدًا.';
+
+  @override
+  String get trainRestricted =>
+      'بسبب إجاباتك في فحص السلامة، تظهر الخطط اللطيفة فقط. يُرجى استشارة طبيب أو أخصائي علاج طبيعي قبل التمارين الأصعب.';
+
+  @override
+  String get trainNoPlans => 'لا توجد خطط تناسب معداتك بعد.';
+
+  @override
+  String workoutMinutes(int minutes) {
+    return '$minutes دقيقة';
+  }
+
+  @override
+  String workoutSets(int count) {
+    return '$count مجموعات';
+  }
+
+  @override
+  String get gentleLabel => 'لطيف';
+
+  @override
+  String get startWorkout => 'ابدأ التمرين';
+
+  @override
+  String get workoutSafety =>
+      'ابدأ ببطء كإحماء. توقّف إذا شعرت بألم حاد أو دوخة أو ألم في الصدر.';
+
+  @override
+  String exerciseOf(int current, int total) {
+    return 'التمرين $current من $total';
+  }
+
+  @override
+  String setOf(int current, int total) {
+    return 'المجموعة $current من $total';
+  }
+
+  @override
+  String repsTarget(int reps) {
+    return '$reps تكرارات';
+  }
+
+  @override
+  String secondsTarget(int seconds) {
+    return '$seconds ثانية';
+  }
+
+  @override
+  String get setDone => 'أنهيت المجموعة';
+
+  @override
+  String get restTitle => 'استراحة';
+
+  @override
+  String get restSkip => 'تخطَّ الاستراحة';
+
+  @override
+  String nextUp(String name) {
+    return 'التالي: $name';
+  }
+
+  @override
+  String get skipExercise => 'تخطَّ التمرين';
+
+  @override
+  String get stopWorkout => 'أوقف التمرين';
+
+  @override
+  String get summaryTitle => 'كيف كان التمرين؟';
+
+  @override
+  String effortLabel(int value) {
+    return 'الجهد: $value من 10';
+  }
+
+  @override
+  String get effortHint => '1 سهل جدًا، و10 أقصى ما تستطيع.';
+
+  @override
+  String get notesHint => 'ملاحظات (اختياري)';
+
+  @override
+  String get saveWorkout => 'احفظ التمرين';
+
+  @override
+  String setsDoneLine(int done, int total) {
+    return 'أنجزت $done من $total مجموعات';
+  }
+
+  @override
+  String get workoutSaved => 'تم حفظ التمرين';
+
+  @override
+  String xpWorkoutLine(int xp) {
+    return 'التمرين: +$xp XP';
+  }
+
+  @override
+  String get xpWorkoutTooShort =>
+      'أنجز نصف المجموعات على الأقل لتحصل على XP. تم حفظ التمرين على أي حال.';
+
+  @override
+  String get xpWorkoutLimit =>
+      'حصلت على نقاط التمرين اليوم بالفعل. الراحة جزء من التدريب أيضًا.';
+
+  @override
+  String get backToTrain => 'العودة إلى التمرين';
+
+  @override
+  String get leaveWorkoutTitle => 'هل تريد مغادرة التمرين؟';
+
+  @override
+  String get leaveWorkoutBody =>
+      'لن يُحفظ شيء من هذا التمرين. لحفظ ما أنجزته، استخدم \"أوقف التمرين\".';
+
+  @override
+  String get leave => 'غادر';
 }

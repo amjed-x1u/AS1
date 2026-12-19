@@ -322,5 +322,127 @@
   },
   "cardNotFound": "This card was not found.",
   "openLearn": "Open Learn",
-  "done": "Done"
+  "done": "Done",
+  "trainSuggested": "Suggested for you",
+  "trainAllPlans": "Plans that fit you",
+  "trainWeek": "{count, plural, =0{No workouts yet this week} =1{1 workout this week} other{{count} workouts this week}}",
+  "@trainWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trainTodayDone": "Today's workout is done. Rest helps your muscles adapt.",
+  "trainXpNote": "One workout a day earns XP. Rest days never take XP away.",
+  "trainRestricted": "Because of your safety check, only gentle plans are shown. Please ask a doctor or physiotherapist before harder training.",
+  "trainNoPlans": "No plans match your equipment yet.",
+  "workoutMinutes": "{minutes} min",
+  "@workoutMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutSets": "{count} sets",
+  "@workoutSets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gentleLabel": "Gentle",
+  "startWorkout": "Start workout",
+  "workoutSafety": "Warm up by starting slowly. Stop if you feel sharp pain, dizziness or chest pain.",
+  "exerciseOf": "Exercise {current} of {total}",
+  "@exerciseOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "setOf": "Set {current} of {total}",
+  "@setOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "repsTarget": "{reps} reps",
+  "@repsTarget": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsTarget": "{seconds} seconds",
+  "@secondsTarget": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "setDone": "Set done",
+  "restTitle": "Rest",
+  "restSkip": "Skip rest",
+  "nextUp": "Next: {name}",
+  "@nextUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "skipExercise": "Skip exercise",
+  "stopWorkout": "Stop workout",
+  "summaryTitle": "How did it go?",
+  "effortLabel": "Effort: {value} of 10",
+  "@effortLabel": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "effortHint": "1 is very easy, 10 is the hardest you can do.",
+  "notesHint": "Notes (optional)",
+  "saveWorkout": "Save workout",
+  "setsDoneLine": "{done} of {total} sets done",
+  "@setsDoneLine": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutSaved": "Workout saved",
+  "xpWorkoutLine": "Workout: +{xp} XP",
+  "@xpWorkoutLine": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "xpWorkoutTooShort": "Finish at least half of the sets to earn XP. The workout is still saved.",
+  "xpWorkoutLimit": "You already earned workout XP today. Rest is part of training too.",
+  "backToTrain": "Back to Train",
+  "leaveWorkoutTitle": "Leave the workout?",
+  "leaveWorkoutBody": "Nothing from this workout will be saved. To save what you did, use Stop workout.",
+  "leave": "Leave"
 }

@@ -113,3 +113,18 @@ This keeps the focus on applying knowledge.
 Screens that depend on the date (reviews due) watch `nowProvider`, which
 refreshes every minute, so a review that becomes due at midnight appears
 without restarting the app.
+
+## 22. Workouts as bundled content (milestone 6)
+Exercises and plans are in `assets/content/workouts.json`, like Knowledge
+Cards. Only finished workouts are stored (`workout_sessions`, with sets done,
+effort and notes). Storing every single set was left out to keep the first
+version simple; it can be added later without losing data.
+
+## 23. Half the sets to count (milestone 6)
+A workout earns XP when at least half of its sets are done. Stopping early is
+fine and still saved, but a few taps cannot collect workout XP.
+
+## 24. Safety first for workouts (milestone 6)
+When the safety check suggested caution, the planner only offers plans marked
+gentle, and every gentle plan only uses gentle exercises (a test checks this).
+Every workout starts with a warm-up and stop-if-pain note.

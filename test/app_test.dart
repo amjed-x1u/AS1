@@ -53,7 +53,7 @@ void main() {
 
     const tabs = {
       'Learn': 'Short ideas from science, each linked to something you can do today.',
-      'Train': 'Being built in milestone 6',
+      'Train': 'Suggested for you',
       'Today': 'Being built in milestone 7',
     };
     for (final MapEntry(key: tab, value: note) in tabs.entries) {

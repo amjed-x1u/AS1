@@ -10,8 +10,8 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
 | M3 XP and levels engine | Done (2026-12-19) |
 | M4 Study and focus timer | Done (2026-12-19) |
 | M5 Knowledge-to-Action | Done (2026-12-19) |
-| M6 Workouts | Next |
-| M7 Quests and dashboard | Not started |
+| M6 Workouts | Done (2026-12-19) |
+| M7 Quests and dashboard | Next |
 | M8 Progress and settings | Not started |
 | M9 Polish and user test | Not started |
 | M10 Supabase sign-in | Not started |
@@ -148,3 +148,33 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
 - **Known limitations:** 6 cards only; the user confirms the action
   themselves ("I did it"); a card cannot be restarted.
 - **Next:** M6, workouts.
+
+## M6 Workouts
+
+- **Objective:** safe, simple bodyweight-first workouts that fit the user's
+  level and equipment, with XP for the effort.
+- **Built:**
+    - 15 exercises and 8 plans in English and Arabic
+      (`assets/content/workouts.json`): 4 beginner (one gentle, one cardio,
+      one with a band), 3 intermediate (one with dumbbells), 1 advanced.
+      Every exercise has text steps; harder ones have a safety note.
+    - Train tab: workouts this week, a suggested plan for the user's level
+      and equipment, and the other plans that fit. Users whose safety check
+      asked for caution only see gentle plans and a note to ask a
+      professional.
+    - Workout screen: overview with steps, then one set at a time (reps or
+      seconds), rest countdown between sets (skip possible), skip exercise,
+      stop early. Leaving without saving asks first.
+    - Summary: effort 1 to 10 and notes. XP when at least half the sets are
+      done: 30, 45 or 60 by plan level, Strength or Endurance (cardio). One
+      workout a day earns XP; more are saved without XP.
+    - Table `workout_sessions` (schema version 5, with migration).
+- **Tested:** `flutter analyze` (no issues), `flutter test` (69 tests pass):
+  content complete in both languages, gentle plans only use gentle
+  exercises, plan choice by equipment, gym and caution, set and rest order,
+  XP and attribute, too-short workouts, daily limit and next day, and the
+  whole workout on screen. Web build checked in Chrome in English and Arabic.
+- **Known limitations:** no sound or vibration when rest ends; the rest timer
+  only runs while the app is open; no exercise pictures yet; individual sets
+  are not stored, only the count.
+- **Next:** M7, daily quests and the Today dashboard.

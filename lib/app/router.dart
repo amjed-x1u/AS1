@@ -16,6 +16,7 @@ import '../features/settings/presentation/settings_screen.dart';
 import '../features/study/presentation/focus_screen.dart';
 import '../features/study/presentation/study_screen.dart';
 import '../features/workout/presentation/train_screen.dart';
+import '../features/workout/presentation/workout_screen.dart';
 
 /// Every screen's address in one place, so no screen types a path by hand.
 abstract final class AppRoutes {
@@ -31,6 +32,7 @@ abstract final class AppRoutes {
   static String focus(int subjectId) => '/focus/$subjectId';
   static String card(String cardId) => '/card/$cardId';
   static String review(String cardId) => '/review/$cardId';
+  static String workout(String templateId) => '/workout/$templateId';
 }
 
 /// The app's router.
@@ -95,6 +97,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/review/:cardId',
         builder: (context, state) =>
             ReviewScreen(cardId: state.pathParameters['cardId']!),
+      ),
+      GoRoute(
+        path: '/workout/:templateId',
+        builder: (context, state) =>
+            WorkoutScreen(templateId: state.pathParameters['templateId']!),
       ),
       // Settings opens on top of the tabs, with a back button.
       GoRoute(
