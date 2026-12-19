@@ -122,6 +122,24 @@ class CheckIns extends Table {
   Set<Column> get primaryKey => {day};
 }
 
+/// The user's own small daily habits.
+@DataClassName('HabitRow')
+class Habits extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text().withLength(min: 1, max: 40)();
+  DateTimeColumn get createdAt => dateTime()();
+}
+
+/// One row for each day a habit was done. Unticking deletes the row.
+@DataClassName('HabitCheckRow')
+class HabitChecks extends Table {
+  IntColumn get habitId => integer().references(Habits, #id)();
+  TextColumn get day => text()();
+
+  @override
+  Set<Column> get primaryKey => {habitId, day};
+}
+
 /// Stores a set of enum values as text, for example `study,fitness`.
 class EnumSetConverter<T extends Enum> extends TypeConverter<Set<T>, String> {
   const EnumSetConverter(this.values);
@@ -152,13 +170,15 @@ class EnumSetConverter<T extends Enum> extends TypeConverter<Set<T>, String> {
     CardProgressTable,
     WorkoutSessions,
     CheckIns,
+    Habits,
+    HabitChecks,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openDefault());
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   /// How to update an existing database to the newest version.
   /// Version 2 (milestone 3) added the XP ledger.
@@ -166,6 +186,7 @@ class AppDatabase extends _$AppDatabase {
   /// Version 4 (milestone 5) added Knowledge Card progress.
   /// Version 5 (milestone 6) added workouts.
   /// Version 6 added daily check-ins.
+  /// Version 7 added personal habits.
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (m, from, to) async {
@@ -177,6 +198,10 @@ class AppDatabase extends _$AppDatabase {
       if (from < 4) await m.createTable(cardProgressTable);
       if (from < 5) await m.createTable(workoutSessions);
       if (from < 6) await m.createTable(checkIns);
+      if (from < 7) {
+        await m.createTable(habits);
+        await m.createTable(habitChecks);
+      }
     },
     // SQLite only checks "references" (foreign keys) when this is on.
     beforeOpen: (details) async {

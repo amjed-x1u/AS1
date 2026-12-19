@@ -57,7 +57,7 @@ void main() {
     const tabs = {
       'Learn': 'Short ideas from science, each linked to something you can do today.',
       'Train': 'Suggested for you',
-      'Today': 'Today\'s quests',
+      'Today': 'Daily check-in',
     };
     for (final MapEntry(key: tab, value: note) in tabs.entries) {
       await tester.tap(

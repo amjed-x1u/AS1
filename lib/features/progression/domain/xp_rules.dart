@@ -34,6 +34,9 @@ enum XpSource {
   /// The daily check-in. Added last: the ledger stores names, so order is
   /// free, but keeping new values at the end is a safe habit.
   checkIn,
+
+  /// One of the user's own habits, done today.
+  habit,
 }
 
 /// A request to earn XP for one specific activity.
@@ -66,6 +69,7 @@ abstract final class XpRules {
     XpSource.focusSession: 4,
     XpSource.workout: 1,
     XpSource.dailyQuest: 3,
+    XpSource.habit: 3,
   };
 
   /// 1 XP per focused minute, up to 50. `null` when too short to count.
@@ -156,6 +160,18 @@ abstract final class XpRules {
   );
 
   static const checkInXp = 5;
+
+  /// 5 XP for a habit done today, for up to 3 habits a day. Unticking keeps
+  /// the XP (nothing takes XP away) and ticking again pays nothing more.
+  static XpClaim habit({required int habitId, required DateTime day}) =>
+      XpClaim(
+        source: XpSource.habit,
+        sourceId: '$habitId@${dayKey(day)}',
+        amount: habitXp,
+        attribute: Attribute.discipline,
+      );
+
+  static const habitXp = 5;
 
   /// A date as `2026-12-19`, in the user's local time.
   static String dayKey(DateTime time) {
