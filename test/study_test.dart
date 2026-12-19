@@ -7,6 +7,8 @@ import 'package:student_system/core/time/clock.dart';
 import 'package:student_system/features/progression/data/xp_repository.dart';
 import 'package:student_system/features/progression/domain/progression.dart';
 import 'package:student_system/features/progression/domain/xp_rules.dart';
+import 'package:student_system/features/settings/data/settings_repository.dart';
+import 'package:student_system/features/study/application/active_focus.dart';
 import 'package:student_system/features/study/application/focus_controller.dart';
 import 'package:student_system/features/study/data/study_repository.dart';
 
@@ -72,6 +74,78 @@ void main() {
       clock.advance(const Duration(minutes: 40));
       controller().finish();
       expect(state().focusedMinutes, 25);
+    });
+
+    /// Closes the app and opens it again on the same database.
+    Future<void> restart() async {
+      await pumpEventQueue(); // let the last change be saved
+      container.dispose();
+      container = ProviderContainer(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          clockProvider.overrideWithValue(clock.call),
+        ],
+      );
+      container.listen(focusControllerProvider(subjectId), (_, _) {});
+      await container.read(activeFocusProvider.future);
+      await pumpEventQueue();
+    }
+
+    test('a running session continues after the app was closed', () async {
+      container.listen(focusControllerProvider(subjectId), (_, _) {});
+      controller().setLength(50);
+      controller().start();
+      clock.advance(const Duration(minutes: 12));
+      await restart();
+      expect(state().phase, FocusPhase.running);
+      expect(state().plannedMinutes, 50);
+      expect(state().focusedMinutes, 12);
+    });
+
+    test('a paused session stays paused after the app was closed', () async {
+      container.listen(focusControllerProvider(subjectId), (_, _) {});
+      controller().start();
+      clock.advance(const Duration(minutes: 10));
+      controller().pause();
+      clock.advance(const Duration(minutes: 30));
+      await restart();
+      expect(state().phase, FocusPhase.paused);
+      expect(state().focusedMinutes, 10);
+    });
+
+    test('a session that ended while closed can be saved only once', () async {
+      container.listen(focusControllerProvider(subjectId), (_, _) {});
+      controller().start();
+      clock.advance(const Duration(minutes: 40));
+      await restart();
+      expect(state().phase, FocusPhase.checkout);
+      expect(state().focusedMinutes, 25);
+      await controller().saveCheckout();
+      expect(state().result!.focusXp, 25);
+
+      await restart();
+      expect(state().phase, FocusPhase.setup);
+      expect(await db.select(db.studySessions).get(), hasLength(1));
+    });
+
+    test('cancelled and very old sessions are forgotten', () async {
+      container.listen(focusControllerProvider(subjectId), (_, _) {});
+      controller().start();
+      controller().cancel();
+      await restart();
+      expect(state().phase, FocusPhase.setup);
+
+      controller().start();
+      clock.advance(const Duration(hours: 13));
+      await restart();
+      expect(state().phase, FocusPhase.setup);
+    });
+
+    test('a damaged saved session is ignored', () {
+      expect(ActiveFocus.decode(null), isNull);
+      expect(ActiveFocus.decode('not json'), isNull);
+      expect(ActiveFocus.decode('[]'), isNull);
+      expect(ActiveFocus.decode('{"subjectId": "1"}'), isNull);
     });
 
     test('saving gives focus XP and self-test XP for a real recall', () async {
@@ -264,6 +338,57 @@ void main() {
     await tester.tap(find.byType(BackButton));
     await settle(tester);
     expect(find.text('Break'), findsOneWidget);
+  });
+
+  testWidgets('after a restart, Today and Study lead back to the session', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+    final clock = FakeClock(DateTime(2026, 12, 19, 9));
+    final db = memoryDatabase();
+    addTearDown(db.close);
+    await tester.runAsync(() async {
+      final maths = await DriftStudyRepository(db).addSubject('Maths', 0);
+      await DriftStudyRepository(db).addSubject('Art', 1);
+      await DriftSettingsRepository(db).write(
+        'activeFocus',
+        ActiveFocus(
+          subjectId: maths.id,
+          plannedMinutes: 25,
+          startedAt: clock.now,
+          focusedBefore: Duration.zero,
+          runningSince: clock.now,
+          atCheckout: false,
+        ).encode(),
+      );
+    });
+    clock.advance(const Duration(minutes: 5));
+    await pumpApp(tester, db: db, withProfile: true, clock: clock.call);
+    expect(find.text('Your Maths session is still open'), findsOneWidget);
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Study'),
+      ),
+    );
+    await settle(tester);
+    await tapText(tester, 'Art');
+    expect(
+      find.text('Finish or cancel your Maths session first.'),
+      findsOneWidget,
+    );
+
+    await tapText(tester, 'Keep going');
+    expect(find.text('20:00'), findsOneWidget);
+
+    await tapText(tester, 'Cancel session');
+    await tester.tap(find.text('Cancel session').last);
+    await settle(tester);
+    expect(find.text('Your subjects'), findsOneWidget);
+    expect(find.text('Your Maths session is still open'), findsNothing);
   });
 
   testWidgets('cancelling a session asks first and saves nothing', (

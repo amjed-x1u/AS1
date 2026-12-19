@@ -7,8 +7,10 @@ import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/tab_page.dart';
+import '../application/active_focus.dart';
 import '../application/study_providers.dart';
 import '../domain/study.dart';
+import 'resume_focus_card.dart';
 import 'subject_editor.dart';
 
 /// The Study tab: today's focus time and the user's subjects.
@@ -25,6 +27,7 @@ class StudyScreen extends ConsumerWidget {
     final today = ref.watch(todaySessionsProvider).value ?? const [];
     final minutes = today.fold(0, (sum, s) => sum + s.focusedMinutes);
     final week = ref.watch(weekMinutesBySubjectProvider);
+    final open = ref.watch(activeFocusSubjectProvider);
     final most = week.values.fold(0, (m, v) => v > m ? v : m);
 
     return TabPage(
@@ -42,6 +45,7 @@ class StudyScreen extends ConsumerWidget {
           96, // room for the add button
         ),
         children: [
+          const ResumeFocusCard(),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.md),
@@ -122,7 +126,20 @@ class StudyScreen extends ConsumerWidget {
                     onPressed: () =>
                         showSubjectEditor(context, subject: subject),
                   ),
-                  onTap: () => context.push(AppRoutes.focus(subject.id)),
+                  onTap: () {
+                    // One session at a time, so the open one is never lost.
+                    if (open != null && open.id != subject.id) {
+                      ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(
+                          SnackBar(
+                            content: Text(l10n.focusFinishFirst(open.name)),
+                          ),
+                        );
+                      return;
+                    }
+                    context.push(AppRoutes.focus(subject.id));
+                  },
                 ),
               ),
             ),

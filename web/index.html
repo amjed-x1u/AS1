@@ -43,8 +43,97 @@
 
   <title>Student System</title>
   <link rel="manifest" href="manifest.json">
+
+  <!--
+    The loading screen. The app itself is several megabytes, so a first visit
+    on a slow connection takes a while. This shows at once, in plain HTML, and
+    goes away when Flutter draws its first frame. Colors match app_colors.dart.
+  -->
+  <style>
+    html, body { margin: 0; background: #0E1116; }
+    #loading {
+      position: fixed; inset: 0; z-index: 1;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 24px; text-align: center;
+      background: #0E1116; color: #E9EDF2;
+      font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    }
+    #loading img { width: 72px; height: 72px; border-radius: 16px; }
+    #loading h1 { margin: 16px 0 24px; font-size: 24px; font-weight: 600; }
+    #loading p { margin: 24px 0 0; max-width: 320px; line-height: 1.5; }
+    #loading button {
+      margin-top: 16px; padding: 12px 24px; min-height: 48px;
+      border: 0; border-radius: 24px;
+      background: #5B9BFF; color: #0E1116; font: inherit; cursor: pointer;
+    }
+    #loading [hidden] { display: none; }
+    .spinner {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 3px solid #2E3744; border-top-color: #5B9BFF;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 4s; } }
+  </style>
 </head>
 <body>
+  <div id="loading" role="status">
+    <img src="icons/icon.svg" alt="">
+    <h1 id="loading-title">Student System</h1>
+    <div class="spinner" id="loading-spinner"></div>
+    <p id="loading-text">Loading…</p>
+    <button id="loading-retry" type="button" hidden>Try again</button>
+  </div>
+  <noscript>Student System needs JavaScript to run.</noscript>
+  <script>
+    (function () {
+      var arabic = /^ar\b/i.test(navigator.language || '');
+      var texts = arabic ? {
+        title: 'نظام الطالب',
+        loading: 'جارٍ التحميل…',
+        slow: 'ما زال التحميل جاريًا. قد تستغرق الزيارة الأولى وقتًا أطول إذا كان الاتصال بطيئًا.',
+        failed: 'تعذّر تحميل التطبيق. تحقّق من اتصالك بالإنترنت ثم حاول مرة أخرى.',
+        retry: 'حاول مرة أخرى'
+      } : {
+        title: 'Student System',
+        loading: 'Loading…',
+        slow: 'Still loading. The first visit can take longer on a slow connection.',
+        failed: 'The app could not load. Check your internet connection and try again.',
+        retry: 'Try again'
+      };
+      var byId = function (id) { return document.getElementById(id); };
+      var box = byId('loading');
+      box.dir = arabic ? 'rtl' : 'ltr';
+      box.lang = arabic ? 'ar' : 'en';
+      byId('loading-title').textContent = texts.title;
+      byId('loading-text').textContent = texts.loading;
+      byId('loading-retry').textContent = texts.retry;
+      byId('loading-retry').onclick = function () { location.reload(); };
+
+      var slowTimer = setTimeout(function () {
+        byId('loading-text').textContent = texts.slow;
+      }, 8000);
+
+      function onError(event) {
+        // Only a script that failed to download; an image is not a problem.
+        if (!event.target || event.target.tagName !== 'SCRIPT') return;
+        clearTimeout(slowTimer);
+        byId('loading-spinner').hidden = true;
+        byId('loading-text').textContent = texts.failed;
+        byId('loading-retry').hidden = false;
+      }
+      // Failed downloads do not bubble, so listen in the capture phase.
+      window.addEventListener('error', onError, true);
+
+      window.addEventListener('flutter-first-frame', function () {
+        clearTimeout(slowTimer);
+        window.removeEventListener('error', onError, true);
+        box.remove();
+      }, { once: true });
+    })();
+  </script>
+
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

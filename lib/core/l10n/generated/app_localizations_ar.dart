@@ -1287,4 +1287,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get clearSearch => 'مسح البحث';
+
+  @override
+  String focusStillOpen(String subject) {
+    return 'جلسة $subject ما زالت مفتوحة';
+  }
+
+  @override
+  String focusFinishFirst(String subject) {
+    return 'أنهِ جلسة $subject أو ألغِها أولًا.';
+  }
 }

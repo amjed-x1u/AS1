@@ -418,6 +418,30 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   empty-result message and the clear button. Checked in the Arabic web
   build: typing "نوم" shows the two sleep cards.
 
+## Loading screen and app icon (web)
+
+- **Built:** `web/index.html` shows the app name and a spinner at once, in
+  English or Arabic (browser language), until Flutter draws its first frame.
+  After 8 seconds it explains that a first visit can be slow. If the app
+  cannot be downloaded it says so and offers "Try again". Own app icon
+  (`web/icons/icon.svg`) instead of the Flutter logo.
+- **Tested:** in Edge on a simulated 5 Mbps connection, in English and
+  Arabic, and with the app file blocked.
+- **Good to know:** browsers pause hidden windows, so the app finishes
+  opening only when its window is visible.
+
+## Focus session survives a closed app
+
+- **Built:** the open focus session is saved as a small setting, so closing
+  the app or reloading the page no longer loses it. Today and Study show
+  "Your Math session is still open" with "Keep going". The countdown
+  goes on while the app is closed, up to the planned length; a paused
+  session stays paused. Only one session can be open at a time. Sessions
+  older than 12 hours are forgotten. Notes typed at the check-out are not
+  kept.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (113 tests
+  pass), and a page reload in the middle of a session in Edge.
+
 ## Three more Knowledge Cards (21 in total)
 
 - **Built:** "Warm up first" (body, emerging evidence, workout action with

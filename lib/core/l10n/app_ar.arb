@@ -363,5 +363,7 @@
   "breakMoves": "جرّب حركات استراحة المذاكرة (5 دقائق)",
   "searchCards": "ابحث في البطاقات",
   "noCardsFound": "لا توجد بطاقات تطابق بحثك.",
-  "clearSearch": "مسح البحث"
+  "clearSearch": "مسح البحث",
+  "focusStillOpen": "جلسة {subject} ما زالت مفتوحة",
+  "focusFinishFirst": "أنهِ جلسة {subject} أو ألغِها أولًا."
 }

@@ -756,5 +756,21 @@
   "breakMoves": "Do the 5-minute study break moves",
   "searchCards": "Search cards",
   "noCardsFound": "No cards match your search.",
-  "clearSearch": "Clear search"
+  "clearSearch": "Clear search",
+  "focusStillOpen": "Your {subject} session is still open",
+  "@focusStillOpen": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "focusFinishFirst": "Finish or cancel your {subject} session first.",
+  "@focusFinishFirst": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  }
 }
