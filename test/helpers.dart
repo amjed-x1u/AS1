@@ -55,8 +55,14 @@ Future<AppDatabase> pumpApp(
 /// lets animations finish.
 Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 5; i++) {
-    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
-    await tester.pumpAndSettle();
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 5)),
+    );
+    await tester.pumpAndSettle(
+      const Duration(milliseconds: 100),
+      EnginePhase.sendSemanticsUpdate,
+      const Duration(seconds: 5),
+    );
   }
 }
 
@@ -66,6 +72,7 @@ Finder appBarTitle(String text) =>
 
 Future<void> tapText(WidgetTester tester, String text) async {
   await tester.ensureVisible(find.text(text).last);
+  await tester.pumpAndSettle(); // let the scroll finish before tapping
   await tester.tap(find.text(text).last);
   await settle(tester);
 }

@@ -75,6 +75,22 @@ class StudySessions extends Table {
   IntColumn get selfRating => integer().nullable()();
 }
 
+/// The user's progress on each Knowledge Card (one row per completed card).
+@DataClassName('CardProgressRow')
+class CardProgressTable extends Table {
+  @override
+  String get tableName => 'card_progress';
+
+  TextColumn get cardId => text()();
+  DateTimeColumn get completedAt => dateTime()();
+  TextColumn get reflection => text().nullable()();
+  IntColumn get reviewStep => integer().withDefault(const Constant(0))();
+  DateTimeColumn get nextReviewAt => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {cardId};
+}
+
 /// Stores a set of enum values as text, for example `study,fitness`.
 class EnumSetConverter<T extends Enum> extends TypeConverter<Set<T>, String> {
   const EnumSetConverter(this.values);
@@ -96,17 +112,25 @@ class EnumSetConverter<T extends Enum> extends TypeConverter<Set<T>, String> {
 /// [schemaVersion] must go up by one every time a table changes, together
 /// with a migration step, so users never lose data when they update.
 @DriftDatabase(
-  tables: [Profiles, AppSettings, XpEvents, Subjects, StudySessions],
+  tables: [
+    Profiles,
+    AppSettings,
+    XpEvents,
+    Subjects,
+    StudySessions,
+    CardProgressTable,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openDefault());
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   /// How to update an existing database to the newest version.
   /// Version 2 (milestone 3) added the XP ledger.
   /// Version 3 (milestone 4) added subjects and study sessions.
+  /// Version 4 (milestone 5) added Knowledge Card progress.
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (m, from, to) async {
@@ -115,6 +139,7 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(subjects);
         await m.createTable(studySessions);
       }
+      if (from < 4) await m.createTable(cardProgressTable);
     },
     // SQLite only checks "references" (foreign keys) when this is on.
     beforeOpen: (details) async {

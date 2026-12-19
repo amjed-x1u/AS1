@@ -1976,6 +1976,386 @@ class StudySessionsCompanion extends UpdateCompanion<StudySessionRow> {
   }
 }
 
+class $CardProgressTableTable extends CardProgressTable
+    with TableInfo<$CardProgressTableTable, CardProgressRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CardProgressTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _cardIdMeta = const VerificationMeta('cardId');
+  @override
+  late final GeneratedColumn<String> cardId = GeneratedColumn<String>(
+    'card_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _completedAtMeta = const VerificationMeta(
+    'completedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> completedAt = GeneratedColumn<DateTime>(
+    'completed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _reflectionMeta = const VerificationMeta(
+    'reflection',
+  );
+  @override
+  late final GeneratedColumn<String> reflection = GeneratedColumn<String>(
+    'reflection',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _reviewStepMeta = const VerificationMeta(
+    'reviewStep',
+  );
+  @override
+  late final GeneratedColumn<int> reviewStep = GeneratedColumn<int>(
+    'review_step',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _nextReviewAtMeta = const VerificationMeta(
+    'nextReviewAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> nextReviewAt = GeneratedColumn<DateTime>(
+    'next_review_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    cardId,
+    completedAt,
+    reflection,
+    reviewStep,
+    nextReviewAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'card_progress';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CardProgressRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('card_id')) {
+      context.handle(
+        _cardIdMeta,
+        cardId.isAcceptableOrUnknown(data['card_id']!, _cardIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cardIdMeta);
+    }
+    if (data.containsKey('completed_at')) {
+      context.handle(
+        _completedAtMeta,
+        completedAt.isAcceptableOrUnknown(
+          data['completed_at']!,
+          _completedAtMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_completedAtMeta);
+    }
+    if (data.containsKey('reflection')) {
+      context.handle(
+        _reflectionMeta,
+        reflection.isAcceptableOrUnknown(data['reflection']!, _reflectionMeta),
+      );
+    }
+    if (data.containsKey('review_step')) {
+      context.handle(
+        _reviewStepMeta,
+        reviewStep.isAcceptableOrUnknown(data['review_step']!, _reviewStepMeta),
+      );
+    }
+    if (data.containsKey('next_review_at')) {
+      context.handle(
+        _nextReviewAtMeta,
+        nextReviewAt.isAcceptableOrUnknown(
+          data['next_review_at']!,
+          _nextReviewAtMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {cardId};
+  @override
+  CardProgressRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CardProgressRow(
+      cardId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}card_id'],
+      )!,
+      completedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}completed_at'],
+      )!,
+      reflection: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reflection'],
+      ),
+      reviewStep: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}review_step'],
+      )!,
+      nextReviewAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}next_review_at'],
+      ),
+    );
+  }
+
+  @override
+  $CardProgressTableTable createAlias(String alias) {
+    return $CardProgressTableTable(attachedDatabase, alias);
+  }
+}
+
+class CardProgressRow extends DataClass implements Insertable<CardProgressRow> {
+  final String cardId;
+  final DateTime completedAt;
+  final String? reflection;
+  final int reviewStep;
+  final DateTime? nextReviewAt;
+  const CardProgressRow({
+    required this.cardId,
+    required this.completedAt,
+    this.reflection,
+    required this.reviewStep,
+    this.nextReviewAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['card_id'] = Variable<String>(cardId);
+    map['completed_at'] = Variable<DateTime>(completedAt);
+    if (!nullToAbsent || reflection != null) {
+      map['reflection'] = Variable<String>(reflection);
+    }
+    map['review_step'] = Variable<int>(reviewStep);
+    if (!nullToAbsent || nextReviewAt != null) {
+      map['next_review_at'] = Variable<DateTime>(nextReviewAt);
+    }
+    return map;
+  }
+
+  CardProgressTableCompanion toCompanion(bool nullToAbsent) {
+    return CardProgressTableCompanion(
+      cardId: Value(cardId),
+      completedAt: Value(completedAt),
+      reflection: reflection == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reflection),
+      reviewStep: Value(reviewStep),
+      nextReviewAt: nextReviewAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(nextReviewAt),
+    );
+  }
+
+  factory CardProgressRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CardProgressRow(
+      cardId: serializer.fromJson<String>(json['cardId']),
+      completedAt: serializer.fromJson<DateTime>(json['completedAt']),
+      reflection: serializer.fromJson<String?>(json['reflection']),
+      reviewStep: serializer.fromJson<int>(json['reviewStep']),
+      nextReviewAt: serializer.fromJson<DateTime?>(json['nextReviewAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'cardId': serializer.toJson<String>(cardId),
+      'completedAt': serializer.toJson<DateTime>(completedAt),
+      'reflection': serializer.toJson<String?>(reflection),
+      'reviewStep': serializer.toJson<int>(reviewStep),
+      'nextReviewAt': serializer.toJson<DateTime?>(nextReviewAt),
+    };
+  }
+
+  CardProgressRow copyWith({
+    String? cardId,
+    DateTime? completedAt,
+    Value<String?> reflection = const Value.absent(),
+    int? reviewStep,
+    Value<DateTime?> nextReviewAt = const Value.absent(),
+  }) => CardProgressRow(
+    cardId: cardId ?? this.cardId,
+    completedAt: completedAt ?? this.completedAt,
+    reflection: reflection.present ? reflection.value : this.reflection,
+    reviewStep: reviewStep ?? this.reviewStep,
+    nextReviewAt: nextReviewAt.present ? nextReviewAt.value : this.nextReviewAt,
+  );
+  CardProgressRow copyWithCompanion(CardProgressTableCompanion data) {
+    return CardProgressRow(
+      cardId: data.cardId.present ? data.cardId.value : this.cardId,
+      completedAt: data.completedAt.present
+          ? data.completedAt.value
+          : this.completedAt,
+      reflection: data.reflection.present
+          ? data.reflection.value
+          : this.reflection,
+      reviewStep: data.reviewStep.present
+          ? data.reviewStep.value
+          : this.reviewStep,
+      nextReviewAt: data.nextReviewAt.present
+          ? data.nextReviewAt.value
+          : this.nextReviewAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CardProgressRow(')
+          ..write('cardId: $cardId, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('reflection: $reflection, ')
+          ..write('reviewStep: $reviewStep, ')
+          ..write('nextReviewAt: $nextReviewAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(cardId, completedAt, reflection, reviewStep, nextReviewAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CardProgressRow &&
+          other.cardId == this.cardId &&
+          other.completedAt == this.completedAt &&
+          other.reflection == this.reflection &&
+          other.reviewStep == this.reviewStep &&
+          other.nextReviewAt == this.nextReviewAt);
+}
+
+class CardProgressTableCompanion extends UpdateCompanion<CardProgressRow> {
+  final Value<String> cardId;
+  final Value<DateTime> completedAt;
+  final Value<String?> reflection;
+  final Value<int> reviewStep;
+  final Value<DateTime?> nextReviewAt;
+  final Value<int> rowid;
+  const CardProgressTableCompanion({
+    this.cardId = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    this.reflection = const Value.absent(),
+    this.reviewStep = const Value.absent(),
+    this.nextReviewAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CardProgressTableCompanion.insert({
+    required String cardId,
+    required DateTime completedAt,
+    this.reflection = const Value.absent(),
+    this.reviewStep = const Value.absent(),
+    this.nextReviewAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : cardId = Value(cardId),
+       completedAt = Value(completedAt);
+  static Insertable<CardProgressRow> custom({
+    Expression<String>? cardId,
+    Expression<DateTime>? completedAt,
+    Expression<String>? reflection,
+    Expression<int>? reviewStep,
+    Expression<DateTime>? nextReviewAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (cardId != null) 'card_id': cardId,
+      if (completedAt != null) 'completed_at': completedAt,
+      if (reflection != null) 'reflection': reflection,
+      if (reviewStep != null) 'review_step': reviewStep,
+      if (nextReviewAt != null) 'next_review_at': nextReviewAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CardProgressTableCompanion copyWith({
+    Value<String>? cardId,
+    Value<DateTime>? completedAt,
+    Value<String?>? reflection,
+    Value<int>? reviewStep,
+    Value<DateTime?>? nextReviewAt,
+    Value<int>? rowid,
+  }) {
+    return CardProgressTableCompanion(
+      cardId: cardId ?? this.cardId,
+      completedAt: completedAt ?? this.completedAt,
+      reflection: reflection ?? this.reflection,
+      reviewStep: reviewStep ?? this.reviewStep,
+      nextReviewAt: nextReviewAt ?? this.nextReviewAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (cardId.present) {
+      map['card_id'] = Variable<String>(cardId.value);
+    }
+    if (completedAt.present) {
+      map['completed_at'] = Variable<DateTime>(completedAt.value);
+    }
+    if (reflection.present) {
+      map['reflection'] = Variable<String>(reflection.value);
+    }
+    if (reviewStep.present) {
+      map['review_step'] = Variable<int>(reviewStep.value);
+    }
+    if (nextReviewAt.present) {
+      map['next_review_at'] = Variable<DateTime>(nextReviewAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CardProgressTableCompanion(')
+          ..write('cardId: $cardId, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('reflection: $reflection, ')
+          ..write('reviewStep: $reviewStep, ')
+          ..write('nextReviewAt: $nextReviewAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1984,6 +2364,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $XpEventsTable xpEvents = $XpEventsTable(this);
   late final $SubjectsTable subjects = $SubjectsTable(this);
   late final $StudySessionsTable studySessions = $StudySessionsTable(this);
+  late final $CardProgressTableTable cardProgressTable =
+      $CardProgressTableTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1994,6 +2376,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     xpEvents,
     subjects,
     studySessions,
+    cardProgressTable,
   ];
 }
 
@@ -3286,6 +3669,232 @@ typedef $$StudySessionsTableProcessedTableManager =
       StudySessionRow,
       PrefetchHooks Function({bool subjectId})
     >;
+typedef $$CardProgressTableTableCreateCompanionBuilder =
+    CardProgressTableCompanion Function({
+      required String cardId,
+      required DateTime completedAt,
+      Value<String?> reflection,
+      Value<int> reviewStep,
+      Value<DateTime?> nextReviewAt,
+      Value<int> rowid,
+    });
+typedef $$CardProgressTableTableUpdateCompanionBuilder =
+    CardProgressTableCompanion Function({
+      Value<String> cardId,
+      Value<DateTime> completedAt,
+      Value<String?> reflection,
+      Value<int> reviewStep,
+      Value<DateTime?> nextReviewAt,
+      Value<int> rowid,
+    });
+
+class $$CardProgressTableTableFilterComposer
+    extends Composer<_$AppDatabase, $CardProgressTableTable> {
+  $$CardProgressTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get cardId => $composableBuilder(
+    column: $table.cardId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reflection => $composableBuilder(
+    column: $table.reflection,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get reviewStep => $composableBuilder(
+    column: $table.reviewStep,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get nextReviewAt => $composableBuilder(
+    column: $table.nextReviewAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CardProgressTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $CardProgressTableTable> {
+  $$CardProgressTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get cardId => $composableBuilder(
+    column: $table.cardId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reflection => $composableBuilder(
+    column: $table.reflection,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get reviewStep => $composableBuilder(
+    column: $table.reviewStep,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get nextReviewAt => $composableBuilder(
+    column: $table.nextReviewAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CardProgressTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CardProgressTableTable> {
+  $$CardProgressTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get cardId =>
+      $composableBuilder(column: $table.cardId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reflection => $composableBuilder(
+    column: $table.reflection,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get reviewStep => $composableBuilder(
+    column: $table.reviewStep,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get nextReviewAt => $composableBuilder(
+    column: $table.nextReviewAt,
+    builder: (column) => column,
+  );
+}
+
+class $$CardProgressTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CardProgressTableTable,
+          CardProgressRow,
+          $$CardProgressTableTableFilterComposer,
+          $$CardProgressTableTableOrderingComposer,
+          $$CardProgressTableTableAnnotationComposer,
+          $$CardProgressTableTableCreateCompanionBuilder,
+          $$CardProgressTableTableUpdateCompanionBuilder,
+          (
+            CardProgressRow,
+            BaseReferences<
+              _$AppDatabase,
+              $CardProgressTableTable,
+              CardProgressRow
+            >,
+          ),
+          CardProgressRow,
+          PrefetchHooks Function()
+        > {
+  $$CardProgressTableTableTableManager(
+    _$AppDatabase db,
+    $CardProgressTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CardProgressTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CardProgressTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CardProgressTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> cardId = const Value.absent(),
+                Value<DateTime> completedAt = const Value.absent(),
+                Value<String?> reflection = const Value.absent(),
+                Value<int> reviewStep = const Value.absent(),
+                Value<DateTime?> nextReviewAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CardProgressTableCompanion(
+                cardId: cardId,
+                completedAt: completedAt,
+                reflection: reflection,
+                reviewStep: reviewStep,
+                nextReviewAt: nextReviewAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String cardId,
+                required DateTime completedAt,
+                Value<String?> reflection = const Value.absent(),
+                Value<int> reviewStep = const Value.absent(),
+                Value<DateTime?> nextReviewAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CardProgressTableCompanion.insert(
+                cardId: cardId,
+                completedAt: completedAt,
+                reflection: reflection,
+                reviewStep: reviewStep,
+                nextReviewAt: nextReviewAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CardProgressTableTable, CardProgressRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CardProgressTableTable,
+                    CardProgressRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CardProgressTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CardProgressTableTable,
+      CardProgressRow,
+      $$CardProgressTableTableFilterComposer,
+      $$CardProgressTableTableOrderingComposer,
+      $$CardProgressTableTableAnnotationComposer,
+      $$CardProgressTableTableCreateCompanionBuilder,
+      $$CardProgressTableTableUpdateCompanionBuilder,
+      (
+        CardProgressRow,
+        BaseReferences<_$AppDatabase, $CardProgressTableTable, CardProgressRow>,
+      ),
+      CardProgressRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3300,4 +3909,6 @@ class $AppDatabaseManager {
       $$SubjectsTableTableManager(_db, _db.subjects);
   $$StudySessionsTableTableManager get studySessions =>
       $$StudySessionsTableTableManager(_db, _db.studySessions);
+  $$CardProgressTableTableTableManager get cardProgressTable =>
+      $$CardProgressTableTableTableManager(_db, _db.cardProgressTable);
 }

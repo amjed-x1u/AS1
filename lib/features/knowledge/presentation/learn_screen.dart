@@ -1,24 +1,128 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/widgets/coming_soon_view.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/time/clock.dart';
 import '../../../core/widgets/tab_page.dart';
+import '../../progression/presentation/progression_widgets.dart';
+import '../application/knowledge_providers.dart';
+import '../domain/knowledge_card.dart';
+import 'knowledge_widgets.dart';
 
-/// The Learn tab. Milestone 5 adds Knowledge Cards and the Knowledge-to-Action flow.
-class LearnScreen extends StatelessWidget {
+/// The Learn tab: the library of Knowledge Cards and any reviews due.
+class LearnScreen extends ConsumerWidget {
   const LearnScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final cards = ref.watch(knowledgeCardsProvider).value ?? const [];
+    final progress = ref.watch(cardProgressProvider).value ?? const {};
+    final due = ref.watch(dueReviewsProvider);
+    final now = ref.watch(nowProvider);
+
+    return TabPage(
+      title: l10n.tabLearn,
+      body: ListView(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        children: [
+          Text(
+            l10n.learnIntro,
+            style: text.bodyLarge?.copyWith(color: AppColors.textSecondary),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          if (due.isNotEmpty) ...[
+            ReviewsDueBanner(
+              count: due.length,
+              buttonLabel: l10n.startReview,
+              onPressed: () => context.push(AppRoutes.review(due.first.id)),
+            ),
+            const SizedBox(height: AppSpacing.md),
+          ],
+          for (final card in cards)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: _CardTile(
+                card: card,
+                badge: badgeFor(progress[card.id], now),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CardTile extends StatelessWidget {
+  const _CardTile({required this.card, required this.badge});
+
+  final KnowledgeCard card;
+  final CardBadge badge;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return TabPage(
-      title: l10n.tabLearn,
-      body: ComingSoonView(
-        icon: Icons.menu_book_outlined,
-        accent: AppColors.mind,
-        description: l10n.learnDescription,
-        milestone: 5,
+    final text = Theme.of(context).textTheme;
+    final lang = contentLanguage(context);
+    final color = card.attribute.color;
+
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => context.push(
+          badge == CardBadge.due
+              ? AppRoutes.review(card.id)
+              : AppRoutes.card(card.id),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(AppSpacing.sm),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(card.iconData, color: color),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(card.title.of(lang), style: text.titleMedium),
+                    const SizedBox(height: 2),
+                    Text(card.summary.of(lang), style: text.bodyMedium),
+                    const SizedBox(height: AppSpacing.sm),
+                    Wrap(
+                      spacing: AppSpacing.sm,
+                      runSpacing: AppSpacing.xs,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        StatusBadge(badge: badge),
+                        EvidenceChip(level: card.evidence),
+                        Text(
+                          '${l10n.cardMinutes(card.minutes)} · '
+                          '${card.attribute.label(l10n)}',
+                          style: text.labelMedium?.copyWith(
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
