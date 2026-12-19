@@ -198,3 +198,13 @@ no XP, so setting easy goals cannot farm points. Workouts count only when
 they earned XP, so tapping through a plan does not meet the goal.
 In Arabic, numbers are joined with "من" ("of"), because "0 / 150" shows as
 "150 / 0" in right-to-left text.
+
+## 37. Flashcards use a simple Leitner schedule and give no XP (after M9)
+Testing yourself with gaps that grow is the core of the Retrieval and
+Spacing cards, so the app lets users write their own question-and-answer
+cards per subject. A 5-step Leitner box (1, 2, 4, 8, then 16 days; back to
+tomorrow when you don't know it) is easy to explain and to test, unlike
+SM-2 style ease factors. Answers are judged by the user ("I knew it" /
+"Not yet"), so there is no XP: points for self-judged answers would reward
+tapping "I knew it". One new table (schema 8) with a migration step; it is
+part of backups, and deleting a subject deletes its cards.

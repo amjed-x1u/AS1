@@ -523,7 +523,7 @@
       }
     }
   },
-  "deleteSubjectBody": "Its focus sessions are deleted too. XP you already earned stays.",
+  "deleteSubjectBody": "Its focus sessions and flashcards are deleted too. XP you already earned stays.",
   "editProfile": "Edit profile",
   "cautionSwitch": "Exercise with caution",
   "cautionSwitchBody": "Turn this on if a doctor told you to limit exercise, or you feel chest pain, faintness or dizziness when active. You will only get gentle plans.",
@@ -827,6 +827,48 @@
       },
       "planned": {
         "type": "int"
+      }
+    }
+  },
+  "flashcards": "Flashcards",
+  "flashcardsIntro": "Write a question on the front and the answer on the back. Each time you know it, the next review comes later: after 1, 2, 4, 8 and then 16 days.",
+  "flashcardsEmpty": "No flashcards yet. Add your first one with the button below.",
+  "addFlashcard": "Add flashcard",
+  "editFlashcard": "Edit flashcard",
+  "flashcardQuestion": "Question (front)",
+  "flashcardAnswer": "Answer (back)",
+  "flashcardDueNow": "Due now",
+  "flashcardsDue": "{count, plural, =1{1 flashcard to review} other{{count} flashcards to review}}",
+  "@flashcardsDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewFlashcards": "Review now",
+  "showAnswer": "Show answer",
+  "knewIt": "I knew it",
+  "notYet": "Not yet",
+  "flashcardsReviewDone": "Review done. You knew {known} of {total}.",
+  "@flashcardsReviewDone": {
+    "placeholders": {
+      "known": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "flashcardsNoneDue": "Nothing to review right now. Come back later.",
+  "flashcardsTip": "Try to answer out loud or on paper before you look.",
+  "deleteFlashcard": "Delete flashcard",
+  "flashcardNext": "Next review: {date}",
+  "@flashcardNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
       }
     }
   }

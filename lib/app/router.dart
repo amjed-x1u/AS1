@@ -17,6 +17,8 @@ import '../features/progress/presentation/progress_screen.dart';
 import '../features/settings/presentation/edit_profile_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/study/presentation/focus_screen.dart';
+import '../features/flashcards/presentation/flashcard_review_screen.dart';
+import '../features/flashcards/presentation/flashcards_screen.dart';
 import '../features/study/presentation/subject_history_screen.dart';
 import '../features/workout/presentation/workout_history_screen.dart';
 import '../features/study/presentation/study_screen.dart';
@@ -39,6 +41,13 @@ abstract final class AppRoutes {
   static const restore = '/restore';
   static String focus(int subjectId) => '/focus/$subjectId';
   static String subjectHistory(int subjectId) => '/subject/$subjectId';
+  static String flashcards(int subjectId) => '/subject/$subjectId/cards';
+
+  /// Reviews due flashcards of one subject, or of all when [subjectId] is
+  /// `null`.
+  static String flashcardReview({int? subjectId}) => subjectId == null
+      ? '/flashcards/review'
+      : '/flashcards/review?subject=$subjectId';
   static String card(String cardId) => '/card/$cardId';
   static String review(String cardId) => '/review/$cardId';
   static String workout(String templateId) => '/workout/$templateId';
@@ -110,6 +119,20 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/subject/:subjectId',
         builder: (context, state) => SubjectHistoryScreen(
           subjectId: int.parse(state.pathParameters['subjectId']!),
+        ),
+        routes: [
+          GoRoute(
+            path: 'cards',
+            builder: (context, state) => FlashcardsScreen(
+              subjectId: int.parse(state.pathParameters['subjectId']!),
+            ),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/flashcards/review',
+        builder: (context, state) => FlashcardReviewScreen(
+          subjectId: int.tryParse(state.uri.queryParameters['subject'] ?? ''),
         ),
       ),
       // A Knowledge Card and its reviews also cover the whole screen.

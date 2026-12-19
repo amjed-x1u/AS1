@@ -1592,7 +1592,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteSubjectBody.
   ///
   /// In en, this message translates to:
-  /// **'Its focus sessions are deleted too. XP you already earned stays.'**
+  /// **'Its focus sessions and flashcards are deleted too. XP you already earned stays.'**
   String get deleteSubjectBody;
 
   /// No description provided for @editProfile.
@@ -2386,6 +2386,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{done} of {planned} sets'**
   String workoutSetsDone(int done, int planned);
+
+  /// No description provided for @flashcards.
+  ///
+  /// In en, this message translates to:
+  /// **'Flashcards'**
+  String get flashcards;
+
+  /// No description provided for @flashcardsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a question on the front and the answer on the back. Each time you know it, the next review comes later: after 1, 2, 4, 8 and then 16 days.'**
+  String get flashcardsIntro;
+
+  /// No description provided for @flashcardsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No flashcards yet. Add your first one with the button below.'**
+  String get flashcardsEmpty;
+
+  /// No description provided for @addFlashcard.
+  ///
+  /// In en, this message translates to:
+  /// **'Add flashcard'**
+  String get addFlashcard;
+
+  /// No description provided for @editFlashcard.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit flashcard'**
+  String get editFlashcard;
+
+  /// No description provided for @flashcardQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Question (front)'**
+  String get flashcardQuestion;
+
+  /// No description provided for @flashcardAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer (back)'**
+  String get flashcardAnswer;
+
+  /// No description provided for @flashcardDueNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Due now'**
+  String get flashcardDueNow;
+
+  /// No description provided for @flashcardsDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 flashcard to review} other{{count} flashcards to review}}'**
+  String flashcardsDue(int count);
+
+  /// No description provided for @reviewFlashcards.
+  ///
+  /// In en, this message translates to:
+  /// **'Review now'**
+  String get reviewFlashcards;
+
+  /// No description provided for @showAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show answer'**
+  String get showAnswer;
+
+  /// No description provided for @knewIt.
+  ///
+  /// In en, this message translates to:
+  /// **'I knew it'**
+  String get knewIt;
+
+  /// No description provided for @notYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get notYet;
+
+  /// No description provided for @flashcardsReviewDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Review done. You knew {known} of {total}.'**
+  String flashcardsReviewDone(int known, int total);
+
+  /// No description provided for @flashcardsNoneDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to review right now. Come back later.'**
+  String get flashcardsNoneDue;
+
+  /// No description provided for @flashcardsTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Try to answer out loud or on paper before you look.'**
+  String get flashcardsTip;
+
+  /// No description provided for @deleteFlashcard.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete flashcard'**
+  String get deleteFlashcard;
+
+  /// No description provided for @flashcardNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next review: {date}'**
+  String flashcardNext(String date);
 }
 
 class _AppLocalizationsDelegate

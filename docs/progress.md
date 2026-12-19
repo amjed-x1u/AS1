@@ -527,3 +527,21 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   pass): a widget test with two saved workouts checks notes, sets, effort
   and newest-first order. Checked in the Arabic web build: the button and
   the empty page.
+
+## Flashcards for your subjects (after M9)
+
+- **Built:** a cards button on each subject (Study tab) opens its
+  flashcards: write a question and an answer, edit or delete them. New
+  cards are due at once; "I knew it" moves the next review to 1, 2, 4, 8
+  and then 16 days later; "Not yet" brings it back tomorrow. When cards are
+  due, the Study tab shows "N flashcards to review" with "Review now".
+  The review shows the question first, then the answer. No XP (see
+  decision 37). New table, schema version 8; included in backups; deleting
+  a subject deletes its cards.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (131 tests
+  pass): the schedule, the repository, deleting a subject, backup and
+  restore with flashcards, and a widget test that writes a card and reviews
+  it from the Study tab (it also caught a card added between clock ticks
+  not showing as due; fixed). Checked in the Arabic web build on a profile
+  saved with schema 7: it upgraded, and adding, the due card and the review
+  all work.

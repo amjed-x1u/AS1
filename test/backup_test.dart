@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:student_system/features/backup/data/backup_service.dart';
 import 'package:student_system/features/checkin/application/check_in_providers.dart';
 import 'package:student_system/features/checkin/data/check_in_repository.dart';
+import 'package:student_system/features/flashcards/data/flashcard_repository.dart';
 import 'package:student_system/features/habits/data/habit_repository.dart';
 import 'package:student_system/features/onboarding/data/profile_repository.dart';
 import 'package:student_system/features/progression/application/progression_service.dart';
@@ -40,8 +41,17 @@ void main() {
     final habit = await DriftHabitRepository(a).addHabit('Read', now);
     await DriftHabitRepository(a).setDone(habit, '2026-12-19', done: true);
 
+    await FlashcardRepository(a).add(
+      subjectId: subject.id,
+      question: 'What is 7 x 8?',
+      answer: '56',
+      now: now,
+    );
+
     // b already has other data: restoring replaces it.
-    await DriftStudyRepository(b).addSubject('Old', 0);
+    final old = await DriftStudyRepository(b).addSubject('Old', 0);
+    await FlashcardRepository(b)
+        .add(subjectId: old.id, question: 'Old Q', answer: 'Old A', now: now);
 
     final text = await BackupService(a).export(now: now);
     expect(jsonDecode(text)['schemaVersion'], a.schemaVersion);
@@ -52,6 +62,10 @@ void main() {
     expect(profile?.goals, sampleProfile.goals);
     final subjects = await DriftStudyRepository(b).watchSubjects().first;
     expect(subjects.map((s) => (s.id, s.name)), [(subject.id, 'Math')]);
+    final cards = await FlashcardRepository(b).watchAll().first;
+    expect(cards.map((c) => (c.subjectId, c.question)), [
+      (subject.id, 'What is 7 x 8?'),
+    ]);
     final checkIns = await DriftCheckInRepository(b).watchRecent().first;
     expect(checkIns.single.note, 'Calm, "quoted" note');
     expect(checkIns.single.updatedAt, now);

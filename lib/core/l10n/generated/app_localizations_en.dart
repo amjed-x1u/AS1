@@ -898,7 +898,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteSubjectBody =>
-      'Its focus sessions are deleted too. XP you already earned stays.';
+      'Its focus sessions and flashcards are deleted too. XP you already earned stays.';
 
   @override
   String get editProfile => 'Edit profile';
@@ -1364,5 +1364,75 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String workoutSetsDone(int done, int planned) {
     return '$done of $planned sets';
+  }
+
+  @override
+  String get flashcards => 'Flashcards';
+
+  @override
+  String get flashcardsIntro =>
+      'Write a question on the front and the answer on the back. Each time you know it, the next review comes later: after 1, 2, 4, 8 and then 16 days.';
+
+  @override
+  String get flashcardsEmpty =>
+      'No flashcards yet. Add your first one with the button below.';
+
+  @override
+  String get addFlashcard => 'Add flashcard';
+
+  @override
+  String get editFlashcard => 'Edit flashcard';
+
+  @override
+  String get flashcardQuestion => 'Question (front)';
+
+  @override
+  String get flashcardAnswer => 'Answer (back)';
+
+  @override
+  String get flashcardDueNow => 'Due now';
+
+  @override
+  String flashcardsDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count flashcards to review',
+      one: '1 flashcard to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewFlashcards => 'Review now';
+
+  @override
+  String get showAnswer => 'Show answer';
+
+  @override
+  String get knewIt => 'I knew it';
+
+  @override
+  String get notYet => 'Not yet';
+
+  @override
+  String flashcardsReviewDone(int known, int total) {
+    return 'Review done. You knew $known of $total.';
+  }
+
+  @override
+  String get flashcardsNoneDue =>
+      'Nothing to review right now. Come back later.';
+
+  @override
+  String get flashcardsTip =>
+      'Try to answer out loud or on paper before you look.';
+
+  @override
+  String get deleteFlashcard => 'Delete flashcard';
+
+  @override
+  String flashcardNext(String date) {
+    return 'Next review: $date';
   }
 }

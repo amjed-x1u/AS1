@@ -140,6 +140,21 @@ class HabitChecks extends Table {
   Set<Column> get primaryKey => {habitId, day};
 }
 
+/// The user's own question-and-answer cards for a subject, reviewed with
+/// growing gaps (see `Leitner` in the flashcards feature).
+@DataClassName('FlashcardRow')
+class Flashcards extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get subjectId => integer().references(Subjects, #id)();
+  TextColumn get question => text().withLength(min: 1, max: 300)();
+  TextColumn get answer => text().withLength(min: 1, max: 1000)();
+
+  /// 0 for new or forgotten cards, up to 5 after five reviews in a row.
+  IntColumn get box => integer().withDefault(const Constant(0))();
+  DateTimeColumn get dueAt => dateTime()();
+  DateTimeColumn get createdAt => dateTime()();
+}
+
 /// Stores a set of enum values as text, for example `study,fitness`.
 class EnumSetConverter<T extends Enum> extends TypeConverter<Set<T>, String> {
   const EnumSetConverter(this.values);
@@ -172,13 +187,14 @@ class EnumSetConverter<T extends Enum> extends TypeConverter<Set<T>, String> {
     CheckIns,
     Habits,
     HabitChecks,
+    Flashcards,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openDefault());
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   /// How to update an existing database to the newest version.
   /// Version 2 (milestone 3) added the XP ledger.
@@ -187,6 +203,7 @@ class AppDatabase extends _$AppDatabase {
   /// Version 5 (milestone 6) added workouts.
   /// Version 6 added daily check-ins.
   /// Version 7 added personal habits.
+  /// Version 8 added flashcards.
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (m, from, to) async {
@@ -202,6 +219,7 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(habits);
         await m.createTable(habitChecks);
       }
+      if (from < 8) await m.createTable(flashcards);
     },
     // SQLite only checks "references" (foreign keys) when this is on.
     beforeOpen: (details) async {
