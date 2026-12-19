@@ -285,3 +285,18 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   screen. In Chrome (Arabic), an existing schema v5 database upgraded
   without losing data, and the check-in, Today card and Progress card show
   correctly from right to left.
+
+## Personal habits (after M9)
+
+- **Built:** "My habits" on Today, for the personal growth pillar. Add up to
+  5 small daily habits (for example "Read 10 pages"), tick them off each
+  day, and see "N of 7 days this week" under each. Each habit ticked earns
+  5 XP (Discipline), for up to 3 habits a day. Unticking keeps the XP and
+  ticking again pays nothing more. Habits can be renamed or deleted (asks
+  first; XP already earned stays). New tables `habits` and `habit_checks`
+  (schema v7).
+- **Tested:** `flutter analyze` (no issues), `flutter test` (97 tests pass):
+  the 7-day count, XP once per habit per day with the 3-a-day limit, ticks
+  kept when the limit is reached, delete keeps XP, and add, tick, rename and
+  delete on screen. In Chrome (Arabic), a v6 database upgraded and adding
+  and ticking a habit work from right to left.

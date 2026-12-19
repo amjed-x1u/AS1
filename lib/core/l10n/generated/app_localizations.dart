@@ -1960,6 +1960,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Daily check-in'**
   String get activityCheckIn;
+
+  /// No description provided for @habitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My habits'**
+  String get habitsTitle;
+
+  /// No description provided for @habitsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one small thing to do every day, like \"Read 10 pages\" or \"Drink water after waking up\".'**
+  String get habitsEmpty;
+
+  /// No description provided for @habitAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add habit'**
+  String get habitAdd;
+
+  /// No description provided for @habitEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit habit'**
+  String get habitEdit;
+
+  /// No description provided for @habitNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit'**
+  String get habitNameLabel;
+
+  /// No description provided for @habitDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 7 days this week'**
+  String habitDays(int count);
+
+  /// No description provided for @habitXp.
+  ///
+  /// In en, this message translates to:
+  /// **'Done. +{xp} XP'**
+  String habitXp(int xp);
+
+  /// No description provided for @habitLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Done. Habits earn XP for up to 3 a day.'**
+  String get habitLimit;
+
+  /// No description provided for @habitDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String habitDeleteTitle(String name);
+
+  /// No description provided for @habitDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its ticks are deleted. XP you already earned stays.'**
+  String get habitDeleteBody;
+
+  /// No description provided for @habitDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete habit'**
+  String get habitDelete;
+
+  /// No description provided for @habitsMax.
+  ///
+  /// In en, this message translates to:
+  /// **'You have 5 habits. A few habits are easier to keep than many.'**
+  String get habitsMax;
+
+  /// No description provided for @activityHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit'**
+  String get activityHabit;
 }
 
 class _AppLocalizationsDelegate

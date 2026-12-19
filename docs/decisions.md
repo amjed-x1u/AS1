@@ -176,3 +176,9 @@ never interprets the answers as a diagnosis. It only shows averages, and
 after several low days it suggests talking to a trusted person, which is
 safe advice for anyone. Answers stay in the local database until accounts
 (M10) are decided.
+
+## 34. Habits: at most 5, XP for 3 a day (after M9)
+A few habits are easier to keep than many, so the app allows 5. XP is
+limited to 3 habits a day so adding many tiny habits cannot farm points.
+A tick is one row per habit per day; unticking deletes the row but keeps
+the XP, following the rule that nothing ever takes XP away.

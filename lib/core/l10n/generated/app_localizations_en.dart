@@ -1099,4 +1099,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get activityCheckIn => 'Daily check-in';
+
+  @override
+  String get habitsTitle => 'My habits';
+
+  @override
+  String get habitsEmpty =>
+      'Pick one small thing to do every day, like \"Read 10 pages\" or \"Drink water after waking up\".';
+
+  @override
+  String get habitAdd => 'Add habit';
+
+  @override
+  String get habitEdit => 'Edit habit';
+
+  @override
+  String get habitNameLabel => 'Habit';
+
+  @override
+  String habitDays(int count) {
+    return '$count of 7 days this week';
+  }
+
+  @override
+  String habitXp(int xp) {
+    return 'Done. +$xp XP';
+  }
+
+  @override
+  String get habitLimit => 'Done. Habits earn XP for up to 3 a day.';
+
+  @override
+  String habitDeleteTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String get habitDeleteBody =>
+      'Its ticks are deleted. XP you already earned stays.';
+
+  @override
+  String get habitDelete => 'Delete habit';
+
+  @override
+  String get habitsMax =>
+      'You have 5 habits. A few habits are easier to keep than many.';
+
+  @override
+  String get activityHabit => 'Habit';
 }

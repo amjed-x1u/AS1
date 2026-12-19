@@ -1101,4 +1101,52 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get activityCheckIn => 'تسجيل الحال';
+
+  @override
+  String get habitsTitle => 'عاداتي';
+
+  @override
+  String get habitsEmpty =>
+      'اختر شيئًا صغيرًا تفعله كل يوم، مثل «اقرأ 10 صفحات» أو «اشرب الماء بعد الاستيقاظ».';
+
+  @override
+  String get habitAdd => 'أضف عادة';
+
+  @override
+  String get habitEdit => 'عدّل العادة';
+
+  @override
+  String get habitNameLabel => 'العادة';
+
+  @override
+  String habitDays(int count) {
+    return '$count من 7 أيام هذا الأسبوع';
+  }
+
+  @override
+  String habitXp(int xp) {
+    return 'أحسنت. +$xp نقطة خبرة';
+  }
+
+  @override
+  String get habitLimit =>
+      'أحسنت. العادات تمنح نقاط خبرة لثلاث عادات في اليوم كحد أقصى.';
+
+  @override
+  String habitDeleteTitle(String name) {
+    return 'حذف «$name»؟';
+  }
+
+  @override
+  String get habitDeleteBody =>
+      'ستُحذف علامات الإنجاز. نقاط الخبرة التي كسبتها تبقى.';
+
+  @override
+  String get habitDelete => 'احذف العادة';
+
+  @override
+  String get habitsMax => 'لديك 5 عادات. الالتزام بعادات قليلة أسهل من الكثير.';
+
+  @override
+  String get activityHabit => 'عادة';
 }

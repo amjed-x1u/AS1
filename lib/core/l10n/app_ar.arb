@@ -310,5 +310,18 @@
   "checkInWeekEmpty": "لا توجد تسجيلات هذا الأسبوع بعد. سجّل حالك من تبويب اليوم.",
   "checkInCount": "{count} من 7 أيام",
   "checkInAverages": "المتوسط من 5: المزاج {mood}، الطاقة {energy}، النوم {sleep}",
-  "activityCheckIn": "تسجيل الحال"
+  "activityCheckIn": "تسجيل الحال",
+  "habitsTitle": "عاداتي",
+  "habitsEmpty": "اختر شيئًا صغيرًا تفعله كل يوم، مثل «اقرأ 10 صفحات» أو «اشرب الماء بعد الاستيقاظ».",
+  "habitAdd": "أضف عادة",
+  "habitEdit": "عدّل العادة",
+  "habitNameLabel": "العادة",
+  "habitDays": "{count} من 7 أيام هذا الأسبوع",
+  "habitXp": "أحسنت. +{xp} نقطة خبرة",
+  "habitLimit": "أحسنت. العادات تمنح نقاط خبرة لثلاث عادات في اليوم كحد أقصى.",
+  "habitDeleteTitle": "حذف «{name}»؟",
+  "habitDeleteBody": "ستُحذف علامات الإنجاز. نقاط الخبرة التي كسبتها تبقى.",
+  "habitDelete": "احذف العادة",
+  "habitsMax": "لديك 5 عادات. الالتزام بعادات قليلة أسهل من الكثير.",
+  "activityHabit": "عادة"
 }

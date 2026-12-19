@@ -638,5 +638,39 @@
       }
     }
   },
-  "activityCheckIn": "Daily check-in"
+  "activityCheckIn": "Daily check-in",
+  "habitsTitle": "My habits",
+  "habitsEmpty": "Pick one small thing to do every day, like \"Read 10 pages\" or \"Drink water after waking up\".",
+  "habitAdd": "Add habit",
+  "habitEdit": "Edit habit",
+  "habitNameLabel": "Habit",
+  "habitDays": "{count} of 7 days this week",
+  "@habitDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitXp": "Done. +{xp} XP",
+  "@habitXp": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "habitLimit": "Done. Habits earn XP for up to 3 a day.",
+  "habitDeleteTitle": "Delete \"{name}\"?",
+  "@habitDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "habitDeleteBody": "Its ticks are deleted. XP you already earned stays.",
+  "habitDelete": "Delete habit",
+  "habitsMax": "You have 5 habits. A few habits are easier to keep than many.",
+  "activityHabit": "Habit"
 }

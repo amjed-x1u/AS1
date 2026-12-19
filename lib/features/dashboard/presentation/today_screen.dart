@@ -8,6 +8,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/tab_page.dart';
 import '../../checkin/presentation/check_in_widgets.dart';
+import '../../habits/presentation/habit_widgets.dart';
 import '../../knowledge/application/knowledge_providers.dart';
 import '../../knowledge/presentation/knowledge_widgets.dart';
 import '../../onboarding/application/profile_controller.dart';
@@ -91,6 +92,8 @@ class TodayScreen extends ConsumerWidget {
                   context.push(AppRoutes.review(dueReviews.first.id)),
             ),
           ],
+          const SizedBox(height: AppSpacing.lg),
+          const HabitsSection(),
           const SizedBox(height: AppSpacing.lg),
           Text(l10n.questsTitle, style: text.titleMedium),
           const SizedBox(height: AppSpacing.sm),
