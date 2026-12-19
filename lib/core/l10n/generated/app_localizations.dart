@@ -2326,6 +2326,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No other plans of this kind fit your level and equipment yet.'**
   String get trainNoMatch;
+
+  /// No description provided for @subjectHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Past sessions'**
+  String get subjectHistory;
+
+  /// No description provided for @subjectHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No sessions yet. Finished focus sessions and the notes you write from memory will show here.'**
+  String get subjectHistoryEmpty;
+
+  /// No description provided for @subjectHistoryTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sessions · {minutes} min in total'**
+  String subjectHistoryTotal(int count, int minutes);
+
+  /// No description provided for @sessionFocused.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min focused'**
+  String sessionFocused(int minutes);
+
+  /// No description provided for @sessionRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Understanding: {rating} of 5'**
+  String sessionRating(int rating);
+
+  /// No description provided for @sessionNoNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes written'**
+  String get sessionNoNotes;
 }
 
 class _AppLocalizationsDelegate

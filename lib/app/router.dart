@@ -17,6 +17,7 @@ import '../features/progress/presentation/progress_screen.dart';
 import '../features/settings/presentation/edit_profile_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/study/presentation/focus_screen.dart';
+import '../features/study/presentation/subject_history_screen.dart';
 import '../features/study/presentation/study_screen.dart';
 import '../features/workout/presentation/train_screen.dart';
 import '../features/workout/presentation/workout_screen.dart';
@@ -36,6 +37,7 @@ abstract final class AppRoutes {
   static const checkIn = '/check-in';
   static const restore = '/restore';
   static String focus(int subjectId) => '/focus/$subjectId';
+  static String subjectHistory(int subjectId) => '/subject/$subjectId';
   static String card(String cardId) => '/card/$cardId';
   static String review(String cardId) => '/review/$cardId';
   static String workout(String templateId) => '/workout/$templateId';
@@ -99,6 +101,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/focus/:subjectId',
         builder: (context, state) => FocusScreen(
+          subjectId: int.parse(state.pathParameters['subjectId']!),
+        ),
+      ),
+      GoRoute(
+        path: '/subject/:subjectId',
+        builder: (context, state) => SubjectHistoryScreen(
           subjectId: int.parse(state.pathParameters['subjectId']!),
         ),
       ),

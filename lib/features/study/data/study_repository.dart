@@ -27,6 +27,9 @@ abstract interface class StudyRepository {
 
   /// Sessions that ended between [from] and [to], newest first.
   Stream<List<StudySession>> watchSessionsBetween(DateTime from, DateTime to);
+
+  /// The latest [limit] sessions of one subject, newest first.
+  Stream<List<StudySession>> watchSubjectSessions(int subjectId, {int limit});
 }
 
 class DriftStudyRepository implements StudyRepository {
@@ -110,6 +113,21 @@ class DriftStudyRepository implements StudyRepository {
               (s) =>
                   OrderingTerm(expression: s.endedAt, mode: OrderingMode.desc),
             ]))
+          .watch()
+          .map((rows) => rows.map(_toSession).toList());
+
+  @override
+  Stream<List<StudySession>> watchSubjectSessions(
+    int subjectId, {
+    int limit = 100,
+  }) =>
+      (_db.select(_db.studySessions)
+            ..where((s) => s.subjectId.equals(subjectId))
+            ..orderBy([
+              (s) =>
+                  OrderingTerm(expression: s.endedAt, mode: OrderingMode.desc),
+            ])
+            ..limit(limit))
           .watch()
           .map((rows) => rows.map(_toSession).toList());
 

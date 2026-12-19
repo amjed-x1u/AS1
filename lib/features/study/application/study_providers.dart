@@ -41,3 +41,10 @@ final weekMinutesBySubjectProvider = Provider<Map<int, int>>((ref) {
   }
   return minutes;
 });
+
+/// The latest sessions of one subject, newest first, with their notes.
+final subjectSessionsProvider = StreamProvider.autoDispose
+    .family<List<StudySession>, int>(
+      (ref, subjectId) =>
+          ref.watch(studyRepositoryProvider).watchSubjectSessions(subjectId),
+    );

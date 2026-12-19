@@ -483,3 +483,16 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
 - **Test tip:** a widget test that loads an asset leaves it in the asset
   cache; the next widget test in the same file may wait forever for it, so
   such tests clear `rootBundle` when they end.
+
+## Past sessions for each subject (after M9)
+
+- **Built:** a history button next to each subject on the Study tab opens
+  "Past sessions": the latest 100 sessions, newest first, each with its
+  date and time, focused minutes, the 1 to 5 understanding rating and the
+  notes written from memory at the check-out. A line at the top counts the
+  sessions and minutes. Reading old notes back is a quick review.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (121 tests
+  pass): a widget test with two saved sessions checks the totals, notes,
+  rating, "No notes written", the newest-first order and the empty page of
+  another subject. Checked in the Arabic web build: the history button and
+  the empty page (a real session there takes 10+ minutes).

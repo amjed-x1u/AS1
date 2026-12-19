@@ -371,5 +371,11 @@
   "planFilterStrength": "قوة",
   "planFilterCardio": "كارديو",
   "planFilterGentle": "لطيف",
-  "trainNoMatch": "لا توجد خطط أخرى من هذا النوع تناسب مستواك ومعداتك بعد."
+  "trainNoMatch": "لا توجد خطط أخرى من هذا النوع تناسب مستواك ومعداتك بعد.",
+  "subjectHistory": "الجلسات السابقة",
+  "subjectHistoryEmpty": "لا توجد جلسات بعد. ستظهر هنا جلسات التركيز المنتهية والملاحظات التي تكتبها من ذاكرتك.",
+  "subjectHistoryTotal": "عدد الجلسات: {count} · المجموع {minutes} دقيقة",
+  "sessionFocused": "{minutes} دقيقة تركيز",
+  "sessionRating": "الفهم: {rating} من 5",
+  "sessionNoNotes": "لم تُكتب ملاحظات"
 }
