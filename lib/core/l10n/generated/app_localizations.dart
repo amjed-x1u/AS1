@@ -1576,6 +1576,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Active days'**
   String get totalActiveDays;
+
+  /// No description provided for @deleteSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete subject'**
+  String get deleteSubject;
+
+  /// No description provided for @deleteSubjectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteSubjectTitle(String name);
+
+  /// No description provided for @deleteSubjectBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its focus sessions are deleted too. XP you already earned stays.'**
+  String get deleteSubjectBody;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfile;
+
+  /// No description provided for @cautionSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise with caution'**
+  String get cautionSwitch;
+
+  /// No description provided for @cautionSwitchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn this on if a doctor told you to limit exercise, or you feel chest pain, faintness or dizziness when active. You will only get gentle plans.'**
+  String get cautionSwitchBody;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved'**
+  String get profileSaved;
+
+  /// No description provided for @questBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} XP · {attribute}'**
+  String questBonus(int xp, String attribute);
 }
 
 class _AppLocalizationsDelegate

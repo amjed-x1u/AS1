@@ -12,6 +12,7 @@ import '../features/onboarding/presentation/profile_setup_screen.dart';
 import '../features/onboarding/presentation/safety_check_screen.dart';
 import '../features/onboarding/presentation/welcome_screen.dart';
 import '../features/progress/presentation/progress_screen.dart';
+import '../features/settings/presentation/edit_profile_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/study/presentation/focus_screen.dart';
 import '../features/study/presentation/study_screen.dart';
@@ -29,6 +30,7 @@ abstract final class AppRoutes {
   static const train = '/train';
   static const progress = '/progress';
   static const settings = '/settings';
+  static const editProfile = '/edit-profile';
   static String focus(int subjectId) => '/focus/$subjectId';
   static String card(String cardId) => '/card/$cardId';
   static String review(String cardId) => '/review/$cardId';
@@ -42,7 +44,16 @@ abstract final class AppRoutes {
 /// skipped. It runs again whenever the profile changes.
 final routerProvider = Provider<GoRouter>((ref) {
   final profileChanged = ValueNotifier(0);
-  ref.listen(profileControllerProvider, (_, _) => profileChanged.value++);
+  // Only re-check the guard when the user gains or loses a profile.
+  // Re-running it on every profile edit would rebuild the page history
+  // while a screen is closing.
+  ref.listen(profileControllerProvider, (previous, next) {
+    final had = previous?.value != null;
+    final has = next.value != null;
+    if (had != has || previous?.isLoading != next.isLoading) {
+      profileChanged.value++;
+    }
+  });
 
   final router = GoRouter(
     initialLocation: AppRoutes.today,
@@ -107,6 +118,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.settings,
         builder: (context, state) => const SettingsScreen(),
+      ),
+      // A separate address (not inside /settings), so opening it from
+      // Settings does not add a second Settings page to the history.
+      GoRoute(
+        path: AppRoutes.editProfile,
+        builder: (context, state) => const EditProfileScreen(),
       ),
     ],
   );

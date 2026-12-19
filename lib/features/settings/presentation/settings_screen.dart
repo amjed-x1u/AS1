@@ -1,5 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../app/router.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
@@ -55,6 +58,8 @@ class SettingsScreen extends ConsumerWidget {
                   '${profile.ageRange.label(l10n)} · '
                   '${profile.fitnessLevel.label(l10n)}',
                 ),
+                trailing: const Icon(Icons.edit_outlined),
+                onTap: () => context.push(AppRoutes.editProfile),
               ),
             ],
             _Heading(l10n.settingsPrivacy),

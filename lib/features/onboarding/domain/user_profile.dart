@@ -37,6 +37,24 @@ class UserProfile {
   final bool exerciseRestricted;
   final DateTime createdAt;
 
+  /// A copy with some fields changed. Pass `displayName: () => null` to
+  /// remove the name.
+  UserProfile copyWith({
+    String? Function()? displayName,
+    Set<Goal>? goals,
+    FitnessLevel? fitnessLevel,
+    Set<Equipment>? equipment,
+    bool? exerciseRestricted,
+  }) => UserProfile(
+    displayName: displayName != null ? displayName() : this.displayName,
+    ageRange: ageRange,
+    goals: goals ?? this.goals,
+    fitnessLevel: fitnessLevel ?? this.fitnessLevel,
+    equipment: equipment ?? this.equipment,
+    exerciseRestricted: exerciseRestricted ?? this.exerciseRestricted,
+    createdAt: createdAt,
+  );
+
   @override
   bool operator ==(Object other) =>
       other is UserProfile &&

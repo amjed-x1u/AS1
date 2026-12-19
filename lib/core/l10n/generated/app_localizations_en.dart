@@ -887,4 +887,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get totalActiveDays => 'Active days';
+
+  @override
+  String get deleteSubject => 'Delete subject';
+
+  @override
+  String deleteSubjectTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteSubjectBody =>
+      'Its focus sessions are deleted too. XP you already earned stays.';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get cautionSwitch => 'Exercise with caution';
+
+  @override
+  String get cautionSwitchBody =>
+      'Turn this on if a doctor told you to limit exercise, or you feel chest pain, faintness or dizziness when active. You will only get gentle plans.';
+
+  @override
+  String get profileSaved => 'Profile saved';
+
+  @override
+  String questBonus(int xp, String attribute) {
+    return '+$xp XP · $attribute';
+  }
 }
