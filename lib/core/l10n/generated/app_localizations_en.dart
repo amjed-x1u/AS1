@@ -292,7 +292,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get xpHow1 =>
-      'Study sessions, workouts and Knowledge Cards earn XP. They arrive in milestones 4 to 6.';
+      'Study sessions, workouts, Knowledge Cards and daily quests earn XP.';
 
   @override
   String get xpHow2 => 'Each activity pays once, with fair daily limits.';
@@ -735,7 +735,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get xpWorkoutTooShort =>
-      'Finish at least half of the sets to earn XP. The workout is still saved.';
+      'Finish at least half the sets, over at least half the planned time, to earn workout XP. The workout is still saved.';
 
   @override
   String get xpWorkoutLimit =>

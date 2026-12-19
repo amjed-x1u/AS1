@@ -291,7 +291,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get xpHow1 =>
-      'جلسات الدراسة والتمارين وبطاقات المعرفة تمنحك نقاط خبرة، وستُضاف في المراحل 4 إلى 6.';
+      'جلسات الدراسة والتمارين وبطاقات المعرفة والمهام اليومية تمنحك نقاط خبرة.';
 
   @override
   String get xpHow2 => 'كل نشاط يُكافأ مرة واحدة، مع حدود يومية عادلة.';
@@ -738,7 +738,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get xpWorkoutTooShort =>
-      'أنجز نصف المجموعات على الأقل لتحصل على نقاط الخبرة. تم حفظ التمرين على أي حال.';
+      'أنجز نصف المجموعات على الأقل، خلال نصف الوقت المخطط على الأقل، لتحصل على نقاط التمرين. تم حفظ التمرين على أي حال.';
 
   @override
   String get xpWorkoutLimit =>

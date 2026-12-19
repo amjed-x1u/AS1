@@ -177,7 +177,8 @@ class WorkoutController extends Notifier<WorkoutState> {
     );
   }
 
-  /// Saves the workout and gives XP when at least half the sets were done.
+  /// Saves the workout and gives XP when at least half the sets were done
+  /// and it lasted at least half the planned time.
   /// Only one workout a day earns XP; [ProgressionService] checks that.
   Future<void> save(WorkoutTemplate plan, {int? effort, String? notes}) async {
     if (state.phase != WorkoutPhase.summary) return;
@@ -197,7 +198,12 @@ class WorkoutController extends Notifier<WorkoutState> {
 
     var outcome = AwardOutcome.notEligible;
     var xp = 0;
-    if (session.counts) {
+    // Tapping through a plan in seconds does not count: the workout must
+    // also last at least half of the plan's planned time.
+    final longEnough =
+        end.difference(session.startedAt) >=
+        Duration(minutes: plan.minutes ~/ 2);
+    if (session.counts && longEnough) {
       final claim = XpRules.workout(
         workoutId: 'workout-${session.id}',
         level: plan.level,

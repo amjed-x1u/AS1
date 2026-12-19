@@ -156,3 +156,8 @@ Latin word after a number breaks the right-to-left order.
 `.github/workflows/checks.yml` runs `flutter analyze`, `flutter test` and a
 web build on every push and pull request, with the same Flutter version as
 your PC (3.50.3). A red cross on a pull request means something broke.
+
+## 31. Workouts must also last half the planned time (after M9)
+Tapping "Set done" quickly could finish a plan in seconds and still earn full
+XP. A workout now earns XP only when at least half the sets are done and it
+lasted at least half the plan's minutes. It is still saved either way.

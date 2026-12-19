@@ -590,7 +590,7 @@ abstract class AppLocalizations {
   /// No description provided for @xpHow1.
   ///
   /// In en, this message translates to:
-  /// **'Study sessions, workouts and Knowledge Cards earn XP. They arrive in milestones 4 to 6.'**
+  /// **'Study sessions, workouts, Knowledge Cards and daily quests earn XP.'**
   String get xpHow1;
 
   /// No description provided for @xpHow2.
@@ -1292,7 +1292,7 @@ abstract class AppLocalizations {
   /// No description provided for @xpWorkoutTooShort.
   ///
   /// In en, this message translates to:
-  /// **'Finish at least half of the sets to earn XP. The workout is still saved.'**
+  /// **'Finish at least half the sets, over at least half the planned time, to earn workout XP. The workout is still saved.'**
   String get xpWorkoutTooShort;
 
   /// No description provided for @xpWorkoutLimit.
