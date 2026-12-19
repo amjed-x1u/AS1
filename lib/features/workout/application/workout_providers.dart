@@ -41,3 +41,19 @@ final weekWorkoutsProvider = StreamProvider<List<WorkoutSession>>((ref) {
       .watch(workoutRepositoryProvider)
       .watchBetween(monday, DateTime(today.year, today.month, today.day + 1));
 });
+
+/// How far back "last done" looks on the Train tab.
+const lastDoneWindow = Duration(days: 365);
+
+/// When each plan was last done, within the last year.
+final planLastDoneProvider = StreamProvider<Map<String, DateTime>>((ref) {
+  final now = ref.watch(nowProvider);
+  final today = DateTime(now.year, now.month, now.day);
+  return ref
+      .watch(workoutRepositoryProvider)
+      .watchBetween(
+        today.subtract(lastDoneWindow),
+        DateTime(today.year, today.month, today.day + 1),
+      )
+      .map(lastDoneByPlan);
+});

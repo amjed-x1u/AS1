@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:student_system/core/database/app_database.dart';
+import 'package:student_system/core/l10n/generated/app_localizations.dart';
 import 'package:student_system/core/database/database_provider.dart';
 import 'package:student_system/core/time/clock.dart';
 import 'package:student_system/features/onboarding/domain/user_profile.dart';
@@ -107,6 +108,41 @@ void main() {
         ids(PlanFilter.gentle),
         containsAll(['gentle_start', 'study_break']),
       );
+    });
+
+    test('last done counts only real workouts and calendar days', () {
+      WorkoutSession w(String id, DateTime at, int sets) => WorkoutSession(
+        id: 0,
+        templateId: id,
+        startedAt: at,
+        endedAt: at.add(const Duration(minutes: 20)),
+        setsDone: sets,
+        setsPlanned: 8,
+      );
+      final last = lastDoneByPlan([
+        w('beginner_full', DateTime(2026, 12, 10, 18), 8),
+        w('beginner_full', DateTime(2026, 12, 16, 7), 6),
+        w('beginner_cardio', DateTime(2026, 12, 18, 9), 2), // too few sets
+      ]);
+      expect(last['beginner_full'], DateTime(2026, 12, 16, 7));
+      expect(last.containsKey('beginner_cardio'), isFalse);
+
+      final now = DateTime(2026, 12, 19, 0, 30);
+      expect(calendarDaysAgo(DateTime(2026, 12, 19, 0, 1), now), 0);
+      expect(calendarDaysAgo(DateTime(2026, 12, 18, 23, 59), now), 1);
+      expect(calendarDaysAgo(DateTime(2026, 12, 16, 7), now), 3);
+    });
+
+    test('last done reads naturally in English and Arabic', () {
+      final en = lookupAppLocalizations(const Locale('en'));
+      final ar = lookupAppLocalizations(const Locale('ar'));
+      expect(en.planLastDone(0), 'Done today');
+      expect(en.planLastDone(1), 'Done yesterday');
+      expect(en.planLastDone(5), 'Last done 5 days ago');
+      expect(ar.planLastDone(1), 'أنجزتها أمس');
+      expect(ar.planLastDone(2), 'آخر مرة قبل يومين');
+      expect(ar.planLastDone(3), 'آخر مرة قبل 3 أيام');
+      expect(ar.planLastDone(11), 'آخر مرة قبل 11 يومًا');
     });
 
     test('equipment unlocks plans, and a gym has everything', () {
@@ -265,6 +301,36 @@ void main() {
         expect((await run(plan('beginner_cardio'))).xp, 30);
       },
     );
+  });
+
+  testWidgets('plans show when they were last done', (tester) async {
+    addTearDown(rootBundle.clear);
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+    final clock = FakeClock(DateTime(2026, 12, 19, 17));
+    final db = memoryDatabase();
+    addTearDown(db.close);
+    await tester.runAsync(
+      () => DriftWorkoutRepository(db).save(
+        templateId: 'beginner_full',
+        startedAt: DateTime(2026, 12, 16, 18),
+        endedAt: DateTime(2026, 12, 16, 18, 20),
+        setsDone: 8,
+        setsPlanned: 8,
+      ),
+    );
+    await pumpApp(tester, db: db, withProfile: true, clock: clock.call);
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Train'),
+      ),
+    );
+    await settle(tester);
+    expect(find.text('Last done 3 days ago'), findsOneWidget);
+    expect(find.textContaining('Done today'), findsNothing);
   });
 
   testWidgets('filters narrow the list of plans on Train', (tester) async {

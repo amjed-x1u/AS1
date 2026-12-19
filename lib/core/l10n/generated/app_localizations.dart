@@ -2362,6 +2362,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No notes written'**
   String get sessionNoNotes;
+
+  /// No description provided for @planLastDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Done today} =1{Done yesterday} other{Last done {days} days ago}}'**
+  String planLastDone(int days);
 }
 
 class _AppLocalizationsDelegate

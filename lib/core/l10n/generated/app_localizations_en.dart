@@ -1341,4 +1341,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionNoNotes => 'No notes written';
+
+  @override
+  String planLastDone(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Last done $days days ago',
+      one: 'Done yesterday',
+      zero: 'Done today',
+    );
+    return '$_temp0';
+  }
 }

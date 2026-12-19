@@ -377,5 +377,6 @@
   "subjectHistoryTotal": "عدد الجلسات: {count} · المجموع {minutes} دقيقة",
   "sessionFocused": "{minutes} دقيقة تركيز",
   "sessionRating": "الفهم: {rating} من 5",
-  "sessionNoNotes": "لم تُكتب ملاحظات"
+  "sessionNoNotes": "لم تُكتب ملاحظات",
+  "planLastDone": "{days, plural, =0{أنجزتها اليوم} =1{أنجزتها أمس} =2{آخر مرة قبل يومين} few{آخر مرة قبل {days} أيام} other{آخر مرة قبل {days} يومًا}}"
 }
