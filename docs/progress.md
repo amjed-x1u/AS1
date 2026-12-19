@@ -11,8 +11,8 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
 | M4 Study and focus timer | Done (2026-12-19) |
 | M5 Knowledge-to-Action | Done (2026-12-19) |
 | M6 Workouts | Done (2026-12-19) |
-| M7 Quests and dashboard | Next |
-| M8 Progress and settings | Not started |
+| M7 Quests and dashboard | Done (2026-12-19) |
+| M8 Progress and settings | Next |
 | M9 Polish and user test | Not started |
 | M10 Supabase sign-in | Not started |
 
@@ -178,3 +178,27 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   only runs while the app is open; no exercise pictures yet; individual sets
   are not stored, only the count.
 - **Next:** M7, daily quests and the Today dashboard.
+
+## M7 Daily quests and the Today dashboard
+
+- **Objective:** one screen that tells the user what to do today and shows
+  how the day is going.
+- **Built:**
+    - Three quests a day: learn (complete a new card, or pass a review once
+      all cards are done), focus for 25 minutes, and move (finish a workout;
+      users without a fitness goal get "test yourself after studying"
+      instead, so nobody is pushed to train).
+    - A quest is done when the XP ledger shows the real activity today. The
+      user then claims +20 XP (once per quest per day, at most 3 a day). A
+      quest that is not done cannot be claimed.
+    - Today: greeting, level, today's XP, focus minutes and quests done, due
+      reviews, the quests with Go (opens the right tab) or Claim, and a
+      note that missed quests cost nothing.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (77 tests pass):
+  quest choice by goals and cards, done rules (25-minute threshold),
+  claiming only when done, once only, fresh quests the next day, and
+  claiming on the Today screen. Web build checked in Chrome: completing a
+  card made its quest claimable, and claiming added 20 XP.
+- **Known limitations:** quests are the same three kinds every day; no
+  notifications or reminders yet.
+- **Next:** M8, progress history and charts, and more settings.

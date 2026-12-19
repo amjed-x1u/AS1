@@ -444,5 +444,36 @@
   "backToTrain": "Back to Train",
   "leaveWorkoutTitle": "Leave the workout?",
   "leaveWorkoutBody": "Nothing from this workout will be saved. To save what you did, use Stop workout.",
-  "leave": "Leave"
+  "leave": "Leave",
+  "questsTitle": "Today's quests",
+  "questLearnCard": "Complete a Knowledge Card",
+  "questLearnCardHint": "Read, check, act and reflect.",
+  "questReviewCard": "Pass a card review",
+  "questReviewCardHint": "Answer a due review from memory.",
+  "questFocus25": "Focus for 25 minutes",
+  "questFocus25Hint": "One focus session of at least 25 minutes.",
+  "questSelfTest": "Test yourself after studying",
+  "questSelfTestHint": "Write what you remember after a focus session.",
+  "questWorkout": "Finish a workout",
+  "questWorkoutHint": "At least half the sets of any plan.",
+  "questGo": "Go",
+  "questClaim": "Claim +20 XP",
+  "questClaimed": "+20 XP claimed",
+  "questsAllDone": "All quests done. See you tomorrow!",
+  "questsNote": "Missed quests never cost anything. New quests come every day.",
+  "todayStatsTitle": "Today so far",
+  "statXpToday": "XP today",
+  "statFocusMinutes": "Focus min",
+  "statQuests": "Quests",
+  "questsProgress": "{done} of {total}",
+  "@questsProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

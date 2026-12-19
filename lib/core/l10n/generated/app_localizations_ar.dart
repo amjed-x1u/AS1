@@ -756,4 +756,70 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get leave => 'غادر';
+
+  @override
+  String get questsTitle => 'مهام اليوم';
+
+  @override
+  String get questLearnCard => 'أكمل بطاقة معرفة';
+
+  @override
+  String get questLearnCardHint => 'اقرأ، تحقّق، طبّق، وتأمّل.';
+
+  @override
+  String get questReviewCard => 'اجتز مراجعة بطاقة';
+
+  @override
+  String get questReviewCardHint => 'أجب عن مراجعة مستحقة من ذاكرتك.';
+
+  @override
+  String get questFocus25 => 'ركّز لمدة 25 دقيقة';
+
+  @override
+  String get questFocus25Hint => 'جلسة تركيز واحدة لا تقل عن 25 دقيقة.';
+
+  @override
+  String get questSelfTest => 'اختبر نفسك بعد الدراسة';
+
+  @override
+  String get questSelfTestHint => 'اكتب ما تتذكره بعد جلسة تركيز.';
+
+  @override
+  String get questWorkout => 'أنهِ تمرينًا';
+
+  @override
+  String get questWorkoutHint => 'نصف مجموعات أي خطة على الأقل.';
+
+  @override
+  String get questGo => 'ابدأ';
+
+  @override
+  String get questClaim => 'احصل على +20 XP';
+
+  @override
+  String get questClaimed => 'تم الحصول على +20 XP';
+
+  @override
+  String get questsAllDone => 'أنجزت كل المهام. نراك غدًا!';
+
+  @override
+  String get questsNote =>
+      'المهام الفائتة لا تُكلّفك شيئًا. مهام جديدة كل يوم.';
+
+  @override
+  String get todayStatsTitle => 'اليوم حتى الآن';
+
+  @override
+  String get statXpToday => 'XP اليوم';
+
+  @override
+  String get statFocusMinutes => 'دقائق التركيز';
+
+  @override
+  String get statQuests => 'المهام';
+
+  @override
+  String questsProgress(int done, int total) {
+    return '$done من $total';
+  }
 }
