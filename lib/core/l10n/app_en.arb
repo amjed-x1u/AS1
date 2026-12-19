@@ -133,5 +133,92 @@
   "xpHowTitle": "How you earn XP",
   "xpHow1": "Study sessions, workouts and Knowledge Cards earn XP. They arrive in milestones 4 to 6.",
   "xpHow2": "Each activity pays once, with fair daily limits.",
-  "xpHow3": "Rest days never remove XP or attribute points."
+  "xpHow3": "Rest days never remove XP or attribute points.",
+  "studyTodayMinutes": "{minutes} min focused today",
+  "@studyTodayMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "studyTodaySessions": "{count, plural, =0{No sessions yet} =1{1 session} other{{count} sessions}}",
+  "@studyTodaySessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "subjectsTitle": "Your subjects",
+  "addSubject": "Add subject",
+  "editSubject": "Edit subject",
+  "subjectNameLabel": "Subject name",
+  "subjectColorLabel": "Color",
+  "save": "Save",
+  "noSubjects": "Add your first subject, then tap it to start a focus session.",
+  "tapToFocus": "Tap to start a focus session",
+  "focusLengthTitle": "How long will you focus?",
+  "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "focusTip": "Put your phone out of reach and choose one task before you start.",
+  "start": "Start",
+  "pause": "Pause",
+  "resume": "Resume",
+  "finishEarly": "Finish now",
+  "cancelSession": "Cancel session",
+  "cancelSessionTitle": "Cancel this session?",
+  "cancelSessionBody": "Your time so far will not be saved.",
+  "keepGoing": "Keep going",
+  "pausedLabel": "Paused",
+  "checkoutTitle": "What do you remember?",
+  "checkoutFocused": "You focused for {minutes} min.",
+  "@checkoutFocused": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "recallPrompt": "Without looking at your notes, write 3 things you remember from this session.",
+  "recallWhy": "Recalling from memory (retrieval practice) helps you remember longer than rereading. This is well established by research.",
+  "ratingPrompt": "How well did you understand today's work?",
+  "ratingLow": "Not yet",
+  "ratingHigh": "Very well",
+  "saveSession": "Save session",
+  "doneTitle": "Session saved",
+  "xpGained": "+{xp} XP",
+  "@xpGained": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "xpFocusLine": "Focus: +{xp} XP",
+  "@xpFocusLine": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "xpSelfTestLine": "Self-test: +{xp} XP",
+  "@xpSelfTestLine": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "xpTooShort": "Sessions shorter than 10 minutes are saved but do not earn XP.",
+  "xpDailyLimit": "You reached today's limit of 4 rewarded focus sessions. Rest is part of learning too.",
+  "xpNoSelfTest": "Write at least 10 characters next time to earn self-test XP.",
+  "backToStudy": "Back to Study"
 }

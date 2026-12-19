@@ -1,0 +1,211 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:student_system/core/database/app_database.dart';
+import 'package:student_system/core/database/database_provider.dart';
+import 'package:student_system/core/time/clock.dart';
+import 'package:student_system/features/progression/data/xp_repository.dart';
+import 'package:student_system/features/progression/domain/progression.dart';
+import 'package:student_system/features/progression/domain/xp_rules.dart';
+import 'package:student_system/features/study/application/focus_controller.dart';
+import 'package:student_system/features/study/data/study_repository.dart';
+
+import 'helpers.dart';
+
+void main() {
+  group('FocusController', () {
+    late AppDatabase db;
+    late FakeClock clock;
+    late ProviderContainer container;
+    late int subjectId;
+
+    setUp(() async {
+      db = memoryDatabase();
+      clock = FakeClock(DateTime(2026, 12, 19, 9));
+      container = ProviderContainer(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          clockProvider.overrideWithValue(clock.call),
+        ],
+      );
+      subjectId = (await DriftStudyRepository(db).addSubject('Biology', 0)).id;
+    });
+    tearDown(() async {
+      container.dispose();
+      await db.close();
+    });
+
+    FocusController controller() =>
+        container.read(focusControllerProvider(subjectId).notifier);
+    FocusState state() => container.read(focusControllerProvider(subjectId));
+
+    /// Runs a whole session of [minutes] and saves it.
+    Future<FocusResult> runSession(int minutes, {String notes = ''}) async {
+      container.listen(focusControllerProvider(subjectId), (_, _) {});
+      controller().start();
+      clock.advance(Duration(minutes: minutes));
+      controller().finish();
+      await controller().saveCheckout(recallNotes: notes);
+      final result = state().result!;
+      controller().cancel(); // back to setup for the next session
+      return result;
+    }
+
+    test('pauses do not count as focus time', () {
+      container.listen(focusControllerProvider(subjectId), (_, _) {});
+      controller().start();
+      clock.advance(const Duration(minutes: 10));
+      controller().pause();
+      clock.advance(const Duration(minutes: 30));
+      expect(state().focusedMinutes, 10);
+      controller().resume();
+      clock.advance(const Duration(minutes: 5));
+      controller().finish();
+      expect(state().phase, FocusPhase.checkout);
+      expect(state().focusedMinutes, 15);
+    });
+
+    test('focus time never goes past the planned length', () {
+      container.listen(focusControllerProvider(subjectId), (_, _) {});
+      controller().setLength(25);
+      controller().start();
+      clock.advance(const Duration(minutes: 40));
+      controller().finish();
+      expect(state().focusedMinutes, 25);
+    });
+
+    test('saving gives focus XP and self-test XP for a real recall', () async {
+      final result = await runSession(
+        25,
+        notes: 'Cells, mitosis, the role of DNA',
+      );
+      expect(result.focusOutcome, AwardOutcome.awarded);
+      expect(result.focusXp, 25);
+      expect(result.selfTestXp, 10);
+      expect(result.totalXp, 35);
+
+      final events = await DriftXpRepository(db).all();
+      expect(events.map((e) => e.attribute), [
+        Attribute.focus,
+        Attribute.intelligence,
+      ]);
+    });
+
+    test('a 5-minute session is saved but earns nothing', () async {
+      final result = await runSession(5, notes: 'I remember a lot of things');
+      expect(result.focusOutcome, AwardOutcome.notEligible);
+      expect(result.selfTestOutcome, isNull);
+      expect(result.totalXp, 0);
+      final sessions = await db.select(db.studySessions).get();
+      expect(sessions.single.focusedMinutes, 5);
+    });
+
+    test('a blank recall earns focus XP only', () async {
+      final result = await runSession(25, notes: '  ');
+      expect(result.focusXp, 25);
+      expect(result.selfTestOutcome, isNull);
+      final sessions = await db.select(db.studySessions).get();
+      expect(sessions.single.recallNotes, isNull);
+    });
+
+    test('the fifth session in a day hits the daily limit', () async {
+      for (var i = 0; i < 4; i++) {
+        expect(
+          (await runSession(25)).focusOutcome,
+          AwardOutcome.awarded,
+          reason: 'session ${i + 1}',
+        );
+      }
+      expect(
+        (await runSession(25)).focusOutcome,
+        AwardOutcome.dailyLimitReached,
+      );
+    });
+  });
+
+  testWidgets('add a subject, focus for 25 minutes, recall, earn XP', (
+    tester,
+  ) async {
+    final clock = FakeClock(DateTime(2026, 12, 19, 9));
+    final db = await pumpApp(tester, withProfile: true, clock: clock.call);
+    addTearDown(db.close);
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Study'),
+      ),
+    );
+    await settle(tester);
+    expect(find.textContaining('Add your first subject'), findsOneWidget);
+
+    // Add a subject.
+    await tapText(tester, 'Add subject');
+    await tester.enterText(find.byType(TextField), 'Physics');
+    await settle(tester);
+    await tapText(tester, 'Save');
+    expect(find.text('Physics'), findsOneWidget);
+
+    // Start a 25-minute session and let the clock run out.
+    await tapText(tester, 'Physics');
+    await tapText(tester, 'Start');
+    expect(find.text('25:00'), findsOneWidget);
+    clock.advance(const Duration(minutes: 10));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('15:00'), findsOneWidget);
+    clock.advance(const Duration(minutes: 15));
+    await tester.pump(const Duration(seconds: 1));
+    await settle(tester);
+
+    // Check-out: write what you remember.
+    expect(find.text('What do you remember?'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Newton laws and forces');
+    await tapText(tester, '4');
+    await tapText(tester, 'Save session');
+    expect(find.text('+35 XP'), findsOneWidget);
+    expect(find.text('Focus: +25 XP'), findsOneWidget);
+    expect(find.text('Self-test: +10 XP'), findsOneWidget);
+
+    await tapText(tester, 'Back to Study');
+    expect(find.text('25 min focused today'), findsOneWidget);
+    expect(find.text('1 session'), findsOneWidget);
+
+    final sessions = await tester.runAsync(
+      () => db.select(db.studySessions).get(),
+    );
+    expect(sessions!.single.selfRating, 4);
+    expect(sessions.single.recallNotes, 'Newton laws and forces');
+  });
+
+  testWidgets('cancelling a session asks first and saves nothing', (
+    tester,
+  ) async {
+    final clock = FakeClock(DateTime(2026, 12, 19, 9));
+    final db = await pumpApp(tester, withProfile: true, clock: clock.call);
+    addTearDown(db.close);
+    await tester.runAsync(() => DriftStudyRepository(db).addSubject('Math', 1));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Study'),
+      ),
+    );
+    await settle(tester);
+
+    await tapText(tester, 'Math');
+    await tapText(tester, 'Start');
+    await tapText(tester, 'Cancel session');
+    expect(find.text('Cancel this session?'), findsOneWidget);
+    await tapText(tester, 'Keep going');
+    expect(find.text('Pause'), findsOneWidget);
+
+    await tapText(tester, 'Cancel session');
+    await tester.tap(find.text('Cancel session').last);
+    await settle(tester);
+    expect(find.text('No sessions yet'), findsOneWidget);
+    expect(
+      await tester.runAsync(() => db.select(db.studySessions).get()),
+      isEmpty,
+    );
+  });
+}

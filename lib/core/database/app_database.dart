@@ -53,6 +53,28 @@ class XpEvents extends Table {
   ];
 }
 
+/// Subjects the user studies.
+@DataClassName('SubjectRow')
+class Subjects extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text().withLength(min: 1, max: 40)();
+  IntColumn get colorIndex => integer()();
+  DateTimeColumn get createdAt => dateTime()();
+}
+
+/// Finished focus sessions. Each belongs to a subject.
+@DataClassName('StudySessionRow')
+class StudySessions extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get subjectId => integer().references(Subjects, #id)();
+  IntColumn get plannedMinutes => integer()();
+  IntColumn get focusedMinutes => integer()();
+  DateTimeColumn get startedAt => dateTime()();
+  DateTimeColumn get endedAt => dateTime()();
+  TextColumn get recallNotes => text().nullable()();
+  IntColumn get selfRating => integer().nullable()();
+}
+
 /// Stores a set of enum values as text, for example `study,fitness`.
 class EnumSetConverter<T extends Enum> extends TypeConverter<Set<T>, String> {
   const EnumSetConverter(this.values);
@@ -73,25 +95,37 @@ class EnumSetConverter<T extends Enum> extends TypeConverter<Set<T>, String> {
 ///
 /// [schemaVersion] must go up by one every time a table changes, together
 /// with a migration step, so users never lose data when they update.
-@DriftDatabase(tables: [Profiles, AppSettings, XpEvents])
+@DriftDatabase(
+  tables: [Profiles, AppSettings, XpEvents, Subjects, StudySessions],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openDefault());
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   /// How to update an existing database to the newest version.
   /// Version 2 (milestone 3) added the XP ledger.
+  /// Version 3 (milestone 4) added subjects and study sessions.
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (m, from, to) async {
       if (from < 2) await m.createTable(xpEvents);
+      if (from < 3) {
+        await m.createTable(subjects);
+        await m.createTable(studySessions);
+      }
+    },
+    // SQLite only checks "references" (foreign keys) when this is on.
+    beforeOpen: (details) async {
+      await customStatement('PRAGMA foreign_keys = ON');
     },
   );
 
   /// Deletes every row in every table. Used by "Reset all data".
   Future<void> deleteEverything() => transaction(() async {
-    for (final table in allTables) {
+    // Children first, so foreign keys are never left pointing at nothing.
+    for (final table in allTables.toList().reversed) {
       await delete(table).go();
     }
   });
