@@ -100,8 +100,24 @@ void main() {
     expect(find.text('1 of 7 days this week'), findsOneWidget);
     expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, isTrue);
 
-    await tester.tap(find.byTooltip('Edit habit'));
+    // For screen readers, Edit is its own button, separate from the tick
+    // box: activating it opens the editor and leaves the tick alone.
+    final semantics = tester.ensureSemantics();
+    expect(
+      tester.getSemantics(find.byTooltip('Edit habit')),
+      isSemantics(
+        tooltip: 'Edit habit',
+        isButton: true,
+        hasCheckedState: false,
+      ),
+    );
+    tester.semantics.tap(
+      find.semantics.byPredicate((node) => node.tooltip == 'Edit habit'),
+    );
     await settle(tester);
+    expect(find.text('Edit habit'), findsWidgets);
+    expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, isTrue);
+    semantics.dispose();
     await tester.enterText(find.byType(TextField), 'Read 20 pages');
     await tester.pump();
     await tapText(tester, 'Save');

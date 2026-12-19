@@ -64,18 +64,28 @@ class HabitsSection extends ConsumerWidget {
           ),
         for (final s in statuses)
           Card(
-            child: CheckboxListTile(
-              value: s.doneToday,
-              onChanged: (_) => _toggle(context, ref, s),
-              controlAffinity: ListTileControlAffinity.leading,
-              activeColor: AppColors.discipline,
-              title: Text(s.habit.name),
-              subtitle: Text(l10n.habitDays(s.daysThisWeek)),
-              secondary: IconButton(
-                tooltip: l10n.habitEdit,
-                icon: const Icon(Icons.edit_outlined),
-                onPressed: () => showHabitEditor(context, habit: s.habit),
-              ),
+            // The tick box and the Edit button sit side by side, not one
+            // inside the other, so screen readers announce two separate
+            // controls and Edit never ticks the habit.
+            child: Row(
+              children: [
+                Expanded(
+                  child: CheckboxListTile(
+                    value: s.doneToday,
+                    onChanged: (_) => _toggle(context, ref, s),
+                    controlAffinity: ListTileControlAffinity.leading,
+                    activeColor: AppColors.discipline,
+                    title: Text(s.habit.name),
+                    subtitle: Text(l10n.habitDays(s.daysThisWeek)),
+                  ),
+                ),
+                IconButton(
+                  tooltip: l10n.habitEdit,
+                  icon: const Icon(Icons.edit_outlined),
+                  onPressed: () => showHabitEditor(context, habit: s.habit),
+                ),
+                const SizedBox(width: AppSpacing.xs),
+              ],
             ),
           ),
         if (!canAdd)
