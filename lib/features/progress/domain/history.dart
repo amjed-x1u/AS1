@@ -36,6 +36,45 @@ abstract final class History {
     ];
   }
 
+  /// The last [weeks] weeks as rows of 7 days, for a calendar grid.
+  ///
+  /// Rows start on [firstDayOfWeek] (0 = Sunday ... 6 = Saturday, as in
+  /// `MaterialLocalizations.firstDayOfWeekIndex`). Days after today are
+  /// `null`, so the grid can leave them empty.
+  static List<List<DayXp?>> calendar(
+    Iterable<XpEvent> events,
+    DateTime now, {
+    int weeks = 5,
+    int firstDayOfWeek = 0,
+  }) {
+    final today = DateTime(now.year, now.month, now.day);
+    // DateTime.weekday is 1 (Monday) to 7 (Sunday); make Sunday 0.
+    final todayIndex = today.weekday % 7;
+    final offset = (todayIndex - firstDayOfWeek + 7) % 7;
+    final start = DateTime(
+      today.year,
+      today.month,
+      today.day - offset - 7 * (weeks - 1),
+    );
+    final days = _daysBetween(start, today) + 1;
+    final xp = dailyXp(events, now, days: days);
+    return [
+      for (var w = 0; w < weeks; w++)
+        [
+          for (var d = 0; d < 7; d++)
+            w * 7 + d < xp.length ? xp[w * 7 + d] : null,
+        ],
+    ];
+  }
+
+  /// How dark a day looks: 0 (nothing) to 3 (a lot).
+  static int level(int xp) => switch (xp) {
+    0 => 0,
+    < 25 => 1,
+    < 60 => 2,
+    _ => 3,
+  };
+
   static int _daysBetween(DateTime a, DateTime b) => DateTime.utc(
     b.year,
     b.month,

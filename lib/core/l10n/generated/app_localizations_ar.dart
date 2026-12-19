@@ -1239,4 +1239,18 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get goalsNote =>
       'الأهداف تساعدك على التخطيط. لا تمنح نقاط خبرة، ولا يكلّفك تفويت أحدها شيئًا.';
+
+  @override
+  String get calendarTitle => 'تقويم النشاط';
+
+  @override
+  String calendarSemantics(int active, int days) {
+    return 'نشِط في $active من آخر $days يومًا';
+  }
+
+  @override
+  String get calendarLess => 'أقل';
+
+  @override
+  String get calendarMore => 'أكثر';
 }
