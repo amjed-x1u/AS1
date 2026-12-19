@@ -1,12 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/time/clock.dart';
 import '../../onboarding/application/profile_controller.dart';
 import '../../onboarding/domain/user_profile.dart';
 import '../../progression/application/progression_service.dart';
 import '../../progression/domain/xp_rules.dart';
 import '../../settings/data/settings_repository.dart';
-import '../../study/data/study_repository.dart';
+import '../../study/application/study_providers.dart';
 import '../domain/weekly_goals.dart';
 
 /// Goals are small settings (key and value), so no new table is needed and
@@ -48,29 +47,15 @@ final weeklyGoalsProvider =
       WeeklyGoalsController.new,
     );
 
-/// The start of the 7-day window (6 days ago at midnight). It only changes
-/// once a day, so the queries below are not restarted every minute.
-final _weekStartProvider = Provider<DateTime>((ref) {
-  final now = ref.watch(nowProvider);
-  return DateTime(now.year, now.month, now.day - 6);
-});
-
-final _weekSessionsProvider = StreamProvider((ref) {
-  final start = ref.watch(_weekStartProvider);
-  return ref
-      .watch(studyRepositoryProvider)
-      .watchSessionsBetween(start, start.add(const Duration(days: 8)));
-});
-
 final weeklyProgressProvider = Provider<WeeklyProgress?>((ref) {
   final goals = ref.watch(weeklyGoalsProvider).value;
   if (goals == null) return null;
-  final start = ref.watch(_weekStartProvider);
+  final start = ref.watch(weekStartProvider);
   final events = [
     for (final e in ref.watch(xpEventsProvider).value ?? const [])
       if (!e.createdAt.isBefore(start)) e,
   ];
-  final sessions = ref.watch(_weekSessionsProvider).value ?? const [];
+  final sessions = ref.watch(weekSessionsProvider).value ?? const [];
   return WeeklyProgress(
     goals: goals,
     focusMinutes: sessions.fold(0, (sum, s) => sum + s.focusedMinutes),

@@ -24,6 +24,8 @@ class StudyScreen extends ConsumerWidget {
     final subjects = ref.watch(subjectsProvider).value ?? const <Subject>[];
     final today = ref.watch(todaySessionsProvider).value ?? const [];
     final minutes = today.fold(0, (sum, s) => sum + s.focusedMinutes);
+    final week = ref.watch(weekMinutesBySubjectProvider);
+    final most = week.values.fold(0, (m, v) => v > m ? v : m);
 
     return TabPage(
       title: l10n.tabStudy,
@@ -92,7 +94,28 @@ class StudyScreen extends ConsumerWidget {
                     backgroundColor: AppColors.subject(subject.colorIndex),
                   ),
                   title: Text(subject.name),
-                  subtitle: Text(l10n.tapToFocus),
+                  subtitle: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        (week[subject.id] ?? 0) == 0
+                            ? l10n.tapToFocus
+                            : l10n.subjectWeekMinutes(week[subject.id]!),
+                      ),
+                      if (most > 0) ...[
+                        const SizedBox(height: AppSpacing.xs),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(3),
+                          child: LinearProgressIndicator(
+                            value: (week[subject.id] ?? 0) / most,
+                            minHeight: 5,
+                            color: AppColors.subject(subject.colorIndex),
+                            backgroundColor: AppColors.surfaceRaised,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
                   trailing: IconButton(
                     tooltip: l10n.editSubject,
                     icon: const Icon(Icons.edit_outlined),

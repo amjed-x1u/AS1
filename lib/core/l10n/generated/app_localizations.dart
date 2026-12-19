@@ -2248,6 +2248,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start next session'**
   String get nextSession;
+
+  /// No description provided for @subjectWeekMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min in the last 7 days'**
+  String subjectWeekMinutes(int minutes);
 }
 
 class _AppLocalizationsDelegate

@@ -16,3 +16,28 @@ final todaySessionsProvider = StreamProvider<List<StudySession>>((ref) {
   final end = DateTime(now.year, now.month, now.day + 1);
   return ref.watch(studyRepositoryProvider).watchSessionsBetween(start, end);
 });
+
+/// The start of the last 7 days (6 days ago at midnight). It only changes
+/// once a day, so queries that use it are not restarted every minute.
+final weekStartProvider = Provider<DateTime>((ref) {
+  final now = ref.watch(nowProvider);
+  return DateTime(now.year, now.month, now.day - 6);
+});
+
+/// Sessions of the last 7 days (today included), updated live.
+final weekSessionsProvider = StreamProvider<List<StudySession>>((ref) {
+  final start = ref.watch(weekStartProvider);
+  return ref
+      .watch(studyRepositoryProvider)
+      .watchSessionsBetween(start, start.add(const Duration(days: 8)));
+});
+
+/// Focused minutes per subject id over the last 7 days.
+final weekMinutesBySubjectProvider = Provider<Map<int, int>>((ref) {
+  final sessions = ref.watch(weekSessionsProvider).value ?? const [];
+  final minutes = <int, int>{};
+  for (final s in sessions) {
+    minutes[s.subjectId] = (minutes[s.subjectId] ?? 0) + s.focusedMinutes;
+  }
+  return minutes;
+});
