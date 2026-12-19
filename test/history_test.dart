@@ -107,6 +107,8 @@ void main() {
       ),
     );
     await settle(tester);
+    // Weekly goals and the calendar come first; scroll down to the chart.
+    await tester.scrollUntilVisible(find.text('55 XP in this period'), 200);
     expect(find.text('55 XP in this period'), findsOneWidget);
     expect(
       semantics('XP per day for the last 7 days, 55 XP in total'),

@@ -718,5 +718,19 @@
     }
   },
   "goalNone": "No goal",
-  "goalsNote": "Goals help you plan. They give no XP, and missing one costs nothing."
+  "goalsNote": "Goals help you plan. They give no XP, and missing one costs nothing.",
+  "calendarTitle": "Activity calendar",
+  "calendarSemantics": "Active on {active} of the last {days} days",
+  "@calendarSemantics": {
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarLess": "Less",
+  "calendarMore": "More"
 }

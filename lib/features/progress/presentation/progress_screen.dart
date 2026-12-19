@@ -12,6 +12,7 @@ import '../../progression/application/progression_service.dart';
 import '../../progression/domain/progression.dart';
 import '../../progression/presentation/progression_widgets.dart';
 import '../application/progress_providers.dart';
+import 'activity_calendar.dart';
 import 'history_widgets.dart';
 
 /// The Progress tab: level, XP over time, all-time totals, attributes,
@@ -55,6 +56,8 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
           Text(l10n.activeDays(summary.activeDays), style: text.bodyMedium),
           const SizedBox(height: AppSpacing.lg),
           const WeeklyGoalsCard(),
+          const SizedBox(height: AppSpacing.lg),
+          const ActivityCalendar(),
           const SizedBox(height: AppSpacing.lg),
           Row(
             children: [

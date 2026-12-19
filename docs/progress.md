@@ -345,3 +345,14 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   pass): every card complete in both languages, every icon mapped, workout
   actions have safety and gentle versions. Learn tab checked in Arabic in
   Chrome.
+
+## Activity calendar (after M9)
+
+- **Built:** Progress shows the last 5 weeks as a grid of days, shaded by
+  XP earned (none, a little, more, a lot), with today outlined and a
+  less/more legend. Weeks start on the first day of the week for the app's
+  language (Saturday in Arabic, Sunday in English). No streak counter: a
+  missed day is just an empty square.
+- **Tested:** `flutter test` (104 tests pass): rows start on Sunday,
+  Saturday or Monday as asked, future days stay empty, XP lands on the
+  right day, and the shade levels. Checked in Arabic in Chrome.

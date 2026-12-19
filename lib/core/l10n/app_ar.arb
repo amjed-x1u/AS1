@@ -349,5 +349,9 @@
   "goalActiveDays": "الأيام النشطة",
   "goalValue": "{done} من {goal}",
   "goalNone": "بلا هدف",
-  "goalsNote": "الأهداف تساعدك على التخطيط. لا تمنح نقاط خبرة، ولا يكلّفك تفويت أحدها شيئًا."
+  "goalsNote": "الأهداف تساعدك على التخطيط. لا تمنح نقاط خبرة، ولا يكلّفك تفويت أحدها شيئًا.",
+  "calendarTitle": "تقويم النشاط",
+  "calendarSemantics": "نشِط في {active} من آخر {days} يومًا",
+  "calendarLess": "أقل",
+  "calendarMore": "أكثر"
 }

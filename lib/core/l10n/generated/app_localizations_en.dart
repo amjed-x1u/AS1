@@ -1238,4 +1238,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get goalsNote =>
       'Goals help you plan. They give no XP, and missing one costs nothing.';
+
+  @override
+  String get calendarTitle => 'Activity calendar';
+
+  @override
+  String calendarSemantics(int active, int days) {
+    return 'Active on $active of the last $days days';
+  }
+
+  @override
+  String get calendarLess => 'Less';
+
+  @override
+  String get calendarMore => 'More';
 }

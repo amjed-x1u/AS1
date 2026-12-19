@@ -2194,6 +2194,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Goals help you plan. They give no XP, and missing one costs nothing.'**
   String get goalsNote;
+
+  /// No description provided for @calendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity calendar'**
+  String get calendarTitle;
+
+  /// No description provided for @calendarSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Active on {active} of the last {days} days'**
+  String calendarSemantics(int active, int days);
+
+  /// No description provided for @calendarLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get calendarLess;
+
+  /// No description provided for @calendarMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get calendarMore;
 }
 
 class _AppLocalizationsDelegate
