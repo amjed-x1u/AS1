@@ -55,10 +55,12 @@ final progressionServiceProvider = Provider<ProgressionService>(
   ),
 );
 
+/// Every reward ever given (the ledger), updated live.
+final xpEventsProvider = StreamProvider<List<XpEvent>>(
+  (ref) => ref.watch(xpRepositoryProvider).watchAll(),
+);
+
 /// Level, attributes and active days, updated live whenever XP is awarded.
-final progressionSummaryProvider = StreamProvider<ProgressionSummary>(
-  (ref) => ref
-      .watch(xpRepositoryProvider)
-      .watchAll()
-      .map(ProgressionSummary.fromEvents),
+final progressionSummaryProvider = Provider<AsyncValue<ProgressionSummary>>(
+  (ref) => ref.watch(xpEventsProvider).whenData(ProgressionSummary.fromEvents),
 );

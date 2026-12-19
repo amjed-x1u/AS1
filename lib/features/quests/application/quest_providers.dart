@@ -4,7 +4,6 @@ import '../../../core/time/clock.dart';
 import '../../knowledge/application/knowledge_providers.dart';
 import '../../onboarding/application/profile_controller.dart';
 import '../../progression/application/progression_service.dart';
-import '../../progression/data/xp_repository.dart';
 import '../../progression/domain/progression.dart';
 import '../../progression/domain/xp_rules.dart';
 import '../domain/quest.dart';
@@ -12,17 +11,13 @@ import '../domain/quest.dart';
 /// Every reward given today (local time), updated live.
 final todayXpEventsProvider = Provider<List<XpEvent>>((ref) {
   final now = ref.watch(nowProvider);
-  final all = ref.watch(_allEventsProvider).value ?? const [];
+  final all = ref.watch(xpEventsProvider).value ?? const [];
   final today = XpRules.dayKey(now);
   return [
     for (final e in all)
       if (XpRules.dayKey(e.createdAt) == today) e,
   ];
 });
-
-final _allEventsProvider = StreamProvider<List<XpEvent>>(
-  (ref) => ref.watch(xpRepositoryProvider).watchAll(),
-);
 
 class QuestStatus {
   const QuestStatus({

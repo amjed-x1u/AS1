@@ -820,4 +820,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String questsProgress(int done, int total) {
     return '$done of $total';
   }
+
+  @override
+  String get historyTitle => 'XP over time';
+
+  @override
+  String get range7 => '7 days';
+
+  @override
+  String get range30 => '30 days';
+
+  @override
+  String historyTotal(int xp) {
+    return '$xp XP in this period';
+  }
+
+  @override
+  String chartSemantics(int days, int xp) {
+    return 'XP per day for the last $days days, $xp XP in total';
+  }
+
+  @override
+  String get totalsTitle => 'All time';
+
+  @override
+  String get totalFocus => 'Focus time';
+
+  @override
+  String get totalSessions => 'Focus sessions';
+
+  @override
+  String get totalWorkouts => 'Workouts';
+
+  @override
+  String get totalCardsLearned => 'Cards learned';
+
+  @override
+  String get totalCardsMastered => 'Cards mastered';
+
+  @override
+  String get recentTitle => 'Recent activity';
+
+  @override
+  String get recentEmpty => 'Your rewards will appear here.';
+
+  @override
+  String get activityFocus => 'Focus session';
+
+  @override
+  String get activitySelfTest => 'Self-test';
+
+  @override
+  String get activityWorkout => 'Workout';
+
+  @override
+  String get activityCardAction => 'Card action';
+
+  @override
+  String get activityReflection => 'Reflection';
+
+  @override
+  String get activityCardReview => 'Card review';
+
+  @override
+  String get activityQuest => 'Daily quest';
+
+  @override
+  String get totalActiveDays => 'Active days';
 }

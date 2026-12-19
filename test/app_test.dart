@@ -33,8 +33,11 @@ void main() {
     );
     await settle(tester);
     expect(appBarTitle('Progress'), findsOneWidget);
-    expect(find.text('Strength'), findsOneWidget);
     expect(find.text('No active days yet'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Strength'), 300);
+    expect(find.text('Strength'), findsOneWidget);
+    await tester.drag(find.byType(ListView).last, const Offset(0, 3000));
+    await settle(tester);
 
     // Give XP the way a feature will, and the screen updates by itself.
     await tester.runAsync(
