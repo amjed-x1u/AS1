@@ -36,6 +36,25 @@ Start the virtual phone from Android Studio's Device Manager first, or plug in
 an Android phone with USB debugging turned on. While the app runs, press `r`
 in the terminal to reload your code changes instantly, and `q` to quit.
 
+## Run it in a browser (web)
+
+```
+flutter build web
+python -m http.server 8080 --directory build/web
+```
+
+Then open http://localhost:8080 in Edge or Chrome. (`flutter run -d edge` also
+works on most PCs; if it fails with a firewall message, use the two commands
+above.)
+
+## After changing a database table
+
+```
+dart run build_runner build
+```
+
+This regenerates `lib/core/database/app_database.g.dart`.
+
 ## Check the code
 
 ```

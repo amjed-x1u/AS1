@@ -1,23 +1,32 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/settings_repository.dart';
+
 /// The languages Student System supports. The order here is the order shown
 /// in settings.
 const supportedAppLocales = [Locale('en'), Locale('ar')];
 
-/// Holds the language the user picked in settings.
+/// Holds the language the user picked, and saves it so it survives restarts.
 ///
-/// `null` means "follow the phone's language". In milestone 1 the choice is
-/// kept in memory only, so it resets when the app restarts. Milestone 2 saves
-/// it to the local database.
-class LocaleController extends Notifier<Locale?> {
-  @override
-  Locale? build() => null;
+/// `null` means "follow the phone's language". It is an [AsyncNotifier]
+/// because reading the saved value from the database takes a moment.
+class LocaleController extends AsyncNotifier<Locale?> {
+  static const _key = 'locale';
 
-  void setLocale(Locale? locale) => state = locale;
+  @override
+  Future<Locale?> build() async {
+    final code = await ref.read(settingsRepositoryProvider).read(_key);
+    return code == null ? null : Locale(code);
+  }
+
+  Future<void> setLocale(Locale? locale) async {
+    state = AsyncData(locale); // update the screen right away
+    await ref
+        .read(settingsRepositoryProvider)
+        .write(_key, locale?.languageCode);
+  }
 }
 
-/// Screens read and change the language through this provider.
-final localeControllerProvider = NotifierProvider<LocaleController, Locale?>(
-  LocaleController.new,
-);
+final localeControllerProvider =
+    AsyncNotifierProvider<LocaleController, Locale?>(LocaleController.new);

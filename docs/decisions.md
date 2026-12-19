@@ -38,3 +38,25 @@ Sans Arabic) can be added later in `core/theme/app_typography.dart` only.
 ## 7. Dark theme only for now
 All colors are defined once in `core/theme/app_colors.dart`. A light theme will be
 a second method in `app_theme.dart`. A test checks text contrast meets WCAG AA.
+
+## 8. drift for local storage (milestone 2)
+drift is a typed layer over SQLite. Tables are written as Dart classes
+(`lib/core/database/app_database.dart`) and drift generates the code in
+`app_database.g.dart` (run `dart run build_runner build` after changing a table).
+It works on Android, iOS and the web (in the browser it stores data in
+IndexedDB through `web/sqlite3.wasm` and `web/drift_worker.js`). Its tables
+look like the PostgreSQL tables Supabase will use later. Rejected:
+shared_preferences (no tables or relations) and Hive (no longer maintained).
+
+## 9. Repositories between screens and storage (milestone 2)
+Controllers talk to `ProfileRepository` / `SettingsRepository` interfaces, not
+to drift. Milestone 10 can add Supabase versions without changing screens.
+
+## 10. Age ranges, 16 and over (milestone 2)
+We ask for an age range, not a birth date, to collect as little as possible.
+Under-16 users see a notice and nothing is saved, because younger users need
+extra legal safeguards (COPPA, GDPR child consent) that are planned for later.
+
+## 11. Safety check, not diagnosis (milestone 2)
+Two simplified readiness questions. A "yes" only limits workouts to gentle
+activity and suggests talking to a professional. The app never diagnoses.

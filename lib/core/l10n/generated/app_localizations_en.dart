@@ -69,4 +69,173 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageArabic => 'العربية';
+
+  @override
+  String greeting(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
+  String get welcomeBody1 =>
+      'Student System connects what you study with what you do, for your mind, your body and your habits.';
+
+  @override
+  String get welcomeTitle2 => 'Knowledge becomes action';
+
+  @override
+  String get welcomeBody2 =>
+      'Read a short idea, check what you understood, then try it in real life: a workout, a study technique or a small experiment.';
+
+  @override
+  String get welcomeTitle3 => 'Progress that means something';
+
+  @override
+  String get welcomeBody3 =>
+      'You earn XP for real effort only. Rest days never cost you anything.';
+
+  @override
+  String get notMedicalAdvice =>
+      'Student System shares general information. It is not medical advice.';
+
+  @override
+  String get chooseLanguage => 'Choose your language';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get getStarted => 'Get started';
+
+  @override
+  String get continueButton => 'Continue';
+
+  @override
+  String get finish => 'Finish';
+
+  @override
+  String get profileTitle => 'About you';
+
+  @override
+  String get profileNameLabel => 'What should we call you? (optional)';
+
+  @override
+  String get profileAgeLabel => 'Your age';
+
+  @override
+  String get ageUnder16 => 'Under 16';
+
+  @override
+  String get age16to17 => '16 to 17';
+
+  @override
+  String get age18to24 => '18 to 24';
+
+  @override
+  String get age25to34 => '25 to 34';
+
+  @override
+  String get age35plus => '35 or older';
+
+  @override
+  String get under16Notice =>
+      'Student System is for people aged 16 and over for now. A version designed for younger students is planned.';
+
+  @override
+  String get profileGoalsLabel => 'What do you want to improve? (optional)';
+
+  @override
+  String get goalStudy => 'Study better';
+
+  @override
+  String get goalFitness => 'Get fitter';
+
+  @override
+  String get goalMind => 'Sharpen my mind';
+
+  @override
+  String get goalHabits => 'Build better habits';
+
+  @override
+  String get profileFitnessLabel => 'Your fitness level';
+
+  @override
+  String get fitnessBeginner => 'Beginner';
+
+  @override
+  String get fitnessIntermediate => 'Intermediate';
+
+  @override
+  String get fitnessAdvanced => 'Advanced';
+
+  @override
+  String get profileEquipmentLabel => 'Equipment you can use';
+
+  @override
+  String get equipmentNone => 'No equipment';
+
+  @override
+  String get equipmentDumbbells => 'Dumbbells';
+
+  @override
+  String get equipmentPullUpBar => 'Pull-up bar';
+
+  @override
+  String get equipmentBands => 'Resistance bands';
+
+  @override
+  String get equipmentGym => 'Gym';
+
+  @override
+  String get safetyTitle => 'Before you exercise';
+
+  @override
+  String get safetyIntro =>
+      'Two quick questions help us keep workouts safe for you.';
+
+  @override
+  String get safetyQuestionDoctor =>
+      'Has a doctor told you to avoid exercise, or that you have a heart condition?';
+
+  @override
+  String get safetyQuestionSymptoms =>
+      'Do you feel chest pain, faintness or dizziness during physical activity?';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get safetyRestrictedNotice =>
+      'We will suggest gentle activity only. Please talk to a doctor or qualified professional before starting harder exercise.';
+
+  @override
+  String get settingsProfile => 'Your profile';
+
+  @override
+  String get settingsPrivacy => 'Privacy';
+
+  @override
+  String get privacyLocal =>
+      'Your data is stored only on this device. Nothing is sent to a server.';
+
+  @override
+  String get resetData => 'Reset all data';
+
+  @override
+  String get resetConfirmTitle => 'Delete all your data?';
+
+  @override
+  String get resetConfirmBody =>
+      'Your profile and settings will be removed from this device. This cannot be undone.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get noName => 'No name set';
 }

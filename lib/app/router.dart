@@ -5,6 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import '../core/widgets/app_shell.dart';
 import '../features/dashboard/presentation/today_screen.dart';
 import '../features/knowledge/presentation/learn_screen.dart';
+import '../features/onboarding/application/profile_controller.dart';
+import '../features/onboarding/presentation/profile_setup_screen.dart';
+import '../features/onboarding/presentation/safety_check_screen.dart';
+import '../features/onboarding/presentation/welcome_screen.dart';
 import '../features/progress/presentation/progress_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/study/presentation/study_screen.dart';
@@ -12,6 +16,9 @@ import '../features/workout/presentation/train_screen.dart';
 
 /// Every screen's address in one place, so no screen types a path by hand.
 abstract final class AppRoutes {
+  static const welcome = '/welcome';
+  static const onboardingProfile = '/welcome/profile';
+  static const onboardingSafety = '/welcome/safety';
   static const today = '/today';
   static const study = '/study';
   static const learn = '/learn';
@@ -22,13 +29,38 @@ abstract final class AppRoutes {
 
 /// The app's router.
 ///
-/// It is a Riverpod provider so that each test gets a fresh router, and so
-/// later milestones can redirect (for example to onboarding) based on app
-/// state.
+/// Its [GoRouter.redirect] acts like a guard at the door: without a saved
+/// profile every address leads to onboarding, and with one, onboarding is
+/// skipped. It runs again whenever the profile changes.
 final routerProvider = Provider<GoRouter>((ref) {
+  final profileChanged = ValueNotifier(0);
+  ref.listen(profileControllerProvider, (_, _) => profileChanged.value++);
+
   final router = GoRouter(
     initialLocation: AppRoutes.today,
+    refreshListenable: profileChanged,
+    redirect: (context, state) {
+      final hasProfile = ref.read(profileControllerProvider).value != null;
+      final inOnboarding = state.matchedLocation.startsWith(AppRoutes.welcome);
+      if (!hasProfile && !inOnboarding) return AppRoutes.welcome;
+      if (hasProfile && inOnboarding) return AppRoutes.today;
+      return null; // stay where you are
+    },
     routes: [
+      GoRoute(
+        path: AppRoutes.welcome,
+        builder: (context, state) => const WelcomeScreen(),
+        routes: [
+          GoRoute(
+            path: 'profile',
+            builder: (context, state) => const ProfileSetupScreen(),
+          ),
+          GoRoute(
+            path: 'safety',
+            builder: (context, state) => const SafetyCheckScreen(),
+          ),
+        ],
+      ),
       // The five tabs. Each "branch" keeps its own history.
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(navigationShell: shell),
@@ -47,7 +79,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
     ],
   );
-  ref.onDispose(router.dispose);
+  ref.onDispose(() {
+    router.dispose();
+    profileChanged.dispose();
+  });
   return router;
 });
 

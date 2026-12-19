@@ -1,0 +1,33 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../settings/application/locale_controller.dart';
+import '../../settings/data/settings_repository.dart';
+import '../data/profile_repository.dart';
+import '../domain/user_profile.dart';
+import 'onboarding_draft.dart';
+
+/// The saved profile, or `null` when the user has not finished onboarding.
+///
+/// The router watches this: no profile means "show onboarding".
+class ProfileController extends AsyncNotifier<UserProfile?> {
+  @override
+  Future<UserProfile?> build() => ref.read(profileRepositoryProvider).load();
+
+  Future<void> save(UserProfile profile) async {
+    await ref.read(profileRepositoryProvider).save(profile);
+    state = AsyncData(profile);
+  }
+
+  /// Deletes the profile and every setting, then starts over at onboarding.
+  Future<void> resetAllData() async {
+    await ref.read(settingsRepositoryProvider).resetAllData();
+    ref.invalidate(localeControllerProvider);
+    ref.invalidate(onboardingDraftProvider);
+    state = const AsyncData(null);
+  }
+}
+
+final profileControllerProvider =
+    AsyncNotifierProvider<ProfileController, UserProfile?>(
+      ProfileController.new,
+    );

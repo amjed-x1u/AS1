@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
@@ -5,16 +6,21 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/coming_soon_view.dart';
 import '../../../core/widgets/tab_page.dart';
+import '../../onboarding/application/profile_controller.dart';
 
 /// The Today tab, the first screen users see.
 ///
-/// Milestone 7 replaces the placeholder with daily quests, level and reviews.
-class TodayScreen extends StatelessWidget {
+/// It greets the user by name when they gave one. Milestone 7 replaces the
+/// placeholder with daily quests, level and reviews.
+class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final name = ref.watch(profileControllerProvider).value?.displayName;
+
     return TabPage(
       title: l10n.tabToday,
       body: Column(
@@ -28,10 +34,18 @@ class TodayScreen extends StatelessWidget {
             ),
             child: SizedBox(
               width: double.infinity,
-              child: Text(
-                l10n.motto,
-                style: Theme.of(context).textTheme.titleMedium
-                    ?.copyWith(color: AppColors.textSecondary),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (name != null)
+                    Text(l10n.greeting(name), style: text.headlineMedium),
+                  Text(
+                    l10n.motto,
+                    style: text.titleMedium?.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
