@@ -1353,4 +1353,16 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pastWorkouts => 'Past workouts';
+
+  @override
+  String get pastWorkoutsEmpty =>
+      'No workouts yet. Finished workouts, your effort and notes will show here.';
+
+  @override
+  String workoutSetsDone(int done, int planned) {
+    return '$done of $planned sets';
+  }
 }

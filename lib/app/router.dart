@@ -18,6 +18,7 @@ import '../features/settings/presentation/edit_profile_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/study/presentation/focus_screen.dart';
 import '../features/study/presentation/subject_history_screen.dart';
+import '../features/workout/presentation/workout_history_screen.dart';
 import '../features/study/presentation/study_screen.dart';
 import '../features/workout/presentation/train_screen.dart';
 import '../features/workout/presentation/workout_screen.dart';
@@ -41,6 +42,7 @@ abstract final class AppRoutes {
   static String card(String cardId) => '/card/$cardId';
   static String review(String cardId) => '/review/$cardId';
   static String workout(String templateId) => '/workout/$templateId';
+  static const workoutHistory = '/workouts';
 }
 
 /// The app's router.
@@ -120,6 +122,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/review/:cardId',
         builder: (context, state) =>
             ReviewScreen(cardId: state.pathParameters['cardId']!),
+      ),
+      GoRoute(
+        path: AppRoutes.workoutHistory,
+        builder: (context, state) => const WorkoutHistoryScreen(),
       ),
       GoRoute(
         path: '/workout/:templateId',

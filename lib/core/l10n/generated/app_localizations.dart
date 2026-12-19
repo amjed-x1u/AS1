@@ -2368,6 +2368,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{days, plural, =0{Done today} =1{Done yesterday} other{Last done {days} days ago}}'**
   String planLastDone(int days);
+
+  /// No description provided for @pastWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Past workouts'**
+  String get pastWorkouts;
+
+  /// No description provided for @pastWorkoutsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No workouts yet. Finished workouts, your effort and notes will show here.'**
+  String get pastWorkoutsEmpty;
+
+  /// No description provided for @workoutSetsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {planned} sets'**
+  String workoutSetsDone(int done, int planned);
 }
 
 class _AppLocalizationsDelegate

@@ -47,6 +47,9 @@ abstract interface class WorkoutRepository {
   });
 
   Stream<List<WorkoutSession>> watchBetween(DateTime from, DateTime to);
+
+  /// The latest [limit] workouts, newest first.
+  Stream<List<WorkoutSession>> watchRecent({int limit});
 }
 
 class DriftWorkoutRepository implements WorkoutRepository {
@@ -89,6 +92,14 @@ class DriftWorkoutRepository implements WorkoutRepository {
                   w.startedAt.isSmallerThanValue(to),
             )
             ..orderBy([(w) => OrderingTerm.desc(w.startedAt)]))
+          .watch()
+          .map((rows) => rows.map(_toSession).toList());
+
+  @override
+  Stream<List<WorkoutSession>> watchRecent({int limit = 100}) =>
+      (_db.select(_db.workoutSessions)
+            ..orderBy([(w) => OrderingTerm.desc(w.startedAt)])
+            ..limit(limit))
           .watch()
           .map((rows) => rows.map(_toSession).toList());
 
