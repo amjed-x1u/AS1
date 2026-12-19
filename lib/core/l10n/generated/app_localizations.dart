@@ -2038,6 +2038,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Habit'**
   String get activityHabit;
+
+  /// No description provided for @settingsBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get settingsBackup;
+
+  /// No description provided for @backupCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy backup'**
+  String get backupCopy;
+
+  /// No description provided for @backupCopyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Copies all your data as text. Paste it somewhere safe, like a note to yourself.'**
+  String get backupCopyHint;
+
+  /// No description provided for @backupCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup copied. It includes your notes, so keep it private.'**
+  String get backupCopied;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from backup'**
+  String get backupRestore;
+
+  /// No description provided for @backupRestoreHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces the data on this device with a backup.'**
+  String get backupRestoreHint;
+
+  /// No description provided for @backupPasteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste your backup here'**
+  String get backupPasteLabel;
+
+  /// No description provided for @backupRestoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the backup text you copied earlier. Everything on this device will be replaced by it.'**
+  String get backupRestoreBody;
+
+  /// No description provided for @backupRestoreButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get backupRestoreButton;
+
+  /// No description provided for @backupConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace all data?'**
+  String get backupConfirmTitle;
+
+  /// No description provided for @backupConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current data on this device will be deleted and replaced by the backup. This cannot be undone.'**
+  String get backupConfirmBody;
+
+  /// No description provided for @backupReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get backupReplace;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored.'**
+  String get backupRestored;
+
+  /// No description provided for @backupErrorNotBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'This text is not a Student System backup, or part of it is missing.'**
+  String get backupErrorNotBackup;
+
+  /// No description provided for @backupErrorTooNew.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup is from a newer version of the app. Update the app first.'**
+  String get backupErrorTooNew;
+
+  /// No description provided for @backupCopyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Copying did not work here. Try again, or use another browser.'**
+  String get backupCopyFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -174,35 +174,40 @@ class AchievementListener extends ConsumerWidget {
           if (a.unlocked) a.achievement,
       };
       final l10n = AppLocalizations.of(context);
-      for (final a in next) {
-        if (a.unlocked && !before.contains(a.achievement)) {
-          final height = MediaQuery.sizeOf(context).height;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              // Shown near the top, so it never covers the main button at
-              // the bottom of a screen.
-              behavior: SnackBarBehavior.floating,
-              dismissDirection: DismissDirection.up,
-              margin: EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                0,
-                AppSpacing.md,
-                (height - 160).clamp(AppSpacing.md, double.infinity),
-              ),
-              content: Row(
-                children: [
-                  const Icon(Icons.emoji_events, color: AppColors.discipline),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Text(
-                      l10n.achievementUnlocked(a.achievement.title(l10n)),
-                    ),
-                  ),
-                ],
-              ),
+      final unlocked = [
+        for (final a in next)
+          if (a.unlocked && !before.contains(a.achievement)) a,
+      ];
+      // Normal use unlocks one or two at a time. Many at once means a backup
+      // was restored, and a pile of messages would only be noise.
+      if (unlocked.length > 3) return;
+      for (final a in unlocked) {
+        final height = MediaQuery.sizeOf(context).height;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            // Shown near the top, so it never covers the main button at
+            // the bottom of a screen.
+            behavior: SnackBarBehavior.floating,
+            dismissDirection: DismissDirection.up,
+            margin: EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              0,
+              AppSpacing.md,
+              (height - 160).clamp(AppSpacing.md, double.infinity),
             ),
-          );
-        }
+            content: Row(
+              children: [
+                const Icon(Icons.emoji_events, color: AppColors.discipline),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Text(
+                    l10n.achievementUnlocked(a.achievement.title(l10n)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
       }
     });
     return child;

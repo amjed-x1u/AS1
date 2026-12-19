@@ -300,3 +300,19 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   kept when the limit is reached, delete keeps XP, and add, tick, rename and
   delete on screen. In Chrome (Arabic), a v6 database upgraded and adding
   and ticking a habit work from right to left.
+
+## Backup and restore (after M9)
+
+- **Built:** Settings has a Backup section. "Copy backup" copies all your
+  data as one text (JSON) to the clipboard, to paste somewhere safe.
+  "Restore from backup" takes that text and, after a warning, replaces the
+  data on this device with it. Every table is included automatically, so
+  new features are backed up without extra code. Only known tables and
+  columns are read back, a damaged text changes nothing, and a backup from
+  a newer app version is refused. Restoring does not show a pile of
+  achievement messages.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (100 tests
+  pass): a backup moves every kind of data to an empty database, the same
+  activity still cannot pay XP twice afterwards, bad or too-new text
+  changes nothing, and copy then restore from Settings on screen. In Chrome
+  (Arabic): copy, paste, warning and restore all work.

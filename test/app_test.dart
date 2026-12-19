@@ -118,6 +118,8 @@ void main() {
     await tester.tap(find.byTooltip('Settings'));
     await settle(tester);
     await tapText(tester, 'العربية');
+    // Settings is longer than the test screen; scroll back to the top.
+    await tester.scrollUntilVisible(find.text('لغة الجهاز'), -200);
     await tapText(tester, 'لغة الجهاز');
 
     expect(appBarTitle('Settings'), findsOneWidget);
@@ -133,6 +135,10 @@ void main() {
 
     expect(find.text('Sara'), findsOneWidget);
     expect(find.text('18 to 24 · Beginner'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.textContaining('Nothing is sent'),
+      200,
+    );
     expect(
       find.text(
         'Your data is stored only on this device. Nothing is sent to a server.',
@@ -150,6 +156,7 @@ void main() {
     await settle(tester);
 
     // Cancel keeps everything.
+    await tester.scrollUntilVisible(find.text('Reset all data'), 200);
     await tapText(tester, 'Reset all data');
     await tapText(tester, 'Cancel');
     expect(appBarTitle('Settings'), findsOneWidget);
