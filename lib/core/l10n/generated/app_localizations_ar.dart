@@ -1278,4 +1278,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get breakMoves => 'جرّب حركات استراحة المذاكرة (5 دقائق)';
+
+  @override
+  String get searchCards => 'ابحث في البطاقات';
+
+  @override
+  String get noCardsFound => 'لا توجد بطاقات تطابق بحثك.';
+
+  @override
+  String get clearSearch => 'مسح البحث';
 }

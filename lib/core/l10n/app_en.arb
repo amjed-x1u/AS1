@@ -753,5 +753,8 @@
       }
     }
   },
-  "breakMoves": "Do the 5-minute study break moves"
+  "breakMoves": "Do the 5-minute study break moves",
+  "searchCards": "Search cards",
+  "noCardsFound": "No cards match your search.",
+  "clearSearch": "Clear search"
 }
