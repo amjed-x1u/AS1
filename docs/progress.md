@@ -316,3 +316,17 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   activity still cannot pay XP twice afterwards, bad or too-new text
   changes nothing, and copy then restore from Settings on screen. In Chrome
   (Arabic): copy, paste, warning and restore all work.
+
+## Weekly goals (after M9)
+
+- **Built:** Progress has "Weekly goals" for the last 7 days: focus
+  minutes (default 150), workouts (default 3, or none when fitness is not
+  one of your goals) and active days (default 5). Each has a bar and a tick
+  when met, plus "N of M met". "Edit goals" picks new targets from a few
+  choices. Goals give no XP. They are stored as settings, so no new table
+  and backups include them. Only workouts that earned XP count.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (102 tests
+  pass): goals met and bar sizes, sessions older than 7 days left out, and
+  editing goals on screen. In Chrome (Arabic) the card reads "0 من 150"
+  (Arabic "of" instead of "/", so the numbers keep their order right to
+  left).

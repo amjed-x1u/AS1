@@ -688,5 +688,35 @@
   "backupRestored": "Backup restored.",
   "backupErrorNotBackup": "This text is not a Student System backup, or part of it is missing.",
   "backupErrorTooNew": "This backup is from a newer version of the app. Update the app first.",
-  "backupCopyFailed": "Copying did not work here. Try again, or use another browser."
+  "backupCopyFailed": "Copying did not work here. Try again, or use another browser.",
+  "goalsTitle": "Weekly goals",
+  "goalsWindow": "Last 7 days",
+  "goalsMet": "{met} of {total} met",
+  "@goalsMet": {
+    "placeholders": {
+      "met": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "goalsEdit": "Edit goals",
+  "goalFocus": "Focus minutes",
+  "goalWorkouts": "Workouts",
+  "goalActiveDays": "Active days",
+  "goalValue": "{done} / {goal}",
+  "@goalValue": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "goalNone": "No goal",
+  "goalsNote": "Goals help you plan. They give no XP, and missing one costs nothing."
 }

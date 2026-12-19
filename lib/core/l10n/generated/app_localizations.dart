@@ -2134,6 +2134,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copying did not work here. Try again, or use another browser.'**
   String get backupCopyFailed;
+
+  /// No description provided for @goalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly goals'**
+  String get goalsTitle;
+
+  /// No description provided for @goalsWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get goalsWindow;
+
+  /// No description provided for @goalsMet.
+  ///
+  /// In en, this message translates to:
+  /// **'{met} of {total} met'**
+  String goalsMet(int met, int total);
+
+  /// No description provided for @goalsEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goals'**
+  String get goalsEdit;
+
+  /// No description provided for @goalFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus minutes'**
+  String get goalFocus;
+
+  /// No description provided for @goalWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts'**
+  String get goalWorkouts;
+
+  /// No description provided for @goalActiveDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Active days'**
+  String get goalActiveDays;
+
+  /// No description provided for @goalValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {goal}'**
+  String goalValue(int done, int goal);
+
+  /// No description provided for @goalNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No goal'**
+  String get goalNone;
+
+  /// No description provided for @goalsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals help you plan. They give no XP, and missing one costs nothing.'**
+  String get goalsNote;
 }
 
 class _AppLocalizationsDelegate

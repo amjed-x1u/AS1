@@ -5,6 +5,7 @@ import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/tab_page.dart';
+import '../../goals/presentation/goal_widgets.dart';
 import '../../checkin/presentation/check_in_widgets.dart';
 import '../../achievements/presentation/achievement_widgets.dart';
 import '../../progression/application/progression_service.dart';
@@ -52,6 +53,8 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
           LevelCard(level: summary.level),
           const SizedBox(height: AppSpacing.sm),
           Text(l10n.activeDays(summary.activeDays), style: text.bodyMedium),
+          const SizedBox(height: AppSpacing.lg),
+          const WeeklyGoalsCard(),
           const SizedBox(height: AppSpacing.lg),
           Row(
             children: [
