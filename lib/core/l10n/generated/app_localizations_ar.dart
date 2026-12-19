@@ -442,4 +442,172 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backToStudy => 'العودة إلى الدراسة';
+
+  @override
+  String get learnIntro =>
+      'أفكار قصيرة من العلم، كل منها مرتبط بشيء يمكنك فعله اليوم.';
+
+  @override
+  String reviewsDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بطاقة للمراجعة',
+      few: '$count بطاقات للمراجعة',
+      two: 'بطاقتان للمراجعة',
+      one: 'بطاقة واحدة للمراجعة',
+      zero: 'لا بطاقات للمراجعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewsDueBody => 'استرجاع سريع الآن يساعدك على تثبيت ما تعلّمته.';
+
+  @override
+  String get startReview => 'راجِع';
+
+  @override
+  String get cardStatusNew => 'جديدة';
+
+  @override
+  String get cardStatusDue => 'حان وقت المراجعة';
+
+  @override
+  String get cardStatusReviewing => 'مكتملة';
+
+  @override
+  String get cardStatusMastered => 'متقَنة';
+
+  @override
+  String cardMinutes(int minutes) {
+    return 'قراءة $minutes دقائق';
+  }
+
+  @override
+  String get evidenceEstablished => 'مُثبتة علميًا';
+
+  @override
+  String get evidenceEmerging => 'أدلة ناشئة';
+
+  @override
+  String get evidenceHypothesis => 'فرضية';
+
+  @override
+  String get stepRead => 'اقرأ';
+
+  @override
+  String get stepCheck => 'تحقّق';
+
+  @override
+  String get stepAct => 'طبّق';
+
+  @override
+  String get stepReflect => 'تأمّل';
+
+  @override
+  String get checkUnderstanding => 'قرأتها، اختبر فهمي';
+
+  @override
+  String get answerCorrect => 'إجابة صحيحة.';
+
+  @override
+  String get answerWrong => 'ليس تمامًا.';
+
+  @override
+  String get continueToAction => 'تابع إلى التطبيق';
+
+  @override
+  String get actionTitle => 'طبّق الفكرة';
+
+  @override
+  String actionMinutes(int minutes) {
+    return 'حوالي $minutes دقيقة';
+  }
+
+  @override
+  String get gentleNote => 'هذه نسخة أخف، بناءً على إجاباتك في فحص السلامة.';
+
+  @override
+  String get actionDone => 'أنجزتها';
+
+  @override
+  String get actionLater => 'سأفعلها لاحقًا';
+
+  @override
+  String get reflectHint =>
+      'اكتب بضع جمل. 10 أحرف على الأقل تمنحك نقاط التأمّل.';
+
+  @override
+  String get finishCard => 'أنهِ البطاقة';
+
+  @override
+  String get cardDoneTitle => 'اكتملت البطاقة';
+
+  @override
+  String xpActionLine(int xp) {
+    return 'التطبيق: +$xp XP';
+  }
+
+  @override
+  String xpReflectionLine(int xp) {
+    return 'التأمّل: +$xp XP';
+  }
+
+  @override
+  String get xpNoReflection =>
+      'اكتب 10 أحرف على الأقل في المرة القادمة لتحصل على نقاط التأمّل.';
+
+  @override
+  String nextReviewOn(String date) {
+    return 'المراجعة القادمة: $date';
+  }
+
+  @override
+  String get backToLearn => 'العودة إلى التعلّم';
+
+  @override
+  String get sourcesTitle => 'المصادر';
+
+  @override
+  String get yourReflection => 'تأمّلك';
+
+  @override
+  String get reviewTitle => 'مراجعة';
+
+  @override
+  String get reviewIntro => 'أجب من ذاكرتك. سترى النتائج في النهاية.';
+
+  @override
+  String get checkAnswers => 'تحقّق من الإجابات';
+
+  @override
+  String get reviewPassed =>
+      'كل الإجابات صحيحة. المراجعة القادمة بعد فترة أطول.';
+
+  @override
+  String get reviewFailed =>
+      'بعض الإجابات خاطئة. ستعود هذه البطاقة أسرع، وهكذا تقوى الذاكرة.';
+
+  @override
+  String get reviewMastered => 'أتقنتها! نجحت في المراجعات الخمس كلها.';
+
+  @override
+  String xpReviewLine(int xp) {
+    return 'المراجعة: +$xp XP';
+  }
+
+  @override
+  String reviewSteps(int step) {
+    return 'المراجعات الناجحة: $step من 5';
+  }
+
+  @override
+  String get cardNotFound => 'لم يتم العثور على هذه البطاقة.';
+
+  @override
+  String get openLearn => 'افتح التعلّم';
+
+  @override
+  String get done => 'تم';
 }

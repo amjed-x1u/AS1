@@ -220,5 +220,107 @@
   "xpTooShort": "Sessions shorter than 10 minutes are saved but do not earn XP.",
   "xpDailyLimit": "You reached today's limit of 4 rewarded focus sessions. Rest is part of learning too.",
   "xpNoSelfTest": "Write at least 10 characters next time to earn self-test XP.",
-  "backToStudy": "Back to Study"
+  "backToStudy": "Back to Study",
+  "learnIntro": "Short ideas from science, each linked to something you can do today.",
+  "reviewsDue": "{count, plural, =1{1 card to review} other{{count} cards to review}}",
+  "@reviewsDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewsDueBody": "A quick recall now helps you keep what you learned.",
+  "startReview": "Review",
+  "cardStatusNew": "New",
+  "cardStatusDue": "Review due",
+  "cardStatusReviewing": "Done",
+  "cardStatusMastered": "Mastered",
+  "cardMinutes": "{minutes} min read",
+  "@cardMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "evidenceEstablished": "Well established",
+  "evidenceEmerging": "Emerging evidence",
+  "evidenceHypothesis": "Hypothesis",
+  "stepRead": "Read",
+  "stepCheck": "Check",
+  "stepAct": "Act",
+  "stepReflect": "Reflect",
+  "checkUnderstanding": "I read it, check my understanding",
+  "answerCorrect": "Correct.",
+  "answerWrong": "Not quite.",
+  "continueToAction": "Continue to the action",
+  "actionTitle": "Put it into action",
+  "actionMinutes": "About {minutes} minutes",
+  "@actionMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "gentleNote": "This is the gentler version, based on your safety check.",
+  "actionDone": "I did it",
+  "actionLater": "I'll do it later",
+  "reflectHint": "Write a few sentences. At least 10 characters earn reflection XP.",
+  "finishCard": "Finish card",
+  "cardDoneTitle": "Card complete",
+  "xpActionLine": "Action: +{xp} XP",
+  "@xpActionLine": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "xpReflectionLine": "Reflection: +{xp} XP",
+  "@xpReflectionLine": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "xpNoReflection": "Write at least 10 characters next time to earn reflection XP.",
+  "nextReviewOn": "Next review: {date}",
+  "@nextReviewOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backToLearn": "Back to Learn",
+  "sourcesTitle": "Sources",
+  "yourReflection": "Your reflection",
+  "reviewTitle": "Review",
+  "reviewIntro": "Answer from memory. You will see the results at the end.",
+  "checkAnswers": "Check answers",
+  "reviewPassed": "All correct. The next review comes after a longer gap.",
+  "reviewFailed": "Some answers were wrong. This card will come back sooner, which is how memory gets stronger.",
+  "reviewMastered": "Mastered. You passed all five reviews.",
+  "xpReviewLine": "Review: +{xp} XP",
+  "@xpReviewLine": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewSteps": "Reviews passed: {step} of 5",
+  "@reviewSteps": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "cardNotFound": "This card was not found.",
+  "openLearn": "Open Learn",
+  "done": "Done"
 }

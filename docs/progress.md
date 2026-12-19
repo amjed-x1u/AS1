@@ -8,9 +8,9 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
 | M1 App skeleton | Done (2026-12-18) |
 | M2 Onboarding and local storage | Done (2026-12-19) |
 | M3 XP and levels engine | Done (2026-12-19) |
-| M4 Study and focus timer | Done (2026-12-19), in review |
-| M5 Knowledge-to-Action | Next |
-| M6 Workouts | Not started |
+| M4 Study and focus timer | Done (2026-12-19) |
+| M5 Knowledge-to-Action | Done (2026-12-19) |
+| M6 Workouts | Next |
 | M7 Quests and dashboard | Not started |
 | M8 Progress and settings | Not started |
 | M9 Polish and user test | Not started |
@@ -115,3 +115,36 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
 - **Known limitations:** the timer only runs while the app is open (no
   background timer or notification yet); subjects cannot be deleted yet.
 - **Next:** M5, Knowledge Cards and the Knowledge-to-Action flow.
+
+## M5 Knowledge Cards and the Knowledge-to-Action loop
+
+- **Objective:** the core idea of the app. Learn one idea, check you
+  understood it, do something with it, reflect, and review it later so it
+  stays.
+- **Built:**
+    - 6 Knowledge Cards in English and Arabic (`assets/content/knowledge_cards.json`):
+      muscles and recovery, retrieval practice, spacing, sleep and memory,
+      heart during exercise, attention and phones. Each has an evidence label,
+      3 questions with explanations, one action, a reflection question and
+      sources (DOI or official links).
+    - Learn tab: card library with status (New, Done, Review due, Mastered),
+      evidence label, reading time and attribute.
+    - Card screen with 4 steps: Read, Check (feedback after each answer, no
+      XP), Act (40 XP once per card; the gentler version and a safety note for
+      users whose safety check asked for caution), Reflect (10 XP for at
+      least 10 characters).
+    - Spaced reviews: 1, 3, 7, 14 and 30 days. A review asks the questions
+      again from memory and marks them at the end. All correct: longer gap and
+      5 XP. Any mistake: back one step, so it returns sooner. After 5 passed
+      reviews the card is mastered.
+    - Today shows "N cards to review" when reviews are due.
+    - Table `card_progress` (schema version 4, with migration).
+- **Tested:** `flutter analyze` (no issues), `flutter test` (57 tests pass):
+  content complete in both languages, workout cards have safety notes, review
+  schedule, step order, XP for action and reflection, no double pay, reviews
+  passing and failing, and the whole flow on screen including a review the
+  next day from Today. Web build clicked through in Chrome in English and
+  Arabic.
+- **Known limitations:** 6 cards only; the user confirms the action
+  themselves ("I did it"); a card cannot be restarted.
+- **Next:** M6, workouts.

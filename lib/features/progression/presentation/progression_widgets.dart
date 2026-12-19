@@ -29,8 +29,13 @@ class LevelCard extends StatelessWidget {
                   color: AppColors.study,
                 ),
                 const SizedBox(width: AppSpacing.sm),
-                Text(l10n.levelLabel(level.level), style: text.titleLarge),
-                const Spacer(),
+                Expanded(
+                  child: Text(
+                    l10n.levelLabel(level.level),
+                    style: text.titleLarge,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.sm),
                 Text(l10n.totalXp(level.totalXp), style: text.bodyMedium),
               ],
             ),

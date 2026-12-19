@@ -441,4 +441,172 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backToStudy => 'Back to Study';
+
+  @override
+  String get learnIntro =>
+      'Short ideas from science, each linked to something you can do today.';
+
+  @override
+  String reviewsDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cards to review',
+      one: '1 card to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewsDueBody =>
+      'A quick recall now helps you keep what you learned.';
+
+  @override
+  String get startReview => 'Review';
+
+  @override
+  String get cardStatusNew => 'New';
+
+  @override
+  String get cardStatusDue => 'Review due';
+
+  @override
+  String get cardStatusReviewing => 'Done';
+
+  @override
+  String get cardStatusMastered => 'Mastered';
+
+  @override
+  String cardMinutes(int minutes) {
+    return '$minutes min read';
+  }
+
+  @override
+  String get evidenceEstablished => 'Well established';
+
+  @override
+  String get evidenceEmerging => 'Emerging evidence';
+
+  @override
+  String get evidenceHypothesis => 'Hypothesis';
+
+  @override
+  String get stepRead => 'Read';
+
+  @override
+  String get stepCheck => 'Check';
+
+  @override
+  String get stepAct => 'Act';
+
+  @override
+  String get stepReflect => 'Reflect';
+
+  @override
+  String get checkUnderstanding => 'I read it, check my understanding';
+
+  @override
+  String get answerCorrect => 'Correct.';
+
+  @override
+  String get answerWrong => 'Not quite.';
+
+  @override
+  String get continueToAction => 'Continue to the action';
+
+  @override
+  String get actionTitle => 'Put it into action';
+
+  @override
+  String actionMinutes(int minutes) {
+    return 'About $minutes minutes';
+  }
+
+  @override
+  String get gentleNote =>
+      'This is the gentler version, based on your safety check.';
+
+  @override
+  String get actionDone => 'I did it';
+
+  @override
+  String get actionLater => 'I\'ll do it later';
+
+  @override
+  String get reflectHint =>
+      'Write a few sentences. At least 10 characters earn reflection XP.';
+
+  @override
+  String get finishCard => 'Finish card';
+
+  @override
+  String get cardDoneTitle => 'Card complete';
+
+  @override
+  String xpActionLine(int xp) {
+    return 'Action: +$xp XP';
+  }
+
+  @override
+  String xpReflectionLine(int xp) {
+    return 'Reflection: +$xp XP';
+  }
+
+  @override
+  String get xpNoReflection =>
+      'Write at least 10 characters next time to earn reflection XP.';
+
+  @override
+  String nextReviewOn(String date) {
+    return 'Next review: $date';
+  }
+
+  @override
+  String get backToLearn => 'Back to Learn';
+
+  @override
+  String get sourcesTitle => 'Sources';
+
+  @override
+  String get yourReflection => 'Your reflection';
+
+  @override
+  String get reviewTitle => 'Review';
+
+  @override
+  String get reviewIntro =>
+      'Answer from memory. You will see the results at the end.';
+
+  @override
+  String get checkAnswers => 'Check answers';
+
+  @override
+  String get reviewPassed =>
+      'All correct. The next review comes after a longer gap.';
+
+  @override
+  String get reviewFailed =>
+      'Some answers were wrong. This card will come back sooner, which is how memory gets stronger.';
+
+  @override
+  String get reviewMastered => 'Mastered. You passed all five reviews.';
+
+  @override
+  String xpReviewLine(int xp) {
+    return 'Review: +$xp XP';
+  }
+
+  @override
+  String reviewSteps(int step) {
+    return 'Reviews passed: $step of 5';
+  }
+
+  @override
+  String get cardNotFound => 'This card was not found.';
+
+  @override
+  String get openLearn => 'Open Learn';
+
+  @override
+  String get done => 'Done';
 }

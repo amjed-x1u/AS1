@@ -1,0 +1,739 @@
+{
+ "version": 1,
+ "cards": [
+  {
+   "id": "muscles",
+   "topic": "body",
+   "attribute": "strength",
+   "evidence": "established",
+   "minutes": 3,
+   "icon": "fitness_center",
+   "title": {
+    "en": "How muscles get stronger",
+    "ar": "كيف تصبح العضلات أقوى"
+   },
+   "summary": {
+    "en": "Training is the signal. Recovery is when the change happens.",
+    "ar": "التمرين هو الإشارة، والتعافي هو وقت حدوث التغيير."
+   },
+   "body": {
+    "en": "When you challenge a muscle a little more than it is used to, you send it a signal to adapt. The repair and rebuilding happen afterwards, during recovery, which is why rest days matter.\n\nIn the first weeks of training, much of the strength you gain comes from your nervous system learning to use the muscle better: it recruits more muscle fibres and coordinates them. Visible muscle growth usually takes longer.\n\nTo keep improving, increase the challenge slowly over time, for example a few more repetitions or a slightly harder variation. This is called progressive overload.",
+    "ar": "عندما تُجهد العضلة أكثر قليلًا مما اعتادت عليه، فإنك ترسل إليها إشارة كي تتكيّف. أما الإصلاح وإعادة البناء فيحدثان بعد ذلك أثناء التعافي، ولهذا تُعدّ أيام الراحة مهمة.\n\nفي الأسابيع الأولى من التدريب، يأتي جزء كبير من القوة المكتسبة من تعلّم الجهاز العصبي استخدام العضلة بشكل أفضل: فهو يُشغّل عددًا أكبر من الألياف العضلية وينسّق عملها. أما نمو العضلة الظاهر فيحتاج عادةً إلى وقت أطول.\n\nلكي تستمر في التحسّن، زِد الصعوبة تدريجيًا مع الوقت، مثل إضافة بضع تكرارات أو اختيار تمرين أصعب قليلًا. ويُسمّى هذا الحِمل التدريجي."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "When does a muscle actually rebuild and adapt?",
+      "ar": "متى تُعاد بناء العضلة وتتكيّف فعليًا؟"
+     },
+     "options": [
+      {
+       "en": "During the workout itself",
+       "ar": "أثناء التمرين نفسه"
+      },
+      {
+       "en": "During recovery after the workout",
+       "ar": "أثناء التعافي بعد التمرين"
+      },
+      {
+       "en": "Only when you stretch",
+       "ar": "فقط عندما تقوم بالإطالة"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "The workout is the signal; repair and adaptation happen during recovery, which includes sleep and rest days.",
+      "ar": "التمرين هو الإشارة، أما الإصلاح والتكيّف فيحدثان أثناء التعافي، ويشمل ذلك النوم وأيام الراحة."
+     }
+    },
+    {
+     "prompt": {
+      "en": "Why do beginners often get stronger before their muscles look bigger?",
+      "ar": "لماذا يزداد المبتدئون قوةً غالبًا قبل أن تبدو عضلاتهم أكبر؟"
+     },
+     "options": [
+      {
+       "en": "Their bones get heavier",
+       "ar": "لأن عظامهم تصبح أثقل"
+      },
+      {
+       "en": "Their nervous system learns to use the muscle better",
+       "ar": "لأن جهازهم العصبي يتعلّم استخدام العضلة بشكل أفضل"
+      },
+      {
+       "en": "Muscles grow overnight",
+       "ar": "لأن العضلات تنمو في ليلة واحدة"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "Early strength gains come largely from better recruitment and coordination of muscle fibres.",
+      "ar": "تأتي زيادة القوة المبكرة إلى حدّ كبير من تحسّن تشغيل الألياف العضلية وتنسيقها."
+     }
+    },
+    {
+     "prompt": {
+      "en": "What does progressive overload mean?",
+      "ar": "ماذا يعني الحِمل التدريجي؟"
+     },
+     "options": [
+      {
+       "en": "Training until exhaustion every day",
+       "ar": "التدرّب حتى الإنهاك كل يوم"
+      },
+      {
+       "en": "Lifting the heaviest weight possible from day one",
+       "ar": "رفع أثقل وزن ممكن منذ اليوم الأول"
+      },
+      {
+       "en": "Slowly increasing the challenge over time",
+       "ar": "زيادة الصعوبة ببطء مع مرور الوقت"
+      }
+     ],
+     "answer": 2,
+     "explanation": {
+      "en": "Small, gradual increases keep the signal to adapt going while keeping injury risk low.",
+      "ar": "الزيادات الصغيرة والتدريجية تُبقي إشارة التكيّف مستمرة مع خفض خطر الإصابة."
+     }
+    }
+   ],
+   "action": {
+    "kind": "workout",
+    "minutes": 10,
+    "instructions": {
+     "en": "Beginner circuit, 2 rounds, rest 60 seconds between exercises:\n- 10 bodyweight squats\n- 8 incline push-ups (hands on a table or wall)\n- 12 glute bridges\nMove slowly and with control.",
+     "ar": "دائرة للمبتدئين، جولتان، مع راحة 60 ثانية بين التمارين:\n- 10 قرفصاء بوزن الجسم\n- 8 تمارين ضغط مائلة (اليدان على طاولة أو حائط)\n- 12 جسر أرداف\nتحرّك ببطء وتحكّم."
+    },
+    "gentle": {
+     "en": "Gentle version: 5 slow sit-to-stands from a chair, then a relaxed 5-minute walk.",
+     "ar": "نسخة خفيفة: 5 مرات من الجلوس إلى الوقوف ببطء من كرسي، ثم مشي هادئ لمدة 5 دقائق."
+    },
+    "safety": {
+     "en": "Stop if you feel sharp pain, dizziness or chest pain.",
+     "ar": "توقّف إذا شعرت بألم حاد أو دوخة أو ألم في الصدر."
+    }
+   },
+   "reflection": {
+    "en": "Which exercise felt hardest, and how hard was the workout from 1 to 10?",
+    "ar": "أي تمرين شعرت أنه الأصعب؟ وما مدى صعوبة التمرين من 1 إلى 10؟"
+   },
+   "sources": [
+    {
+     "title": "ACSM position stand: progression models in resistance training (2009)",
+     "url": "https://doi.org/10.1249/MSS.0b013e3181915670"
+    },
+    {
+     "title": "WHO guidelines on physical activity (2020)",
+     "url": "https://www.who.int/publications/i/item/9789240015128"
+    }
+   ]
+  },
+  {
+   "id": "retrieval",
+   "topic": "learning",
+   "attribute": "intelligence",
+   "evidence": "established",
+   "minutes": 3,
+   "icon": "psychology",
+   "title": {
+    "en": "Why testing yourself beats rereading",
+    "ar": "لماذا يتفوّق اختبار نفسك على إعادة القراءة"
+   },
+   "summary": {
+    "en": "Pulling information out of memory makes it easier to find next time.",
+    "ar": "استخراج المعلومة من الذاكرة يجعل العثور عليها أسهل في المرة القادمة."
+   },
+   "body": {
+    "en": "Rereading feels productive because the text becomes familiar. But familiarity is not the same as being able to remember it without help.\n\nWhen you try to recall something from memory, for example by answering questions or writing what you know without notes, you strengthen the path to that memory. In a well-known experiment, students who read a text once and then practised recalling it remembered more a week later than students who reread it several times.\n\nThis is called retrieval practice. It is one of the best-supported study techniques in learning research.",
+    "ar": "تبدو إعادة القراءة مفيدة لأن النص يصبح مألوفًا، لكن الألفة لا تعني القدرة على تذكّره دون مساعدة.\n\nعندما تحاول استرجاع شيء من ذاكرتك، مثل الإجابة عن أسئلة أو كتابة ما تعرفه دون ملاحظات، فإنك تقوّي الطريق إلى تلك الذكرى. وفي تجربة معروفة، تذكّر الطلاب الذين قرأوا النص مرة واحدة ثم تدرّبوا على استرجاعه أكثر بعد أسبوع من الطلاب الذين أعادوا قراءته عدة مرات.\n\nيُسمّى هذا ممارسة الاسترجاع، وهو من أكثر أساليب الدراسة دعمًا في أبحاث التعلّم."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "In research, which method helped students remember more a week later?",
+      "ar": "في الأبحاث، أي طريقة ساعدت الطلاب على التذكّر أكثر بعد أسبوع؟"
+     },
+     "options": [
+      {
+       "en": "Rereading the text several times",
+       "ar": "إعادة قراءة النص عدة مرات"
+      },
+      {
+       "en": "Highlighting the important lines",
+       "ar": "تظليل الأسطر المهمة"
+      },
+      {
+       "en": "Reading once, then recalling from memory",
+       "ar": "القراءة مرة واحدة ثم الاسترجاع من الذاكرة"
+      }
+     ],
+     "answer": 2,
+     "explanation": {
+      "en": "Practising recall beat repeated rereading on a test one week later.",
+      "ar": "تفوّقت ممارسة الاسترجاع على إعادة القراءة المتكررة في اختبار بعد أسبوع."
+     }
+    },
+    {
+     "prompt": {
+      "en": "Why can rereading feel effective even when it isn't?",
+      "ar": "لماذا قد تبدو إعادة القراءة فعّالة رغم أنها ليست كذلك؟"
+     },
+     "options": [
+      {
+       "en": "Familiar text feels easy, and that feels like knowing it",
+       "ar": "النص المألوف يبدو سهلًا، فنظن أننا نعرفه"
+      },
+      {
+       "en": "Rereading damages memory",
+       "ar": "إعادة القراءة تضرّ بالذاكرة"
+      },
+      {
+       "en": "It is always too slow",
+       "ar": "لأنها بطيئة دائمًا"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "Easy, familiar reading creates an illusion of knowing. Testing yourself shows what you really remember.",
+      "ar": "القراءة السهلة المألوفة تخلق وهم المعرفة، أما اختبار نفسك فيكشف ما تتذكّره فعلًا."
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which of these is retrieval practice?",
+      "ar": "أيّ مما يلي يُعدّ ممارسة استرجاع؟"
+     },
+     "options": [
+      {
+       "en": "Copying your notes neatly",
+       "ar": "نسخ ملاحظاتك بخط مرتب"
+      },
+      {
+       "en": "Writing what you remember without looking",
+       "ar": "كتابة ما تتذكّره دون النظر"
+      },
+      {
+       "en": "Listening to the lecture again",
+       "ar": "الاستماع إلى المحاضرة مرة أخرى"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "Any effort to bring information back from memory counts, such as flashcards, practice questions or a blank-page summary.",
+      "ar": "أي جهد لاستعادة المعلومة من الذاكرة يُحتسب، مثل البطاقات التعليمية أو أسئلة التدريب أو تلخيص على صفحة فارغة."
+     }
+    }
+   ],
+   "action": {
+    "kind": "study",
+    "minutes": 25,
+    "instructions": {
+     "en": "Do a 25-minute focus session in the Study tab on a real subject. At the end, write everything you remember without looking at your notes. Then check your notes and see what you missed.",
+     "ar": "قم بجلسة تركيز لمدة 25 دقيقة في تبويب الدراسة على مادة حقيقية. وفي النهاية اكتب كل ما تتذكّره دون النظر إلى ملاحظاتك، ثم راجع ملاحظاتك لترى ما فاتك."
+    },
+    "gentle": null,
+    "safety": null
+   },
+   "reflection": {
+    "en": "What did you remember well, and what was hard to recall?",
+    "ar": "ما الذي تذكّرته جيدًا؟ وما الذي كان صعب الاسترجاع؟"
+   },
+   "sources": [
+    {
+     "title": "Roediger & Karpicke (2006), Test-enhanced learning",
+     "url": "https://doi.org/10.1111/j.1467-9280.2006.01693.x"
+    },
+    {
+     "title": "Dunlosky et al. (2013), Effective learning techniques",
+     "url": "https://doi.org/10.1177/1529100612453266"
+    }
+   ]
+  },
+  {
+   "id": "spacing",
+   "topic": "learning",
+   "attribute": "discipline",
+   "evidence": "established",
+   "minutes": 2,
+   "icon": "event_repeat",
+   "title": {
+    "en": "Spacing: why cramming fades",
+    "ar": "التباعد: لماذا يتلاشى الحفظ المكثّف"
+   },
+   "summary": {
+    "en": "The same study time, spread over days, lasts much longer.",
+    "ar": "وقت الدراسة نفسه، إذا وُزّع على أيام، يدوم أطول بكثير."
+   },
+   "body": {
+    "en": "Cramming everything into one long session the night before can help on the next day, but much of it fades quickly.\n\nWhen you spread the same total study time over several shorter sessions on different days, you forget a little between sessions. Bringing it back each time strengthens the memory. Many studies have found that spaced study leads to better long-term memory than massed study.\n\nThis is why Student System brings each Knowledge Card back after 1, 3, 7, 14 and 30 days.",
+    "ar": "حشر كل شيء في جلسة طويلة واحدة في الليلة السابقة قد يساعدك في اليوم التالي، لكن جزءًا كبيرًا منه يتلاشى بسرعة.\n\nعندما توزّع وقت الدراسة نفسه على عدة جلسات أقصر في أيام مختلفة، فإنك تنسى قليلًا بين الجلسات، واستعادة المعلومة في كل مرة تقوّي الذكرى. وقد وجدت دراسات كثيرة أن الدراسة المتباعدة تؤدي إلى ذاكرة طويلة المدى أفضل من الدراسة المكثّفة.\n\nولهذا يعيد نظام الطالب كل بطاقة معرفة بعد 1 و3 و7 و14 و30 يومًا."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "With the same total study time, which usually gives better long-term memory?",
+      "ar": "بالوقت الإجمالي نفسه للدراسة، أيهما يمنح عادةً ذاكرة أفضل على المدى الطويل؟"
+     },
+     "options": [
+      {
+       "en": "Several shorter sessions spread over days",
+       "ar": "عدة جلسات أقصر موزّعة على أيام"
+      },
+      {
+       "en": "One long session the night before",
+       "ar": "جلسة طويلة واحدة في الليلة السابقة"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "Spacing the sessions out helps memories last longer.",
+      "ar": "توزيع الجلسات يساعد الذكريات على البقاء مدة أطول."
+     }
+    },
+    {
+     "prompt": {
+      "en": "What usually happens to knowledge from cramming?",
+      "ar": "ما الذي يحدث عادةً للمعرفة المكتسبة بالحفظ المكثّف؟"
+     },
+     "options": [
+      {
+       "en": "It gives the best memory months later",
+       "ar": "تمنح أفضل ذاكرة بعد أشهر"
+      },
+      {
+       "en": "It can help the next day but fades quickly",
+       "ar": "قد تساعد في اليوم التالي لكنها تتلاشى بسرعة"
+      },
+      {
+       "en": "It has no effect at all",
+       "ar": "ليس لها أي أثر"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "Cramming can work for a test tomorrow, but much of it is forgotten soon after.",
+      "ar": "قد ينجح الحفظ المكثّف لاختبار الغد، لكن كثيرًا منه يُنسى بعد ذلك بقليل."
+     }
+    },
+    {
+     "prompt": {
+      "en": "Why does Student System bring cards back after 1, 3, 7, 14 and 30 days?",
+      "ar": "لماذا يعيد نظام الطالب البطاقات بعد 1 و3 و7 و14 و30 يومًا؟"
+     },
+     "options": [
+      {
+       "en": "To make you spend more time in the app",
+       "ar": "لكي تقضي وقتًا أطول في التطبيق"
+      },
+      {
+       "en": "To use spaced repetition, so memories last",
+       "ar": "لاستخدام التكرار المتباعد كي تدوم الذكريات"
+      },
+      {
+       "en": "The days are chosen at random",
+       "ar": "الأيام مختارة عشوائيًا"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "Growing gaps between reviews are a simple form of spaced repetition.",
+      "ar": "الفجوات المتزايدة بين المراجعات شكل بسيط من التكرار المتباعد."
+     }
+    }
+   ],
+   "action": {
+    "kind": "study",
+    "minutes": 10,
+    "instructions": {
+     "en": "Pick one real subject. Plan 3 short review sessions in your calendar: tomorrow, in 3 days, and in one week. Write down what you will review in each.",
+     "ar": "اختر مادة حقيقية واحدة، وخطّط لثلاث جلسات مراجعة قصيرة في تقويمك: غدًا، وبعد 3 أيام، وبعد أسبوع. واكتب ما ستراجعه في كل جلسة."
+    },
+    "gentle": null,
+    "safety": null
+   },
+   "reflection": {
+    "en": "When are your 3 review sessions, and what will you review?",
+    "ar": "متى ستكون جلسات المراجعة الثلاث؟ وماذا ستراجع فيها؟"
+   },
+   "sources": [
+    {
+     "title": "Cepeda et al. (2006), Distributed practice in verbal recall tasks",
+     "url": "https://doi.org/10.1037/0033-2909.132.3.354"
+    },
+    {
+     "title": "Dunlosky et al. (2013), Effective learning techniques",
+     "url": "https://doi.org/10.1177/1529100612453266"
+    }
+   ]
+  },
+  {
+   "id": "sleep",
+   "topic": "health",
+   "attribute": "discipline",
+   "evidence": "established",
+   "minutes": 3,
+   "icon": "bedtime",
+   "title": {
+    "en": "Sleep and memory",
+    "ar": "النوم والذاكرة"
+   },
+   "summary": {
+    "en": "Sleep helps your brain keep what you learned during the day.",
+    "ar": "يساعد النوم دماغك على الاحتفاظ بما تعلّمته خلال اليوم."
+   },
+   "body": {
+    "en": "Sleep is not wasted time for learning. During sleep, the brain stabilizes and strengthens some of the memories formed during the day. This is called memory consolidation.\n\nHealth experts recommend at least 7 hours of sleep a night for adults, and 8 to 10 hours for teenagers. Too little sleep makes it harder to pay attention and to learn new things the next day.\n\nStaying up late to study more before an exam can backfire: you may gain study time but lose some of the memory and focus you need.",
+    "ar": "النوم ليس وقتًا ضائعًا بالنسبة للتعلّم. فأثناء النوم يثبّت الدماغ بعض الذكريات التي تكوّنت خلال اليوم ويقوّيها، ويُسمّى هذا ترسيخ الذاكرة.\n\nيوصي خبراء الصحة بأن ينام البالغون 7 ساعات على الأقل كل ليلة، والمراهقون من 8 إلى 10 ساعات. وقلة النوم تجعل الانتباه وتعلّم أشياء جديدة في اليوم التالي أصعب.\n\nالسهر للدراسة أكثر قبل الامتحان قد يأتي بنتيجة عكسية: فقد تكسب وقتًا للدراسة لكنك تخسر جزءًا من الذاكرة والتركيز اللذين تحتاجهما."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "How many hours of sleep do health experts recommend for adults?",
+      "ar": "كم ساعة نوم يوصي بها خبراء الصحة للبالغين؟"
+     },
+     "options": [
+      {
+       "en": "5 hours or less",
+       "ar": "5 ساعات أو أقل"
+      },
+      {
+       "en": "At least 7 hours",
+       "ar": "7 ساعات على الأقل"
+      },
+      {
+       "en": "Exactly 12 hours",
+       "ar": "12 ساعة بالضبط"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "Adults: at least 7 hours. Teenagers: 8 to 10 hours.",
+      "ar": "البالغون: 7 ساعات على الأقل. المراهقون: من 8 إلى 10 ساعات."
+     }
+    },
+    {
+     "prompt": {
+      "en": "What does the brain do with new memories during sleep?",
+      "ar": "ماذا يفعل الدماغ بالذكريات الجديدة أثناء النوم؟"
+     },
+     "options": [
+      {
+       "en": "Stabilizes and strengthens some of them",
+       "ar": "يثبّت بعضها ويقوّيها"
+      },
+      {
+       "en": "Deletes everything learned that day",
+       "ar": "يحذف كل ما تعلّمته في ذلك اليوم"
+      },
+      {
+       "en": "Nothing at all",
+       "ar": "لا شيء على الإطلاق"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "This process is called memory consolidation.",
+      "ar": "تُسمّى هذه العملية ترسيخ الذاكرة."
+     }
+    },
+    {
+     "prompt": {
+      "en": "Before an exam, giving up sleep to study longer...",
+      "ar": "قبل الامتحان، التخلّي عن النوم للدراسة مدة أطول..."
+     },
+     "options": [
+      {
+       "en": "Always improves results",
+       "ar": "يحسّن النتائج دائمًا"
+      },
+      {
+       "en": "Has no effect",
+       "ar": "ليس له أي أثر"
+      },
+      {
+       "en": "Can backfire, because sleep supports memory and attention",
+       "ar": "قد يأتي بنتيجة عكسية لأن النوم يدعم الذاكرة والانتباه"
+      }
+     ],
+     "answer": 2,
+     "explanation": {
+      "en": "Extra study time can be cancelled out by weaker memory and focus.",
+      "ar": "قد يُلغى أثر وقت الدراسة الإضافي بسبب ضعف الذاكرة والتركيز."
+     }
+    }
+   ],
+   "action": {
+    "kind": "experiment",
+    "minutes": 5,
+    "instructions": {
+     "en": "Tonight, write down the time you go to bed. Tomorrow, write down when you woke up and how alert you felt from 1 to 10. Mark this done after your first night, and keep the log for 3 nights if you can.",
+     "ar": "الليلة، اكتب وقت ذهابك إلى النوم، وغدًا اكتب وقت استيقاظك ومدى يقظتك من 1 إلى 10. علّم هذا النشاط كمكتمل بعد ليلتك الأولى، واستمر في التسجيل 3 ليالٍ إن استطعت."
+    },
+    "gentle": null,
+    "safety": null
+   },
+   "reflection": {
+    "en": "What time did you go to bed and wake up, and how did you feel the next day?",
+    "ar": "متى نمت ومتى استيقظت؟ وكيف شعرت في اليوم التالي؟"
+   },
+   "sources": [
+    {
+     "title": "Watson et al. (2015), Recommended amount of sleep for adults",
+     "url": "https://doi.org/10.5664/jcsm.4758"
+    },
+    {
+     "title": "Paruthi et al. (2016), Recommended amount of sleep for children and teens",
+     "url": "https://doi.org/10.5664/jcsm.5866"
+    },
+    {
+     "title": "Rasch & Born (2013), About sleep's role in memory",
+     "url": "https://doi.org/10.1152/physrev.00032.2012"
+    }
+   ]
+  },
+  {
+   "id": "heart",
+   "topic": "body",
+   "attribute": "endurance",
+   "evidence": "established",
+   "minutes": 2,
+   "icon": "monitor_heart",
+   "title": {
+    "en": "Your heart during exercise",
+    "ar": "قلبك أثناء التمرين"
+   },
+   "summary": {
+    "en": "Measure how your heart responds to effort, and how it recovers.",
+    "ar": "قِس كيف يستجيب قلبك للجهد وكيف يتعافى."
+   },
+   "body": {
+    "en": "Working muscles need more oxygen. To deliver it, your heart beats faster and pumps more blood with each beat. When you stop, your heart rate falls back towards its resting level.\n\nFor most adults, a normal resting heart rate is between 60 and 100 beats per minute. People who exercise regularly often have a lower resting heart rate, and their heart rate tends to come down faster after effort.\n\nYou can measure your pulse yourself: place two fingers on the side of your neck or the inside of your wrist, count the beats for 15 seconds, and multiply by 4.",
+    "ar": "تحتاج العضلات العاملة إلى مزيد من الأكسجين، ولإيصاله ينبض قلبك أسرع ويضخّ دمًا أكثر مع كل نبضة. وعندما تتوقف، يعود معدل نبضك تدريجيًا نحو مستوى الراحة.\n\nلدى معظم البالغين، يتراوح معدل النبض الطبيعي أثناء الراحة بين 60 و100 نبضة في الدقيقة. وغالبًا ما يكون لدى من يمارسون الرياضة بانتظام معدل نبض أقل أثناء الراحة، ويميل نبضهم إلى الانخفاض بسرعة أكبر بعد الجهد.\n\nيمكنك قياس نبضك بنفسك: ضع إصبعين على جانب رقبتك أو على باطن معصمك، وعُدّ النبضات لمدة 15 ثانية، ثم اضرب العدد في 4."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "Why does your heart beat faster when you exercise?",
+      "ar": "لماذا ينبض قلبك أسرع عندما تتمرّن؟"
+     },
+     "options": [
+      {
+       "en": "To deliver more oxygen to working muscles",
+       "ar": "لإيصال مزيد من الأكسجين إلى العضلات العاملة"
+      },
+      {
+       "en": "Because the heart is tired",
+       "ar": "لأن القلب متعب"
+      },
+      {
+       "en": "Only to cool down your skin",
+       "ar": "فقط لتبريد جلدك"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "More blood flow carries more oxygen to the muscles doing the work.",
+      "ar": "زيادة تدفق الدم تحمل مزيدًا من الأكسجين إلى العضلات التي تعمل."
+     }
+    },
+    {
+     "prompt": {
+      "en": "What is a normal resting heart rate for most adults?",
+      "ar": "ما معدل النبض الطبيعي أثناء الراحة لمعظم البالغين؟"
+     },
+     "options": [
+      {
+       "en": "10 to 20 beats per minute",
+       "ar": "من 10 إلى 20 نبضة في الدقيقة"
+      },
+      {
+       "en": "150 to 200 beats per minute",
+       "ar": "من 150 إلى 200 نبضة في الدقيقة"
+      },
+      {
+       "en": "60 to 100 beats per minute",
+       "ar": "من 60 إلى 100 نبضة في الدقيقة"
+      }
+     ],
+     "answer": 2,
+     "explanation": {
+      "en": "Regular exercise often lowers resting heart rate over time.",
+      "ar": "غالبًا ما تخفض الرياضة المنتظمة معدل النبض أثناء الراحة مع الوقت."
+     }
+    },
+    {
+     "prompt": {
+      "en": "If you feel chest pain or dizziness while exercising, you should...",
+      "ar": "إذا شعرت بألم في الصدر أو دوخة أثناء التمرين، فعليك أن..."
+     },
+     "options": [
+      {
+       "en": "Push through it",
+       "ar": "تتحمّل وتكمل"
+      },
+      {
+       "en": "Stop and seek medical advice",
+       "ar": "تتوقف وتطلب استشارة طبية"
+      },
+      {
+       "en": "Speed up to finish sooner",
+       "ar": "تسرع لتنتهي أبكر"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "These can be warning signs. Stop, rest and talk to a health professional.",
+      "ar": "قد تكون هذه علامات تحذيرية. توقّف واسترح وتحدّث إلى مختص صحي."
+     }
+    }
+   ],
+   "action": {
+    "kind": "experiment",
+    "minutes": 6,
+    "instructions": {
+     "en": "1. Sit quietly for 1 minute, then measure your pulse (15 seconds x 4).\n2. March on the spot or climb stairs briskly for 1 minute, then measure again.\n3. Rest for 2 minutes and measure a third time.\nWrite down the three numbers.",
+     "ar": "1. اجلس بهدوء دقيقة واحدة، ثم قِس نبضك (15 ثانية × 4).\n2. امشِ في مكانك أو اصعد الدرج بسرعة لمدة دقيقة، ثم قِس مرة أخرى.\n3. استرح دقيقتين وقِس للمرة الثالثة.\nاكتب الأرقام الثلاثة."
+    },
+    "gentle": {
+     "en": "Gentle version: measure your resting pulse, walk slowly for 1 minute, and measure again.",
+     "ar": "نسخة خفيفة: قِس نبضك أثناء الراحة، ثم امشِ ببطء دقيقة واحدة، وقِس مرة أخرى."
+    },
+    "safety": {
+     "en": "Stop if you feel chest pain, dizziness or shortness of breath that worries you.",
+     "ar": "توقّف إذا شعرت بألم في الصدر أو دوخة أو ضيق تنفّس يقلقك."
+    }
+   },
+   "reflection": {
+    "en": "What were your three pulse numbers, and what did you notice?",
+    "ar": "ما أرقام نبضك الثلاثة؟ وماذا لاحظت؟"
+   },
+   "sources": [
+    {
+     "title": "American Heart Association: target heart rates",
+     "url": "https://www.heart.org/en/healthy-living/fitness/fitness-basics/target-heart-rates"
+    }
+   ]
+  },
+  {
+   "id": "attention",
+   "topic": "mind",
+   "attribute": "focus",
+   "evidence": "emerging",
+   "minutes": 3,
+   "icon": "center_focus_strong",
+   "title": {
+    "en": "Attention and distraction",
+    "ar": "الانتباه والتشتّت"
+   },
+   "summary": {
+    "en": "Every switch has a cost, and your phone may pull at your attention.",
+    "ar": "لكل تنقّل ثمن، وقد يجذب هاتفك انتباهك."
+   },
+   "body": {
+    "en": "Switching between tasks has a cost: each switch takes time to re-focus and makes mistakes more likely. This is well established in psychology research.\n\nSome studies suggest that simply having your phone nearby may take up some attention, even when you do not use it. Other studies have not found this effect, so it is still being tested. The safest move is easy: put the phone out of reach while you focus.\n\nNotice how often you feel the urge to check. Noticing the urge without acting on it is a skill that gets easier with practice.",
+    "ar": "للتنقّل بين المهام ثمن: فكل تنقّل يحتاج وقتًا لاستعادة التركيز ويزيد احتمال الأخطاء، وهذا ثابت جيدًا في أبحاث علم النفس.\n\nتشير بعض الدراسات إلى أن مجرد وجود الهاتف بالقرب منك قد يستهلك جزءًا من انتباهك حتى لو لم تستخدمه، بينما لم تجد دراسات أخرى هذا الأثر، لذا ما زال قيد الاختبار. والخطوة الأكثر أمانًا سهلة: ضع الهاتف بعيدًا عن متناولك أثناء التركيز.\n\nلاحظ كم مرة تشعر برغبة في تفقّد هاتفك. فملاحظة الرغبة دون الاستجابة لها مهارة تسهل مع الممارسة."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "What happens when you switch between tasks often?",
+      "ar": "ماذا يحدث عندما تتنقّل بين المهام كثيرًا؟"
+     },
+     "options": [
+      {
+       "en": "You get faster at everything",
+       "ar": "تصبح أسرع في كل شيء"
+      },
+      {
+       "en": "You lose time re-focusing and make more mistakes",
+       "ar": "تخسر وقتًا في استعادة التركيز وترتكب أخطاء أكثر"
+      },
+      {
+       "en": "Nothing changes",
+       "ar": "لا يتغيّر شيء"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "Each switch has a small cost in time and accuracy, and the costs add up.",
+      "ar": "لكل تنقّل ثمن صغير من الوقت والدقة، وتتراكم هذه الأثمان."
+     }
+    },
+    {
+     "prompt": {
+      "en": "What does current research say about a phone lying on your desk?",
+      "ar": "ماذا تقول الأبحاث الحالية عن هاتف موضوع على مكتبك؟"
+     },
+     "options": [
+      {
+       "en": "It may take some attention, but results are still mixed",
+       "ar": "قد يستهلك بعض الانتباه، لكن النتائج ما زالت متباينة"
+      },
+      {
+       "en": "It has been proven to lower intelligence",
+       "ar": "ثبت أنه يخفض الذكاء"
+      },
+      {
+       "en": "It improves focus",
+       "ar": "يحسّن التركيز"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "This is emerging research: some studies found an effect, others did not.",
+      "ar": "هذه أبحاث ناشئة: وجدت بعض الدراسات أثرًا ولم تجده دراسات أخرى."
+     }
+    },
+    {
+     "prompt": {
+      "en": "What is a simple way to protect your focus?",
+      "ar": "ما الطريقة البسيطة لحماية تركيزك؟"
+     },
+     "options": [
+      {
+       "en": "Keep all notifications on",
+       "ar": "إبقاء جميع الإشعارات مفعّلة"
+      },
+      {
+       "en": "Check messages every 5 minutes",
+       "ar": "تفقّد الرسائل كل 5 دقائق"
+      },
+      {
+       "en": "Put your phone out of reach during a session",
+       "ar": "وضع هاتفك بعيدًا عن متناولك أثناء الجلسة"
+      }
+     ],
+     "answer": 2,
+     "explanation": {
+      "en": "Removing the temptation is easier than resisting it again and again.",
+      "ar": "إزالة الإغراء أسهل من مقاومته مرة بعد مرة."
+     }
+    }
+   ],
+   "action": {
+    "kind": "study",
+    "minutes": 25,
+    "instructions": {
+     "en": "Put your phone in another room and do a 25-minute focus session in the Study tab. Keep a piece of paper next to you and make a mark each time you feel the urge to check your phone.",
+     "ar": "ضع هاتفك في غرفة أخرى وقم بجلسة تركيز لمدة 25 دقيقة في تبويب الدراسة. واحتفظ بورقة بجانبك وضع علامة عليها في كل مرة تشعر فيها برغبة في تفقّد هاتفك."
+    },
+    "gentle": null,
+    "safety": null
+   },
+   "reflection": {
+    "en": "How many times did you want to check your phone, and what helped you stay focused?",
+    "ar": "كم مرة أردت تفقّد هاتفك؟ وما الذي ساعدك على البقاء مركّزًا؟"
+   },
+   "sources": [
+    {
+     "title": "Monsell (2003), Task switching",
+     "url": "https://doi.org/10.1016/S1364-6613(03)00028-7"
+    },
+    {
+     "title": "Ward et al. (2017), Brain drain: the mere presence of one's smartphone",
+     "url": "https://doi.org/10.1086/691462"
+    }
+   ]
+  }
+ ]
+}

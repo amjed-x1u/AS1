@@ -832,6 +832,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to Study'**
   String get backToStudy;
+
+  /// No description provided for @learnIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Short ideas from science, each linked to something you can do today.'**
+  String get learnIntro;
+
+  /// No description provided for @reviewsDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 card to review} other{{count} cards to review}}'**
+  String reviewsDue(int count);
+
+  /// No description provided for @reviewsDueBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A quick recall now helps you keep what you learned.'**
+  String get reviewsDueBody;
+
+  /// No description provided for @startReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get startReview;
+
+  /// No description provided for @cardStatusNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get cardStatusNew;
+
+  /// No description provided for @cardStatusDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Review due'**
+  String get cardStatusDue;
+
+  /// No description provided for @cardStatusReviewing.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get cardStatusReviewing;
+
+  /// No description provided for @cardStatusMastered.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastered'**
+  String get cardStatusMastered;
+
+  /// No description provided for @cardMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min read'**
+  String cardMinutes(int minutes);
+
+  /// No description provided for @evidenceEstablished.
+  ///
+  /// In en, this message translates to:
+  /// **'Well established'**
+  String get evidenceEstablished;
+
+  /// No description provided for @evidenceEmerging.
+  ///
+  /// In en, this message translates to:
+  /// **'Emerging evidence'**
+  String get evidenceEmerging;
+
+  /// No description provided for @evidenceHypothesis.
+  ///
+  /// In en, this message translates to:
+  /// **'Hypothesis'**
+  String get evidenceHypothesis;
+
+  /// No description provided for @stepRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get stepRead;
+
+  /// No description provided for @stepCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get stepCheck;
+
+  /// No description provided for @stepAct.
+  ///
+  /// In en, this message translates to:
+  /// **'Act'**
+  String get stepAct;
+
+  /// No description provided for @stepReflect.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflect'**
+  String get stepReflect;
+
+  /// No description provided for @checkUnderstanding.
+  ///
+  /// In en, this message translates to:
+  /// **'I read it, check my understanding'**
+  String get checkUnderstanding;
+
+  /// No description provided for @answerCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct.'**
+  String get answerCorrect;
+
+  /// No description provided for @answerWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite.'**
+  String get answerWrong;
+
+  /// No description provided for @continueToAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to the action'**
+  String get continueToAction;
+
+  /// No description provided for @actionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Put it into action'**
+  String get actionTitle;
+
+  /// No description provided for @actionMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'About {minutes} minutes'**
+  String actionMinutes(int minutes);
+
+  /// No description provided for @gentleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the gentler version, based on your safety check.'**
+  String get gentleNote;
+
+  /// No description provided for @actionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'I did it'**
+  String get actionDone;
+
+  /// No description provided for @actionLater.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll do it later'**
+  String get actionLater;
+
+  /// No description provided for @reflectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a few sentences. At least 10 characters earn reflection XP.'**
+  String get reflectHint;
+
+  /// No description provided for @finishCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish card'**
+  String get finishCard;
+
+  /// No description provided for @cardDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Card complete'**
+  String get cardDoneTitle;
+
+  /// No description provided for @xpActionLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Action: +{xp} XP'**
+  String xpActionLine(int xp);
+
+  /// No description provided for @xpReflectionLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection: +{xp} XP'**
+  String xpReflectionLine(int xp);
+
+  /// No description provided for @xpNoReflection.
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least 10 characters next time to earn reflection XP.'**
+  String get xpNoReflection;
+
+  /// No description provided for @nextReviewOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Next review: {date}'**
+  String nextReviewOn(String date);
+
+  /// No description provided for @backToLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Learn'**
+  String get backToLearn;
+
+  /// No description provided for @sourcesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get sourcesTitle;
+
+  /// No description provided for @yourReflection.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reflection'**
+  String get yourReflection;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer from memory. You will see the results at the end.'**
+  String get reviewIntro;
+
+  /// No description provided for @checkAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'Check answers'**
+  String get checkAnswers;
+
+  /// No description provided for @reviewPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'All correct. The next review comes after a longer gap.'**
+  String get reviewPassed;
+
+  /// No description provided for @reviewFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Some answers were wrong. This card will come back sooner, which is how memory gets stronger.'**
+  String get reviewFailed;
+
+  /// No description provided for @reviewMastered.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastered. You passed all five reviews.'**
+  String get reviewMastered;
+
+  /// No description provided for @xpReviewLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Review: +{xp} XP'**
+  String xpReviewLine(int xp);
+
+  /// No description provided for @reviewSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews passed: {step} of 5'**
+  String reviewSteps(int step);
+
+  /// No description provided for @cardNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This card was not found.'**
+  String get cardNotFound;
+
+  /// No description provided for @openLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Learn'**
+  String get openLearn;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
 }
 
 class _AppLocalizationsDelegate

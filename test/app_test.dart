@@ -52,7 +52,7 @@ void main() {
     addTearDown(db.close);
 
     const tabs = {
-      'Learn': 'Being built in milestone 5',
+      'Learn': 'Short ideas from science, each linked to something you can do today.',
       'Train': 'Being built in milestone 6',
       'Today': 'Being built in milestone 7',
     };

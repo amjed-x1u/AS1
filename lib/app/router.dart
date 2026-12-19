@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/widgets/app_shell.dart';
 import '../features/dashboard/presentation/today_screen.dart';
+import '../features/knowledge/presentation/card_screen.dart';
 import '../features/knowledge/presentation/learn_screen.dart';
+import '../features/knowledge/presentation/review_screen.dart';
 import '../features/onboarding/application/profile_controller.dart';
 import '../features/onboarding/presentation/profile_setup_screen.dart';
 import '../features/onboarding/presentation/safety_check_screen.dart';
@@ -27,6 +29,8 @@ abstract final class AppRoutes {
   static const progress = '/progress';
   static const settings = '/settings';
   static String focus(int subjectId) => '/focus/$subjectId';
+  static String card(String cardId) => '/card/$cardId';
+  static String review(String cardId) => '/review/$cardId';
 }
 
 /// The app's router.
@@ -80,6 +84,17 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => FocusScreen(
           subjectId: int.parse(state.pathParameters['subjectId']!),
         ),
+      ),
+      // A Knowledge Card and its reviews also cover the whole screen.
+      GoRoute(
+        path: '/card/:cardId',
+        builder: (context, state) =>
+            CardScreen(cardId: state.pathParameters['cardId']!),
+      ),
+      GoRoute(
+        path: '/review/:cardId',
+        builder: (context, state) =>
+            ReviewScreen(cardId: state.pathParameters['cardId']!),
       ),
       // Settings opens on top of the tabs, with a back button.
       GoRoute(

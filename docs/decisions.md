@@ -91,3 +91,25 @@ run a 25-minute session in a second, and to test daily limits across midnight.
 ## 17. Self-test XP only on sessions that counted (milestone 4)
 The 10 self-test XP are given only when the focus session itself earned XP, so
 many tiny sessions cannot be used to collect self-test XP.
+
+## 18. Knowledge Cards are bundled content, progress is in the database (milestone 5)
+Cards live in a JSON file in the app, written by hand in English and Arabic,
+so they work offline and are easy to review. Only the user's progress
+(completed, reflection, review step, next review) is stored, in `card_progress`.
+Later, Supabase can serve new cards without changing the screens.
+
+## 19. Simple spaced repetition (milestone 5)
+Reviews follow fixed gaps of 1, 3, 7, 14 and 30 days (Leitner-style). A failed
+review goes back one step instead of to the start, so one mistake does not
+erase progress. Reviews are due from the start of the day, not the exact
+minute. This is simpler than algorithms like SM-2 and easy to explain.
+
+## 20. XP for doing, not for reading (milestone 5)
+Reading and the comprehension check earn nothing; the action (40) and a real
+reflection (10) do, once per card. Reviews pay 5 XP once per review step.
+This keeps the focus on applying knowledge.
+
+## 21. `nowProvider` (milestone 5)
+Screens that depend on the date (reviews due) watch `nowProvider`, which
+refreshes every minute, so a review that becomes due at midnight appears
+without restarting the app.
