@@ -934,4 +934,90 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get topicMind => 'العقل';
+
+  @override
+  String get achievementsTitle => 'الإنجازات';
+
+  @override
+  String achievementsCount(int unlocked, int total) {
+    return 'تم فتح $unlocked من $total';
+  }
+
+  @override
+  String achievementUnlocked(String name) {
+    return 'إنجاز جديد: $name';
+  }
+
+  @override
+  String get achFirstCard => 'الخطوة الأولى';
+
+  @override
+  String get achFirstCardHint => 'أكمل أول بطاقة معرفة.';
+
+  @override
+  String get achFiveCards => 'عقل فضولي';
+
+  @override
+  String get achFiveCardsHint => 'أكمل 5 بطاقات معرفة.';
+
+  @override
+  String get achFirstMastery => 'إتقان';
+
+  @override
+  String get achFirstMasteryHint => 'اجتز المراجعات الخمس لبطاقة واحدة.';
+
+  @override
+  String get achFirstFocus => 'في قمة التركيز';
+
+  @override
+  String get achFirstFocusHint => 'أنهِ جلسة تركيز تمنح نقاط خبرة.';
+
+  @override
+  String get achTenFocus => 'العمل العميق';
+
+  @override
+  String get achTenFocusHint => 'أنهِ 10 جلسات تركيز تمنح نقاط خبرة.';
+
+  @override
+  String get achFiveSelfTests => 'مختبر نفسه';
+
+  @override
+  String get achFiveSelfTestsHint => 'اكتب 5 اختبارات ذاتية بعد المذاكرة.';
+
+  @override
+  String get achFirstWorkout => 'أول عرق';
+
+  @override
+  String get achFirstWorkoutHint => 'أنهِ أول تمرين لك.';
+
+  @override
+  String get achTenWorkouts => 'عادة قوية';
+
+  @override
+  String get achTenWorkoutsHint => 'أنهِ 10 تمارين.';
+
+  @override
+  String get achFiveReviews => 'حافظ الذاكرة';
+
+  @override
+  String get achFiveReviewsHint => 'اجتز 5 مراجعات للبطاقات.';
+
+  @override
+  String get achAllQuests => 'يوم كامل';
+
+  @override
+  String get achAllQuestsHint => 'احصل على مكافآت المهام الثلاث في يوم واحد.';
+
+  @override
+  String get achSevenDays => 'أسبوع من الجهد';
+
+  @override
+  String get achSevenDaysHint =>
+      'كن نشطًا في 7 أيام مختلفة، ولا يلزم أن تكون متتالية.';
+
+  @override
+  String get achLevelThree => 'في صعود';
+
+  @override
+  String get achLevelThreeHint => 'صل إلى المستوى 3.';
 }

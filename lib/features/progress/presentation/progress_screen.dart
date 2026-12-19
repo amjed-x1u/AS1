@@ -5,6 +5,7 @@ import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/tab_page.dart';
+import '../../achievements/presentation/achievement_widgets.dart';
 import '../../progression/application/progression_service.dart';
 import '../../progression/domain/progression.dart';
 import '../../progression/presentation/progression_widgets.dart';
@@ -129,6 +130,8 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
               color: AppColors.discipline,
             ),
           ),
+          const SizedBox(height: AppSpacing.lg),
+          const AchievementGrid(),
           const SizedBox(height: AppSpacing.lg),
           Text(l10n.attributesTitle, style: text.titleMedium),
           const SizedBox(height: AppSpacing.sm),

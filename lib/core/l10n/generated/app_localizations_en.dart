@@ -932,4 +932,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get topicMind => 'Mind';
+
+  @override
+  String get achievementsTitle => 'Achievements';
+
+  @override
+  String achievementsCount(int unlocked, int total) {
+    return '$unlocked of $total unlocked';
+  }
+
+  @override
+  String achievementUnlocked(String name) {
+    return 'Achievement unlocked: $name';
+  }
+
+  @override
+  String get achFirstCard => 'First step';
+
+  @override
+  String get achFirstCardHint => 'Complete your first Knowledge Card.';
+
+  @override
+  String get achFiveCards => 'Curious mind';
+
+  @override
+  String get achFiveCardsHint => 'Complete 5 Knowledge Cards.';
+
+  @override
+  String get achFirstMastery => 'Mastered';
+
+  @override
+  String get achFirstMasteryHint => 'Pass all 5 reviews of one card.';
+
+  @override
+  String get achFirstFocus => 'In the zone';
+
+  @override
+  String get achFirstFocusHint => 'Finish a focus session that earns XP.';
+
+  @override
+  String get achTenFocus => 'Deep worker';
+
+  @override
+  String get achTenFocusHint => 'Finish 10 focus sessions that earn XP.';
+
+  @override
+  String get achFiveSelfTests => 'Self-tester';
+
+  @override
+  String get achFiveSelfTestsHint => 'Write 5 self-tests after studying.';
+
+  @override
+  String get achFirstWorkout => 'First sweat';
+
+  @override
+  String get achFirstWorkoutHint => 'Finish your first workout.';
+
+  @override
+  String get achTenWorkouts => 'Strong habit';
+
+  @override
+  String get achTenWorkoutsHint => 'Finish 10 workouts.';
+
+  @override
+  String get achFiveReviews => 'Memory keeper';
+
+  @override
+  String get achFiveReviewsHint => 'Pass 5 card reviews.';
+
+  @override
+  String get achAllQuests => 'Full day';
+
+  @override
+  String get achAllQuestsHint => 'Claim all 3 quests in one day.';
+
+  @override
+  String get achSevenDays => 'Week of effort';
+
+  @override
+  String get achSevenDaysHint =>
+      'Be active on 7 different days. They do not need to be in a row.';
+
+  @override
+  String get achLevelThree => 'Rising';
+
+  @override
+  String get achLevelThreeHint => 'Reach level 3.';
 }

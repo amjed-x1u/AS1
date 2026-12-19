@@ -543,5 +543,49 @@
   "topicLearning": "Learning",
   "topicBody": "Body",
   "topicHealth": "Health",
-  "topicMind": "Mind"
+  "topicMind": "Mind",
+  "achievementsTitle": "Achievements",
+  "achievementsCount": "{unlocked} of {total} unlocked",
+  "@achievementsCount": {
+    "placeholders": {
+      "unlocked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementUnlocked": "Achievement unlocked: {name}",
+  "@achievementUnlocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "achFirstCard": "First step",
+  "achFirstCardHint": "Complete your first Knowledge Card.",
+  "achFiveCards": "Curious mind",
+  "achFiveCardsHint": "Complete 5 Knowledge Cards.",
+  "achFirstMastery": "Mastered",
+  "achFirstMasteryHint": "Pass all 5 reviews of one card.",
+  "achFirstFocus": "In the zone",
+  "achFirstFocusHint": "Finish a focus session that earns XP.",
+  "achTenFocus": "Deep worker",
+  "achTenFocusHint": "Finish 10 focus sessions that earn XP.",
+  "achFiveSelfTests": "Self-tester",
+  "achFiveSelfTestsHint": "Write 5 self-tests after studying.",
+  "achFirstWorkout": "First sweat",
+  "achFirstWorkoutHint": "Finish your first workout.",
+  "achTenWorkouts": "Strong habit",
+  "achTenWorkoutsHint": "Finish 10 workouts.",
+  "achFiveReviews": "Memory keeper",
+  "achFiveReviewsHint": "Pass 5 card reviews.",
+  "achAllQuests": "Full day",
+  "achAllQuestsHint": "Claim all 3 quests in one day.",
+  "achSevenDays": "Week of effort",
+  "achSevenDaysHint": "Be active on 7 different days. They do not need to be in a row.",
+  "achLevelThree": "Rising",
+  "achLevelThreeHint": "Reach level 3."
 }
