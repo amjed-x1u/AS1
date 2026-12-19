@@ -91,6 +91,22 @@ class CardProgressTable extends Table {
   Set<Column> get primaryKey => {cardId};
 }
 
+/// One finished (or stopped) workout. Exercises and plans are bundled
+/// content; only what the user did is stored.
+@DataClassName('WorkoutSessionRow')
+class WorkoutSessions extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get templateId => text()();
+  DateTimeColumn get startedAt => dateTime()();
+  DateTimeColumn get endedAt => dateTime()();
+  IntColumn get setsDone => integer()();
+  IntColumn get setsPlanned => integer()();
+
+  /// How hard it felt, 1 (very easy) to 10 (maximum effort).
+  IntColumn get effort => integer().nullable()();
+  TextColumn get notes => text().nullable()();
+}
+
 /// Stores a set of enum values as text, for example `study,fitness`.
 class EnumSetConverter<T extends Enum> extends TypeConverter<Set<T>, String> {
   const EnumSetConverter(this.values);
@@ -119,13 +135,14 @@ class EnumSetConverter<T extends Enum> extends TypeConverter<Set<T>, String> {
     Subjects,
     StudySessions,
     CardProgressTable,
+    WorkoutSessions,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openDefault());
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   /// How to update an existing database to the newest version.
   /// Version 2 (milestone 3) added the XP ledger.
@@ -140,6 +157,7 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(studySessions);
       }
       if (from < 4) await m.createTable(cardProgressTable);
+      if (from < 5) await m.createTable(workoutSessions);
     },
     // SQLite only checks "references" (foreign keys) when this is on.
     beforeOpen: (details) async {

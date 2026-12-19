@@ -609,4 +609,148 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get done => 'Done';
+
+  @override
+  String get trainSuggested => 'Suggested for you';
+
+  @override
+  String get trainAllPlans => 'Plans that fit you';
+
+  @override
+  String trainWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count workouts this week',
+      one: '1 workout this week',
+      zero: 'No workouts yet this week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trainTodayDone =>
+      'Today\'s workout is done. Rest helps your muscles adapt.';
+
+  @override
+  String get trainXpNote =>
+      'One workout a day earns XP. Rest days never take XP away.';
+
+  @override
+  String get trainRestricted =>
+      'Because of your safety check, only gentle plans are shown. Please ask a doctor or physiotherapist before harder training.';
+
+  @override
+  String get trainNoPlans => 'No plans match your equipment yet.';
+
+  @override
+  String workoutMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String workoutSets(int count) {
+    return '$count sets';
+  }
+
+  @override
+  String get gentleLabel => 'Gentle';
+
+  @override
+  String get startWorkout => 'Start workout';
+
+  @override
+  String get workoutSafety =>
+      'Warm up by starting slowly. Stop if you feel sharp pain, dizziness or chest pain.';
+
+  @override
+  String exerciseOf(int current, int total) {
+    return 'Exercise $current of $total';
+  }
+
+  @override
+  String setOf(int current, int total) {
+    return 'Set $current of $total';
+  }
+
+  @override
+  String repsTarget(int reps) {
+    return '$reps reps';
+  }
+
+  @override
+  String secondsTarget(int seconds) {
+    return '$seconds seconds';
+  }
+
+  @override
+  String get setDone => 'Set done';
+
+  @override
+  String get restTitle => 'Rest';
+
+  @override
+  String get restSkip => 'Skip rest';
+
+  @override
+  String nextUp(String name) {
+    return 'Next: $name';
+  }
+
+  @override
+  String get skipExercise => 'Skip exercise';
+
+  @override
+  String get stopWorkout => 'Stop workout';
+
+  @override
+  String get summaryTitle => 'How did it go?';
+
+  @override
+  String effortLabel(int value) {
+    return 'Effort: $value of 10';
+  }
+
+  @override
+  String get effortHint => '1 is very easy, 10 is the hardest you can do.';
+
+  @override
+  String get notesHint => 'Notes (optional)';
+
+  @override
+  String get saveWorkout => 'Save workout';
+
+  @override
+  String setsDoneLine(int done, int total) {
+    return '$done of $total sets done';
+  }
+
+  @override
+  String get workoutSaved => 'Workout saved';
+
+  @override
+  String xpWorkoutLine(int xp) {
+    return 'Workout: +$xp XP';
+  }
+
+  @override
+  String get xpWorkoutTooShort =>
+      'Finish at least half of the sets to earn XP. The workout is still saved.';
+
+  @override
+  String get xpWorkoutLimit =>
+      'You already earned workout XP today. Rest is part of training too.';
+
+  @override
+  String get backToTrain => 'Back to Train';
+
+  @override
+  String get leaveWorkoutTitle => 'Leave the workout?';
+
+  @override
+  String get leaveWorkoutBody =>
+      'Nothing from this workout will be saved. To save what you did, use Stop workout.';
+
+  @override
+  String get leave => 'Leave';
 }

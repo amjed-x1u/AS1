@@ -1,0 +1,606 @@
+{
+ "version": 1,
+ "exercises": [
+  {
+   "id": "march",
+   "name": {
+    "en": "March in place",
+    "ar": "المشي في المكان"
+   },
+   "level": "beginner",
+   "equipment": [
+    "none"
+   ],
+   "cardio": true,
+   "gentle": true,
+   "steps": {
+    "en": "Stand tall. Lift one knee to hip height, then the other, swinging your arms. Keep a steady pace you could talk at.",
+    "ar": "قف باستقامة. ارفع ركبة إلى مستوى الورك ثم الأخرى مع تحريك ذراعيك. حافظ على وتيرة ثابتة تستطيع التحدث خلالها."
+   }
+  },
+  {
+   "id": "wall_pushup",
+   "name": {
+    "en": "Wall push-up",
+    "ar": "الضغط على الحائط"
+   },
+   "level": "beginner",
+   "equipment": [
+    "none"
+   ],
+   "cardio": false,
+   "gentle": true,
+   "steps": {
+    "en": "Stand an arm's length from a wall, hands on it at shoulder height. Bend your elbows to bring your chest towards the wall, then push back.",
+    "ar": "قف على بعد ذراع من الحائط وضع يديك عليه بمستوى الكتفين. اثنِ مرفقيك لتقرّب صدرك من الحائط ثم ادفع للخلف."
+   }
+  },
+  {
+   "id": "chair_squat",
+   "name": {
+    "en": "Sit-to-stand",
+    "ar": "الجلوس والوقوف من الكرسي"
+   },
+   "level": "beginner",
+   "equipment": [
+    "none"
+   ],
+   "cardio": false,
+   "gentle": true,
+   "steps": {
+    "en": "Sit on the front of a sturdy chair, feet flat. Lean forward slightly and stand up without using your hands, then sit down slowly.",
+    "ar": "اجلس على مقدمة كرسي ثابت وقدماك على الأرض. انحنِ قليلًا للأمام وقف دون استخدام يديك، ثم اجلس ببطء."
+   }
+  },
+  {
+   "id": "squat",
+   "name": {
+    "en": "Bodyweight squat",
+    "ar": "القرفصاء بوزن الجسم"
+   },
+   "level": "beginner",
+   "equipment": [
+    "none"
+   ],
+   "cardio": false,
+   "gentle": false,
+   "steps": {
+    "en": "Feet shoulder-width apart. Push your hips back and bend your knees as if sitting on a chair, chest up. Stand back up through your heels.",
+    "ar": "باعد قدميك بعرض الكتفين. ادفع وركيك للخلف واثنِ ركبتيك كأنك تجلس على كرسي مع رفع الصدر. انهض بالضغط على كعبيك."
+   },
+   "safety": {
+    "en": "Keep your knees in line with your toes. Stop if you feel knee pain.",
+    "ar": "اجعل ركبتيك على خط أصابع قدميك. توقف إذا شعرت بألم في الركبة."
+   }
+  },
+  {
+   "id": "incline_pushup",
+   "name": {
+    "en": "Incline push-up",
+    "ar": "الضغط المائل"
+   },
+   "level": "beginner",
+   "equipment": [
+    "none"
+   ],
+   "cardio": false,
+   "gentle": false,
+   "steps": {
+    "en": "Hands on a table or bench, body in a straight line. Lower your chest to the edge, then push back up.",
+    "ar": "ضع يديك على طاولة أو مقعد وجسمك في خط مستقيم. أنزل صدرك نحو الحافة ثم ادفع للأعلى."
+   }
+  },
+  {
+   "id": "glute_bridge",
+   "name": {
+    "en": "Glute bridge",
+    "ar": "جسر الأرداف"
+   },
+   "level": "beginner",
+   "equipment": [
+    "none"
+   ],
+   "cardio": false,
+   "gentle": true,
+   "steps": {
+    "en": "Lie on your back, knees bent, feet flat. Squeeze your glutes and lift your hips until your body is straight from shoulders to knees. Lower slowly.",
+    "ar": "استلقِ على ظهرك مع ثني الركبتين والقدمان على الأرض. شدّ عضلات الأرداف وارفع وركيك حتى يستقيم جسمك من الكتفين إلى الركبتين. انزل ببطء."
+   }
+  },
+  {
+   "id": "plank",
+   "name": {
+    "en": "Plank",
+    "ar": "البلانك"
+   },
+   "level": "beginner",
+   "equipment": [
+    "none"
+   ],
+   "cardio": false,
+   "gentle": false,
+   "steps": {
+    "en": "Forearms on the floor under your shoulders, body straight from head to heels. Breathe normally and hold.",
+    "ar": "ساعداك على الأرض تحت كتفيك وجسمك مستقيم من الرأس إلى الكعبين. تنفّس بشكل طبيعي واثبت."
+   },
+   "safety": {
+    "en": "Do not hold your breath. Drop to your knees if your lower back sags.",
+    "ar": "لا تحبس أنفاسك. انزل على ركبتيك إذا انخفض أسفل ظهرك."
+   }
+  },
+  {
+   "id": "jumping_jacks",
+   "name": {
+    "en": "Jumping jacks",
+    "ar": "القفز مع فتح اليدين"
+   },
+   "level": "beginner",
+   "equipment": [
+    "none"
+   ],
+   "cardio": true,
+   "gentle": false,
+   "steps": {
+    "en": "Jump your feet apart while raising your arms overhead, then jump back together. Land softly.",
+    "ar": "اقفز مع إبعاد قدميك ورفع ذراعيك فوق رأسك، ثم عُد بالقفز إلى الوضع الأول. اهبط بلطف."
+   }
+  },
+  {
+   "id": "lunge",
+   "name": {
+    "en": "Reverse lunge",
+    "ar": "الطعن الخلفي"
+   },
+   "level": "intermediate",
+   "equipment": [
+    "none"
+   ],
+   "cardio": false,
+   "gentle": false,
+   "steps": {
+    "en": "Step one foot back and lower until both knees are bent about 90 degrees. Push through the front heel to stand. Switch legs.",
+    "ar": "أرجع قدمًا للخلف وانزل حتى تنثني الركبتان بزاوية 90 درجة تقريبًا. ادفع بكعب القدم الأمامية للوقوف. بدّل الساقين."
+   },
+   "safety": {
+    "en": "Hold a wall or chair for balance if needed.",
+    "ar": "استند إلى حائط أو كرسي للتوازن إذا احتجت."
+   }
+  },
+  {
+   "id": "pushup",
+   "name": {
+    "en": "Push-up",
+    "ar": "تمرين الضغط"
+   },
+   "level": "intermediate",
+   "equipment": [
+    "none"
+   ],
+   "cardio": false,
+   "gentle": false,
+   "steps": {
+    "en": "Hands slightly wider than shoulders, body straight. Lower your chest close to the floor, then push up. Use your knees to make it easier.",
+    "ar": "يداك أوسع قليلًا من الكتفين وجسمك مستقيم. أنزل صدرك قريبًا من الأرض ثم ادفع للأعلى. استخدم ركبتيك لتسهيل التمرين."
+   }
+  },
+  {
+   "id": "mountain_climber",
+   "name": {
+    "en": "Mountain climbers",
+    "ar": "تسلّق الجبل"
+   },
+   "level": "intermediate",
+   "equipment": [
+    "none"
+   ],
+   "cardio": true,
+   "gentle": false,
+   "steps": {
+    "en": "Start in a high plank. Drive one knee towards your chest, then switch quickly, keeping your hips low.",
+    "ar": "ابدأ بوضع البلانك العالي. اسحب ركبة نحو صدرك ثم بدّل بسرعة مع إبقاء الوركين منخفضين."
+   }
+  },
+  {
+   "id": "db_row",
+   "name": {
+    "en": "Dumbbell row",
+    "ar": "التجديف بالدمبل"
+   },
+   "level": "intermediate",
+   "equipment": [
+    "dumbbells"
+   ],
+   "cardio": false,
+   "gentle": false,
+   "steps": {
+    "en": "Hinge forward with a flat back, one hand on a bench or knee. Pull the dumbbell to your hip, then lower slowly.",
+    "ar": "انحنِ للأمام بظهر مستقيم واستند بيد على مقعد أو ركبة. اسحب الدمبل نحو وركك ثم أنزله ببطء."
+   }
+  },
+  {
+   "id": "db_press",
+   "name": {
+    "en": "Dumbbell shoulder press",
+    "ar": "ضغط الكتف بالدمبل"
+   },
+   "level": "intermediate",
+   "equipment": [
+    "dumbbells"
+   ],
+   "cardio": false,
+   "gentle": false,
+   "steps": {
+    "en": "Stand or sit tall with dumbbells at shoulder height. Press them overhead without arching your back, then lower.",
+    "ar": "قف أو اجلس باستقامة والدمبلان بمستوى الكتفين. ادفعهما فوق رأسك دون تقويس ظهرك ثم أنزلهما."
+   }
+  },
+  {
+   "id": "band_pull_apart",
+   "name": {
+    "en": "Band pull-apart",
+    "ar": "فتح الشريط المطاطي"
+   },
+   "level": "beginner",
+   "equipment": [
+    "bands"
+   ],
+   "cardio": false,
+   "gentle": true,
+   "steps": {
+    "en": "Hold a band in front of you at chest height. Pull it apart by squeezing your shoulder blades, then return slowly.",
+    "ar": "أمسك الشريط أمامك بمستوى الصدر. افتحه بضم لوحي الكتف ثم عُد ببطء."
+   }
+  },
+  {
+   "id": "burpee",
+   "name": {
+    "en": "Burpee",
+    "ar": "البيربي"
+   },
+   "level": "advanced",
+   "equipment": [
+    "none"
+   ],
+   "cardio": true,
+   "gentle": false,
+   "steps": {
+    "en": "Squat, put your hands down, step or jump your feet back to a plank, return, then stand and reach up.",
+    "ar": "انزل للقرفصاء، ضع يديك على الأرض، أرجع قدميك إلى وضع البلانك، ثم عُد وقف ومدّ يديك للأعلى."
+   },
+   "safety": {
+    "en": "Step back instead of jumping if you are tired.",
+    "ar": "أرجع قدميك خطوةً بدل القفز إذا شعرت بالتعب."
+   }
+  }
+ ],
+ "templates": [
+  {
+   "id": "gentle_start",
+   "title": {
+    "en": "Gentle start",
+    "ar": "بداية لطيفة"
+   },
+   "level": "beginner",
+   "equipment": [
+    "none"
+   ],
+   "cardio": false,
+   "gentle": true,
+   "minutes": 12,
+   "summary": {
+    "en": "Easy moves to get the body going. Safe to try on most days.",
+    "ar": "حركات سهلة لتنشيط الجسم. مناسبة لمعظم الأيام."
+   },
+   "items": [
+    {
+     "exercise": "march",
+     "sets": 2,
+     "rest": 45,
+     "seconds": 60
+    },
+    {
+     "exercise": "chair_squat",
+     "sets": 2,
+     "rest": 60,
+     "reps": 8
+    },
+    {
+     "exercise": "wall_pushup",
+     "sets": 2,
+     "rest": 60,
+     "reps": 8
+    },
+    {
+     "exercise": "glute_bridge",
+     "sets": 2,
+     "rest": 60,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "id": "beginner_full",
+   "title": {
+    "en": "Beginner full body",
+    "ar": "تمرين كامل للمبتدئين"
+   },
+   "level": "beginner",
+   "equipment": [
+    "none"
+   ],
+   "cardio": false,
+   "gentle": false,
+   "minutes": 20,
+   "summary": {
+    "en": "The classic first circuit: legs, push, hips and core.",
+    "ar": "الدائرة الأولى الكلاسيكية: الساقان، الدفع، الوركان والجذع."
+   },
+   "items": [
+    {
+     "exercise": "squat",
+     "sets": 2,
+     "rest": 60,
+     "reps": 10
+    },
+    {
+     "exercise": "incline_pushup",
+     "sets": 2,
+     "rest": 60,
+     "reps": 8
+    },
+    {
+     "exercise": "glute_bridge",
+     "sets": 2,
+     "rest": 60,
+     "reps": 12
+    },
+    {
+     "exercise": "plank",
+     "sets": 2,
+     "rest": 60,
+     "seconds": 20
+    }
+   ]
+  },
+  {
+   "id": "beginner_cardio",
+   "title": {
+    "en": "Beginner cardio",
+    "ar": "كارديو للمبتدئين"
+   },
+   "level": "beginner",
+   "equipment": [
+    "none"
+   ],
+   "cardio": true,
+   "gentle": false,
+   "minutes": 15,
+   "summary": {
+    "en": "Raise your heart rate gently. You should still be able to talk.",
+    "ar": "ارفع نبضك بلطف. يجب أن تظل قادرًا على الكلام."
+   },
+   "items": [
+    {
+     "exercise": "march",
+     "sets": 3,
+     "rest": 30,
+     "seconds": 60
+    },
+    {
+     "exercise": "jumping_jacks",
+     "sets": 3,
+     "rest": 45,
+     "seconds": 30
+    },
+    {
+     "exercise": "squat",
+     "sets": 2,
+     "rest": 45,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "id": "band_basics",
+   "title": {
+    "en": "Band basics",
+    "ar": "أساسيات الشريط المطاطي"
+   },
+   "level": "beginner",
+   "equipment": [
+    "bands"
+   ],
+   "cardio": false,
+   "gentle": true,
+   "minutes": 12,
+   "summary": {
+    "en": "Posture and upper back with a resistance band.",
+    "ar": "القوام وأعلى الظهر بالشريط المطاطي."
+   },
+   "items": [
+    {
+     "exercise": "band_pull_apart",
+     "sets": 3,
+     "rest": 60,
+     "reps": 12
+    },
+    {
+     "exercise": "chair_squat",
+     "sets": 2,
+     "rest": 60,
+     "reps": 10
+    },
+    {
+     "exercise": "wall_pushup",
+     "sets": 2,
+     "rest": 60,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "id": "intermediate_strength",
+   "title": {
+    "en": "Intermediate strength",
+    "ar": "قوة للمستوى المتوسط"
+   },
+   "level": "intermediate",
+   "equipment": [
+    "none"
+   ],
+   "cardio": false,
+   "gentle": false,
+   "minutes": 25,
+   "summary": {
+    "en": "More sets and harder variations once the basics feel easy.",
+    "ar": "مجموعات أكثر وتمارين أصعب بعد أن تصبح الأساسيات سهلة."
+   },
+   "items": [
+    {
+     "exercise": "squat",
+     "sets": 3,
+     "rest": 60,
+     "reps": 15
+    },
+    {
+     "exercise": "pushup",
+     "sets": 3,
+     "rest": 60,
+     "reps": 8
+    },
+    {
+     "exercise": "lunge",
+     "sets": 3,
+     "rest": 60,
+     "reps": 8
+    },
+    {
+     "exercise": "plank",
+     "sets": 3,
+     "rest": 60,
+     "seconds": 40
+    }
+   ]
+  },
+  {
+   "id": "intermediate_cardio",
+   "title": {
+    "en": "Intermediate cardio",
+    "ar": "كارديو للمستوى المتوسط"
+   },
+   "level": "intermediate",
+   "equipment": [
+    "none"
+   ],
+   "cardio": true,
+   "gentle": false,
+   "minutes": 20,
+   "summary": {
+    "en": "Short bursts with rest in between.",
+    "ar": "دفعات قصيرة مع راحة بينها."
+   },
+   "items": [
+    {
+     "exercise": "jumping_jacks",
+     "sets": 3,
+     "rest": 40,
+     "seconds": 40
+    },
+    {
+     "exercise": "mountain_climber",
+     "sets": 3,
+     "rest": 45,
+     "seconds": 30
+    },
+    {
+     "exercise": "lunge",
+     "sets": 2,
+     "rest": 45,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "id": "dumbbell_upper",
+   "title": {
+    "en": "Dumbbell upper body",
+    "ar": "الجزء العلوي بالدمبل"
+   },
+   "level": "intermediate",
+   "equipment": [
+    "dumbbells"
+   ],
+   "cardio": false,
+   "gentle": false,
+   "minutes": 25,
+   "summary": {
+    "en": "Pull, press and push with a pair of dumbbells.",
+    "ar": "سحب ودفع وضغط بزوج من الدمبل."
+   },
+   "items": [
+    {
+     "exercise": "db_row",
+     "sets": 3,
+     "rest": 75,
+     "reps": 10
+    },
+    {
+     "exercise": "db_press",
+     "sets": 3,
+     "rest": 75,
+     "reps": 10
+    },
+    {
+     "exercise": "pushup",
+     "sets": 2,
+     "rest": 60,
+     "reps": 8
+    }
+   ]
+  },
+  {
+   "id": "advanced_circuit",
+   "title": {
+    "en": "Advanced circuit",
+    "ar": "دائرة متقدمة"
+   },
+   "level": "advanced",
+   "equipment": [
+    "none"
+   ],
+   "cardio": true,
+   "gentle": false,
+   "minutes": 30,
+   "summary": {
+    "en": "A demanding full-body circuit for trained users.",
+    "ar": "دائرة كاملة صعبة للمتدربين."
+   },
+   "items": [
+    {
+     "exercise": "burpee",
+     "sets": 4,
+     "rest": 60,
+     "reps": 10
+    },
+    {
+     "exercise": "pushup",
+     "sets": 4,
+     "rest": 60,
+     "reps": 15
+    },
+    {
+     "exercise": "lunge",
+     "sets": 4,
+     "rest": 60,
+     "reps": 12
+    },
+    {
+     "exercise": "plank",
+     "sets": 3,
+     "rest": 45,
+     "seconds": 60
+    }
+   ]
+  }
+ ]
+}
