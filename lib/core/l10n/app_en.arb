@@ -475,5 +475,43 @@
         "type": "int"
       }
     }
-  }
+  },
+  "historyTitle": "XP over time",
+  "range7": "7 days",
+  "range30": "30 days",
+  "historyTotal": "{xp} XP in this period",
+  "@historyTotal": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "chartSemantics": "XP per day for the last {days} days, {xp} XP in total",
+  "@chartSemantics": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "totalsTitle": "All time",
+  "totalFocus": "Focus time",
+  "totalSessions": "Focus sessions",
+  "totalWorkouts": "Workouts",
+  "totalCardsLearned": "Cards learned",
+  "totalCardsMastered": "Cards mastered",
+  "recentTitle": "Recent activity",
+  "recentEmpty": "Your rewards will appear here.",
+  "activityFocus": "Focus session",
+  "activitySelfTest": "Self-test",
+  "activityWorkout": "Workout",
+  "activityCardAction": "Card action",
+  "activityReflection": "Reflection",
+  "activityCardReview": "Card review",
+  "activityQuest": "Daily quest",
+  "totalActiveDays": "Active days"
 }

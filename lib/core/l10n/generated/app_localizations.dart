@@ -1450,6 +1450,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{done} of {total}'**
   String questsProgress(int done, int total);
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'XP over time'**
+  String get historyTitle;
+
+  /// No description provided for @range7.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get range7;
+
+  /// No description provided for @range30.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get range30;
+
+  /// No description provided for @historyTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP in this period'**
+  String historyTotal(int xp);
+
+  /// No description provided for @chartSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'XP per day for the last {days} days, {xp} XP in total'**
+  String chartSemantics(int days, int xp);
+
+  /// No description provided for @totalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get totalsTitle;
+
+  /// No description provided for @totalFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus time'**
+  String get totalFocus;
+
+  /// No description provided for @totalSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus sessions'**
+  String get totalSessions;
+
+  /// No description provided for @totalWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts'**
+  String get totalWorkouts;
+
+  /// No description provided for @totalCardsLearned.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards learned'**
+  String get totalCardsLearned;
+
+  /// No description provided for @totalCardsMastered.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards mastered'**
+  String get totalCardsMastered;
+
+  /// No description provided for @recentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent activity'**
+  String get recentTitle;
+
+  /// No description provided for @recentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rewards will appear here.'**
+  String get recentEmpty;
+
+  /// No description provided for @activityFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus session'**
+  String get activityFocus;
+
+  /// No description provided for @activitySelfTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-test'**
+  String get activitySelfTest;
+
+  /// No description provided for @activityWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout'**
+  String get activityWorkout;
+
+  /// No description provided for @activityCardAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Card action'**
+  String get activityCardAction;
+
+  /// No description provided for @activityReflection.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflection'**
+  String get activityReflection;
+
+  /// No description provided for @activityCardReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Card review'**
+  String get activityCardReview;
+
+  /// No description provided for @activityQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily quest'**
+  String get activityQuest;
+
+  /// No description provided for @totalActiveDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Active days'**
+  String get totalActiveDays;
 }
 
 class _AppLocalizationsDelegate

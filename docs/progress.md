@@ -12,8 +12,8 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
 | M5 Knowledge-to-Action | Done (2026-12-19) |
 | M6 Workouts | Done (2026-12-19) |
 | M7 Quests and dashboard | Done (2026-12-19) |
-| M8 Progress and settings | Next |
-| M9 Polish and user test | Not started |
+| M8 Progress history | Done (2026-12-19) |
+| M9 Polish and user test | Next |
 | M10 Supabase sign-in | Not started |
 
 ## M1 App skeleton
@@ -202,3 +202,22 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
 - **Known limitations:** quests are the same three kinds every day; no
   notifications or reminders yet.
 - **Next:** M8, progress history and charts, and more settings.
+
+## M8 Progress history
+
+- **Objective:** let users see their effort add up over time.
+- **Built:**
+    - XP over time: a bar chart for the last 7 or 30 days (empty days
+      shown as 0). Screen readers hear one summary sentence.
+    - All-time totals: focus time, focus sessions, workouts that counted,
+      cards learned, cards mastered, active days.
+    - Recent activity: the last 10 rewards with what they were for and when.
+    - `xpEventsProvider`: one live copy of the XP ledger shared by the level,
+      quests and history.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (80 tests pass):
+  daily totals with empty days, older events left out, months crossed, and
+  the Progress screen with chart, 7/30 switch, totals and recent activity.
+  Web build checked in Chrome.
+- **Known limitations:** no week-by-week or per-subject charts yet; no data
+  export.
+- **Next:** M9, polish and a small user test.

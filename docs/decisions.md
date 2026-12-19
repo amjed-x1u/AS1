@@ -138,3 +138,8 @@ a day. This keeps quests consistent with everything else and easy to test.
 ## 26. Claim instead of automatic bonus (milestone 7)
 The user presses "Claim +20 XP". It makes the reward visible and satisfying,
 and it means no XP is ever written in the background.
+
+## 27. Bar chart without a chart package (milestone 8)
+The plan listed `fl_chart`. For simple daily bars, plain Flutter boxes are
+enough, so no package was added (fewer dependencies, smaller web build). If
+line charts or touch tooltips are needed later, `fl_chart` can still be added.

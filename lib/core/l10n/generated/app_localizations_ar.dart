@@ -822,4 +822,71 @@ class AppLocalizationsAr extends AppLocalizations {
   String questsProgress(int done, int total) {
     return '$done من $total';
   }
+
+  @override
+  String get historyTitle => 'XP عبر الوقت';
+
+  @override
+  String get range7 => '7 أيام';
+
+  @override
+  String get range30 => '30 يومًا';
+
+  @override
+  String historyTotal(int xp) {
+    return '$xp XP في هذه الفترة';
+  }
+
+  @override
+  String chartSemantics(int days, int xp) {
+    return 'XP لكل يوم خلال آخر $days يومًا، والمجموع $xp XP';
+  }
+
+  @override
+  String get totalsTitle => 'منذ البداية';
+
+  @override
+  String get totalFocus => 'وقت التركيز';
+
+  @override
+  String get totalSessions => 'جلسات التركيز';
+
+  @override
+  String get totalWorkouts => 'التمارين';
+
+  @override
+  String get totalCardsLearned => 'بطاقات مكتملة';
+
+  @override
+  String get totalCardsMastered => 'بطاقات متقنة';
+
+  @override
+  String get recentTitle => 'النشاط الأخير';
+
+  @override
+  String get recentEmpty => 'ستظهر مكافآتك هنا.';
+
+  @override
+  String get activityFocus => 'جلسة تركيز';
+
+  @override
+  String get activitySelfTest => 'اختبار ذاتي';
+
+  @override
+  String get activityWorkout => 'تمرين';
+
+  @override
+  String get activityCardAction => 'تطبيق بطاقة';
+
+  @override
+  String get activityReflection => 'تأمّل';
+
+  @override
+  String get activityCardReview => 'مراجعة بطاقة';
+
+  @override
+  String get activityQuest => 'مهمة يومية';
+
+  @override
+  String get totalActiveDays => 'أيام النشاط';
 }
