@@ -25,6 +25,12 @@ extension KnowledgeCardLook on KnowledgeCard {
     'restaurant' => Icons.restaurant,
     'repeat' => Icons.repeat,
     'flag' => Icons.flag_outlined,
+    'menu_book' => Icons.menu_book_outlined,
+    'image' => Icons.image_outlined,
+    'coffee' => Icons.coffee_outlined,
+    'air' => Icons.air,
+    'schedule' => Icons.schedule,
+    'directions_run' => Icons.directions_run,
     _ => Icons.lightbulb_outline,
   };
 }

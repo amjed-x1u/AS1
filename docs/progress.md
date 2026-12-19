@@ -330,3 +330,18 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   editing goals on screen. In Chrome (Arabic) the card reads "0 من 150"
   (Arabic "of" instead of "/", so the numbers keep their order right to
   left).
+
+## Six more Knowledge Cards (18 in total)
+
+- **Built:** worked examples (established), words plus pictures / dual
+  coding (established), short breaks (emerging: people feel less tired,
+  the effect on performance is smaller), slow breathing (emerging, with a
+  "not a treatment" note and a dizziness safety line), a regular sleep
+  schedule (emerging: a link, not proof of cause) and how much movement
+  (WHO 2020 guidelines, with a gentler version and a safety note). Each
+  has 3 questions, an action, a reflection and a source, in English and
+  Arabic.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (102 tests
+  pass): every card complete in both languages, every icon mapped, workout
+  actions have safety and gentle versions. Learn tab checked in Arabic in
+  Chrome.
