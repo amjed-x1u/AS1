@@ -30,7 +30,7 @@ of `package:flutter/material.dart`, which is deprecated. New code imports
 `package:material_ui/material_ui.dart`. This also provides the built-in Arabic
 translations for Material widgets, so `flutter_localizations` is not needed.
 
-## 6. System fonts for now
+## 6. System fonts, plus a bundled Arabic font
 Milestone 1 uses the phone's fonts (Roboto plus Noto for Arabic on Android) to
 avoid extra packages and downloads. A custom font (for example Inter and IBM Plex
 Sans Arabic) can be added later in `core/theme/app_typography.dart` only.
@@ -72,3 +72,9 @@ Nothing removes XP: missed days do not punish the user.
 `schemaVersion` went from 1 to 2. `AppDatabase.migration` adds the new table
 for users who already have version 1, so updating the app never loses data. A
 test opens a version 1 database and checks it upgrades correctly.
+
+## 14. Bundled Arabic font (milestone 3 fix)
+On the web, Flutter downloads fonts for non-Latin text on demand, so Arabic
+could show empty boxes until that download finished. `assets/fonts/NotoSansArabic.ttf`
+(SIL Open Font License, `assets/fonts/OFL.txt`) is now bundled and used as the
+fallback font in the theme, so Arabic shows at once, even offline.

@@ -45,6 +45,7 @@ abstract final class AppTheme {
         height: 72,
         labelTextStyle: WidgetStateProperty.resolveWith(
           (states) => TextStyle(
+            fontFamilyFallback: AppTypography.fontFallback,
             fontSize: 12,
             fontWeight: states.contains(WidgetState.selected)
                 ? FontWeight.w600
