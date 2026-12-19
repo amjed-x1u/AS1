@@ -143,3 +143,11 @@ and it means no XP is ever written in the background.
 The plan listed `fl_chart`. For simple daily bars, plain Flutter boxes are
 enough, so no package was added (fewer dependencies, smaller web build). If
 line charts or touch tooltips are needed later, `fl_chart` can still be added.
+
+## 28. Router guard only on profile appear/disappear (milestone 9)
+`refreshListenable` now changes only when the user gains or loses a profile
+(onboarding finished, data reset), not on every profile edit.
+
+## 29. Arabic amounts in words (milestone 9)
+Arabic strings say "نقطة خبرة" instead of "XP" next to numbers, because a
+Latin word after a number breaks the right-to-left order.

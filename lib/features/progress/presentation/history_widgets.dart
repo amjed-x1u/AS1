@@ -163,7 +163,7 @@ class ActivityTile extends StatelessWidget {
         '${locale.formatTimeOfDay(TimeOfDay.fromDateTime(time))}',
       ),
       trailing: Text(
-        '+${event.amount} XP',
+        l10n.xpGained(event.amount),
         style: text.titleSmall?.copyWith(color: AppColors.study),
       ),
     );

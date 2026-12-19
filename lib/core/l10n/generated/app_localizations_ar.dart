@@ -546,12 +546,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String xpActionLine(int xp) {
-    return 'التطبيق: +$xp XP';
+    return 'التطبيق: +$xp نقطة خبرة';
   }
 
   @override
   String xpReflectionLine(int xp) {
-    return 'التأمّل: +$xp XP';
+    return 'التأمّل: +$xp نقطة خبرة';
   }
 
   @override
@@ -594,7 +594,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String xpReviewLine(int xp) {
-    return 'المراجعة: +$xp XP';
+    return 'المراجعة: +$xp نقطة خبرة';
   }
 
   @override
@@ -637,7 +637,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get trainXpNote =>
-      'تمرين واحد في اليوم يمنح XP. أيام الراحة لا تُنقص نقاطك أبدًا.';
+      'تمرين واحد في اليوم يمنح نقاط خبرة. أيام الراحة لا تُنقص نقاطك أبدًا.';
 
   @override
   String get trainRestricted =>
@@ -733,12 +733,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String xpWorkoutLine(int xp) {
-    return 'التمرين: +$xp XP';
+    return 'التمرين: +$xp نقطة خبرة';
   }
 
   @override
   String get xpWorkoutTooShort =>
-      'أنجز نصف المجموعات على الأقل لتحصل على XP. تم حفظ التمرين على أي حال.';
+      'أنجز نصف المجموعات على الأقل لتحصل على نقاط الخبرة. تم حفظ التمرين على أي حال.';
 
   @override
   String get xpWorkoutLimit =>
@@ -794,10 +794,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get questGo => 'ابدأ';
 
   @override
-  String get questClaim => 'احصل على +20 XP';
+  String get questClaim => 'احصل على +20 نقطة خبرة';
 
   @override
-  String get questClaimed => 'تم الحصول على +20 XP';
+  String get questClaimed => 'تم الحصول على +20 نقطة خبرة';
 
   @override
   String get questsAllDone => 'أنجزت كل المهام. نراك غدًا!';
@@ -810,7 +810,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get todayStatsTitle => 'اليوم حتى الآن';
 
   @override
-  String get statXpToday => 'XP اليوم';
+  String get statXpToday => 'نقاط اليوم';
 
   @override
   String get statFocusMinutes => 'دقائق التركيز';
@@ -824,7 +824,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get historyTitle => 'XP عبر الوقت';
+  String get historyTitle => 'نقاط الخبرة عبر الوقت';
 
   @override
   String get range7 => '7 أيام';
@@ -834,12 +834,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String historyTotal(int xp) {
-    return '$xp XP في هذه الفترة';
+    return '$xp نقطة خبرة في هذه الفترة';
   }
 
   @override
   String chartSemantics(int days, int xp) {
-    return 'XP لكل يوم خلال آخر $days يومًا، والمجموع $xp XP';
+    return 'نقاط الخبرة لكل يوم خلال آخر $days يومًا، والمجموع $xp نقطة خبرة';
   }
 
   @override
@@ -889,4 +889,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get totalActiveDays => 'أيام النشاط';
+
+  @override
+  String get deleteSubject => 'احذف المادة';
+
+  @override
+  String deleteSubjectTitle(String name) {
+    return 'حذف $name؟';
+  }
+
+  @override
+  String get deleteSubjectBody =>
+      'ستُحذف جلسات التركيز الخاصة بها أيضًا. نقاط الخبرة التي حصلت عليها تبقى.';
+
+  @override
+  String get editProfile => 'تعديل الملف الشخصي';
+
+  @override
+  String get cautionSwitch => 'التمرين بحذر';
+
+  @override
+  String get cautionSwitchBody =>
+      'فعّل هذا إذا أخبرك طبيب بالحد من التمارين، أو إذا شعرت بألم في الصدر أو إغماء أو دوخة عند النشاط. ستحصل على الخطط اللطيفة فقط.';
+
+  @override
+  String get profileSaved => 'تم حفظ الملف الشخصي';
+
+  @override
+  String questBonus(int xp, String attribute) {
+    return '+$xp نقطة خبرة · $attribute';
+  }
 }

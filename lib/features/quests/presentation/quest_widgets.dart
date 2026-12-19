@@ -99,7 +99,7 @@ class _QuestTileState extends ConsumerState<QuestTile> {
                   Text(quest.hint(l10n), style: text.bodyMedium),
                   const SizedBox(height: 2),
                   Text(
-                    '+20 XP · ${quest.attribute.label(l10n)}',
+                    l10n.questBonus(20, quest.attribute.label(l10n)),
                     style: text.labelMedium?.copyWith(color: color),
                   ),
                 ],

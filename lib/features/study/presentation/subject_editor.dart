@@ -50,6 +50,31 @@ class _SubjectEditorState extends ConsumerState<_SubjectEditor> {
     if (mounted) Navigator.pop(context);
   }
 
+  Future<void> _delete() async {
+    final l10n = AppLocalizations.of(context);
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.deleteSubjectTitle(widget.subject!.name)),
+        content: Text(l10n.deleteSubjectBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: TextButton.styleFrom(foregroundColor: AppColors.error),
+            child: Text(l10n.delete),
+          ),
+        ],
+      ),
+    );
+    if (sure != true) return;
+    await ref.read(studyRepositoryProvider).deleteSubject(widget.subject!.id);
+    if (mounted) Navigator.pop(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -121,6 +146,15 @@ class _SubjectEditorState extends ConsumerState<_SubjectEditor> {
             label: l10n.save,
             onPressed: _name.text.trim().isEmpty ? null : _save,
           ),
+          if (widget.subject != null)
+            Center(
+              child: TextButton.icon(
+                onPressed: _delete,
+                style: TextButton.styleFrom(foregroundColor: AppColors.error),
+                icon: const Icon(Icons.delete_outline),
+                label: Text(l10n.deleteSubject),
+              ),
+            ),
         ],
       ),
     );

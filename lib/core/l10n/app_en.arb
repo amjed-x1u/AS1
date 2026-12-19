@@ -513,5 +513,30 @@
   "activityReflection": "Reflection",
   "activityCardReview": "Card review",
   "activityQuest": "Daily quest",
-  "totalActiveDays": "Active days"
+  "totalActiveDays": "Active days",
+  "deleteSubject": "Delete subject",
+  "deleteSubjectTitle": "Delete {name}?",
+  "@deleteSubjectTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteSubjectBody": "Its focus sessions are deleted too. XP you already earned stays.",
+  "editProfile": "Edit profile",
+  "cautionSwitch": "Exercise with caution",
+  "cautionSwitchBody": "Turn this on if a doctor told you to limit exercise, or you feel chest pain, faintness or dizziness when active. You will only get gentle plans.",
+  "profileSaved": "Profile saved",
+  "questBonus": "+{xp} XP · {attribute}",
+  "@questBonus": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "attribute": {
+        "type": "String"
+      }
+    }
+  }
 }

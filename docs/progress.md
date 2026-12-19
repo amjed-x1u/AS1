@@ -13,8 +13,8 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
 | M6 Workouts | Done (2026-12-19) |
 | M7 Quests and dashboard | Done (2026-12-19) |
 | M8 Progress history | Done (2026-12-19) |
-| M9 Polish and user test | Next |
-| M10 Supabase sign-in | Not started |
+| M9 Polish | Done (2026-12-19); user test still to do |
+| M10 Supabase sign-in | Next (needs your decision on hosting and accounts) |
 
 ## M1 App skeleton
 
@@ -221,3 +221,24 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
 - **Known limitations:** no week-by-week or per-subject charts yet; no data
   export.
 - **Next:** M9, polish and a small user test.
+
+## M9 Polish
+
+- **Objective:** fix rough edges found while building M5 to M8.
+- **Built:**
+    - Settings → Your profile opens **Edit profile**: name, goals, fitness
+      level, equipment and "Exercise with caution". Workout suggestions and
+      quests follow the new answers right away. Age is not editable.
+    - **Delete a subject** from its edit sheet (asks first). Its sessions
+      are deleted; XP already earned stays.
+    - Arabic: amounts now read "+20 نقطة خبرة" everywhere. Mixing "+20" with
+      the Latin "XP" made Arabic show "XP 20+".
+    - Fix: after saving the profile, the router re-ran its guard and kept an
+      invisible page, so Back needed two taps. The guard now only re-runs
+      when a profile appears or disappears.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (83 tests pass):
+  subject delete keeps XP and other subjects, delete asks first, editing the
+  profile saves and changes the suggested workout, and Back works with one tap.
+  Today, Progress and the workout screens checked in Arabic in Chrome.
+- **Still to do:** a short test with real users (the plan's M9 user test)
+  needs you.

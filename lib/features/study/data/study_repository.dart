@@ -11,6 +11,9 @@ abstract interface class StudyRepository {
   Future<Subject> addSubject(String name, int colorIndex);
   Future<void> updateSubject(Subject subject);
 
+  /// Deletes a subject and its sessions. XP already earned is kept.
+  Future<void> deleteSubject(int id);
+
   /// Saves a finished session and returns it with its new id.
   Future<StudySession> saveSession({
     required int subjectId,
@@ -60,6 +63,14 @@ class DriftStudyRepository implements StudyRepository {
           colorIndex: Value(subject.colorIndex),
         ),
       );
+
+  @override
+  Future<void> deleteSubject(int id) => _db.transaction(() async {
+    await (_db.delete(
+      _db.studySessions,
+    )..where((s) => s.subjectId.equals(id))).go();
+    await (_db.delete(_db.subjects)..where((s) => s.id.equals(id))).go();
+  });
 
   @override
   Future<StudySession> saveSession({
