@@ -151,3 +151,8 @@ line charts or touch tooltips are needed later, `fl_chart` can still be added.
 ## 29. Arabic amounts in words (milestone 9)
 Arabic strings say "نقطة خبرة" instead of "XP" next to numbers, because a
 Latin word after a number breaks the right-to-left order.
+
+## 30. Automatic checks on GitHub (after milestone 9)
+`.github/workflows/checks.yml` runs `flutter analyze`, `flutter test` and a
+web build on every push and pull request, with the same Flutter version as
+your PC (3.50.3). A red cross on a pull request means something broke.
