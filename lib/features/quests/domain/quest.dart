@@ -1,4 +1,5 @@
-/// Daily quests: three small goals for today, chosen from the user's goals.
+/// Daily quests: three small goals for today, chosen from the user's goals
+/// and the date.
 ///
 /// A quest is finished by doing the real activity (the XP ledger shows it),
 /// then the user claims a 20 XP bonus. Nothing is lost if a quest is missed.
@@ -23,6 +24,9 @@ enum QuestKind {
 
   /// A workout that counts (at least half the sets).
   workout,
+
+  /// The daily check-in (mood, energy, sleep): the mind quest.
+  checkIn,
 }
 
 class Quest {
@@ -38,6 +42,7 @@ class Quest {
     QuestKind.focus25 => Attribute.focus,
     QuestKind.selfTest => Attribute.discipline,
     QuestKind.workout => Attribute.strength,
+    QuestKind.checkIn => Attribute.discipline,
   };
 
   /// Whether [today]'s rewards (from the XP ledger) show the quest was done.
@@ -48,6 +53,7 @@ class Quest {
       QuestKind.focus25 => e.source == XpSource.focusSession && e.amount >= 25,
       QuestKind.selfTest => e.source == XpSource.selfTest,
       QuestKind.workout => e.source == XpSource.workout,
+      QuestKind.checkIn => e.source == XpSource.checkIn,
     },
   );
 
@@ -70,21 +76,35 @@ class Quest {
 }
 
 abstract final class QuestPlanner {
-  /// Today's three quests: always one to learn, one to study, one to move.
+  /// Today's three quests: one to learn, one to study, and a third that
+  /// changes from day to day.
   ///
   /// Learning: a new card, or a review once every card is done.
-  /// Moving: a workout, unless the user did not pick fitness as a goal; then
-  /// a self-test instead, so nobody is pushed to train.
+  /// Third quest: a workout (users with a fitness goal) or a self-test
+  /// (everyone else) on even days, and the daily check-in on odd days. So
+  /// every other day is free of a workout quest, as rest days matter, and
+  /// the mind pillar gets its own quest. Days are counted from the calendar
+  /// date, so the quests stay the same all day.
   static List<Quest> forToday({
     required UserProfile profile,
     required bool hasNewCards,
+    required DateTime day,
   }) => [
     Quest(hasNewCards ? QuestKind.learnCard : QuestKind.reviewCard),
     const Quest(QuestKind.focus25),
     Quest(
-      profile.goals.contains(Goal.fitness)
+      isCheckInDay(day)
+          ? QuestKind.checkIn
+          : profile.goals.contains(Goal.fitness)
           ? QuestKind.workout
           : QuestKind.selfTest,
     ),
   ];
+
+  /// Odd calendar days (counted from 1970-01-01) are check-in days.
+  static bool isCheckInDay(DateTime day) =>
+      DateTime.utc(day.year, day.month, day.day).millisecondsSinceEpoch ~/
+          Duration.millisecondsPerDay %
+          2 ==
+      1;
 }

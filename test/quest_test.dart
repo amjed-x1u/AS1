@@ -14,6 +14,7 @@ import 'package:student_system/features/progression/domain/progression.dart';
 import 'package:student_system/features/progression/domain/xp_rules.dart';
 import 'package:student_system/features/quests/application/quest_providers.dart';
 import 'package:student_system/features/quests/domain/quest.dart';
+import 'package:student_system/features/quests/presentation/quest_widgets.dart';
 
 import 'helpers.dart';
 
@@ -27,15 +28,21 @@ XpEvent event(XpSource source, int amount, {String id = 'x'}) => XpEvent(
 
 void main() {
   group('QuestPlanner', () {
-    List<QuestKind> kinds(Set<Goal> goals, {bool hasNewCards = true}) =>
-        QuestPlanner.forToday(
-          profile: UserProfile(
-            ageRange: AgeRange.age18to24,
-            goals: goals,
-            createdAt: DateTime(2026, 12, 19),
-          ),
-          hasNewCards: hasNewCards,
-        ).map((q) => q.kind).toList();
+    final evenDay = DateTime(2026, 12, 19, 10);
+    final oddDay = DateTime(2026, 12, 20, 10);
+    List<QuestKind> kinds(
+      Set<Goal> goals, {
+      bool hasNewCards = true,
+      DateTime? day,
+    }) => QuestPlanner.forToday(
+      profile: UserProfile(
+        ageRange: AgeRange.age18to24,
+        goals: goals,
+        createdAt: DateTime(2026, 12, 19),
+      ),
+      hasNewCards: hasNewCards,
+      day: day ?? evenDay,
+    ).map((q) => q.kind).toList();
 
     test('learn, focus and move for users with a fitness goal', () {
       expect(kinds({Goal.study, Goal.fitness}), [
@@ -47,6 +54,36 @@ void main() {
 
     test('no workout quest without a fitness goal', () {
       expect(kinds({Goal.study}).last, QuestKind.selfTest);
+    });
+
+    test('every other day the third quest is the check-in instead', () {
+      expect(kinds({Goal.study, Goal.fitness}, day: oddDay), [
+        QuestKind.learnCard,
+        QuestKind.focus25,
+        QuestKind.checkIn,
+      ]);
+      expect(kinds({Goal.study}, day: oddDay).last, QuestKind.checkIn);
+      // The day after a check-in day brings the workout back.
+      expect(
+        kinds({Goal.fitness}, day: oddDay.add(const Duration(days: 1))).last,
+        QuestKind.workout,
+      );
+    });
+
+    test('the quests stay the same all day long', () {
+      final morning = DateTime(2026, 12, 20, 0, 5);
+      final night = DateTime(2026, 12, 20, 23, 55);
+      expect(QuestPlanner.isCheckInDay(morning), isTrue);
+      expect(QuestPlanner.isCheckInDay(night), isTrue);
+      // Two days in a row never get the same third quest.
+      for (var i = 0; i < 60; i++) {
+        final d = DateTime(2026, 1, 1).add(Duration(days: i));
+        final next = DateTime(d.year, d.month, d.day + 1);
+        expect(
+          QuestPlanner.isCheckInDay(d),
+          isNot(QuestPlanner.isCheckInDay(next)),
+        );
+      }
     });
 
     test('a review quest once every card is done', () {
@@ -67,6 +104,12 @@ void main() {
     test('each quest looks for its own activity', () {
       final events = [event(XpSource.workout, 30)];
       expect(const Quest(QuestKind.workout).isDoneBy(events), isTrue);
+      expect(const Quest(QuestKind.checkIn).isDoneBy(events), isFalse);
+      expect(
+        const Quest(QuestKind.checkIn)
+            .isDoneBy([event(XpSource.checkIn, XpRules.checkInXp)]),
+        isTrue,
+      );
       expect(const Quest(QuestKind.learnCard).isDoneBy(events), isFalse);
       expect(
         const Quest(QuestKind.learnCard)
@@ -170,5 +213,30 @@ void main() {
     expect(find.text('+20 XP claimed'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('XP today'), -200);
     expect(find.text('50'), findsOneWidget); // 30 workout + 20 bonus
+  });
+
+  testWidgets('the check-in quest opens the check-in and Back returns', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+    final clock = FakeClock(DateTime(2026, 12, 20, 10)); // a check-in day
+    final db = await pumpApp(tester, withProfile: true, clock: clock.call);
+    addTearDown(db.close);
+
+    await tester.scrollUntilVisible(find.text('Check in with yourself'), 200);
+    expect(find.text('Finish a workout'), findsNothing);
+    final tile = find.ancestor(
+      of: find.text('Check in with yourself'),
+      matching: find.byType(QuestTile),
+    );
+    await tester.tap(find.descendant(of: tile, matching: find.text('Go')));
+    await settle(tester);
+    expect(appBarTitle('Daily check-in'), findsOneWidget);
+
+    await tester.tap(find.byType(BackButton));
+    await settle(tester);
+    expect(appBarTitle('Today'), findsOneWidget);
   });
 }

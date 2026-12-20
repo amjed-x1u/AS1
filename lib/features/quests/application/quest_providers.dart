@@ -42,6 +42,7 @@ final todayQuestsProvider = Provider<List<QuestStatus>>((ref) {
   final quests = QuestPlanner.forToday(
     profile: profile,
     hasNewCards: cards.any((c) => !progress.containsKey(c.id)),
+    day: now,
   );
   return [
     for (final q in quests)

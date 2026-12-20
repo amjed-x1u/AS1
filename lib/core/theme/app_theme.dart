@@ -28,14 +28,26 @@ abstract final class AppTheme {
               onSurfaceVariant: c.textSecondary,
               outline: c.outline,
               error: c.error,
-              // Material's default light containers are purple and teal; use
-              // pale versions of the pillar colors.
-              primaryContainer: isDark ? null : const Color(0xFFD9E4F8),
-              onPrimaryContainer: isDark ? null : const Color(0xFF0F2E66),
-              secondaryContainer: isDark ? null : const Color(0xFFD3EEDF),
-              onSecondaryContainer: isDark ? null : const Color(0xFF0A3D26),
-              tertiaryContainer: isDark ? null : const Color(0xFFE6DEFA),
-              onTertiaryContainer: isDark ? null : const Color(0xFF2E1A6B),
+              // Material's default containers are purple and teal; use
+              // deep (dark theme) or pale (light theme) pillar colors.
+              primaryContainer: isDark
+                  ? const Color(0xFF1E3A66)
+                  : const Color(0xFFD9E4F8),
+              onPrimaryContainer: isDark
+                  ? const Color(0xFFD6E4FF)
+                  : const Color(0xFF0F2E66),
+              secondaryContainer: isDark
+                  ? const Color(0xFF15402C)
+                  : const Color(0xFFD3EEDF),
+              onSecondaryContainer: isDark
+                  ? const Color(0xFFC8F2DC)
+                  : const Color(0xFF0A3D26),
+              tertiaryContainer: isDark
+                  ? const Color(0xFF3A2D66)
+                  : const Color(0xFFE6DEFA),
+              onTertiaryContainer: isDark
+                  ? const Color(0xFFE6DEFF)
+                  : const Color(0xFF2E1A6B),
             );
 
     final base = ThemeData(

@@ -2518,6 +2518,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Same as device'**
   String get themeSystem;
+
+  /// No description provided for @questCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in with yourself'**
+  String get questCheckIn;
+
+  /// No description provided for @questCheckInHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Note your mood, energy and sleep. About 20 seconds.'**
+  String get questCheckInHint;
 }
 
 class _AppLocalizationsDelegate

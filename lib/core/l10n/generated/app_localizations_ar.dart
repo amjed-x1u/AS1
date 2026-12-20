@@ -1449,4 +1449,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get themeSystem => 'مثل الجهاز';
+
+  @override
+  String get questCheckIn => 'سجّل حالك اليوم';
+
+  @override
+  String get questCheckInHint => 'سجّل مزاجك وطاقتك ونومك. نحو 20 ثانية.';
 }
