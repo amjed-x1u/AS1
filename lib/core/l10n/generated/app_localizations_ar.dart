@@ -1520,4 +1520,49 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get noSavedCards =>
       'لا توجد بطاقات محفوظة بعد. افتح بطاقة واضغط على علامة الحفظ في الأعلى لتبقى هنا.';
+
+  @override
+  String get examsTitle => 'الاختبارات';
+
+  @override
+  String get addExam => 'أضف اختبارًا';
+
+  @override
+  String get examsEmpty =>
+      'أضف اختبارًا قادمًا لترى كم يومًا بقي. توزيع الدراسة على تلك الأيام أفضل من الحفظ المكثّف في آخر لحظة.';
+
+  @override
+  String get examName => 'اسم الاختبار، مثل نهائي الرياضيات';
+
+  @override
+  String get changeDate => 'غيّر التاريخ';
+
+  @override
+  String get examToday => 'اليوم';
+
+  @override
+  String get examTomorrow => 'غدًا';
+
+  @override
+  String examInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      many: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+      zero: '0 يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deleteExam => 'احذف الاختبار';
+
+  @override
+  String deleteExamTitle(String name) {
+    return 'حذف \"$name\"؟';
+  }
 }

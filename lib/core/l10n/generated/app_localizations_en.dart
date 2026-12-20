@@ -1519,4 +1519,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noSavedCards =>
       'No saved cards yet. Open a card and tap the bookmark at the top to keep it here.';
+
+  @override
+  String get examsTitle => 'Exams';
+
+  @override
+  String get addExam => 'Add exam';
+
+  @override
+  String get examsEmpty =>
+      'Add an upcoming exam to see how many days are left. Spreading your study over those days works better than cramming.';
+
+  @override
+  String get examName => 'Exam name, for example Maths final';
+
+  @override
+  String get changeDate => 'Change date';
+
+  @override
+  String get examToday => 'Today';
+
+  @override
+  String get examTomorrow => 'Tomorrow';
+
+  @override
+  String examInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deleteExam => 'Delete exam';
+
+  @override
+  String deleteExamTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
 }

@@ -236,3 +236,12 @@ Rolling weeks match the weekly goals and never drop to zero on a Monday. A
 higher number gets a small green arrow; a lower one gets nothing, because
 lighter weeks (rest, exams, illness) are normal and the plan avoids guilt.
 It is calculated from stored data; no new table and no XP.
+
+## 41. Exams are their own small table, without a subject link (after M9)
+An exam countdown needs a name and a day, nothing more. Linking each exam
+to a subject would mean changing the subject editor and deciding what
+happens to exams when a subject is deleted; a free name ("Maths final")
+covers the same need. One new table (schema 9) with a migration step; it
+is part of backups and reset. Past exams are kept but hidden. The add
+sheet suggests 14 days ahead, and the countdown turns amber in the last
+week. No XP.

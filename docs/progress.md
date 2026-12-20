@@ -643,3 +643,16 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   pass): saving, unsaving and reading back after a restart; reset forgets
   saved cards and the theme (this test failed before the fix); saving from
   a card and filtering on Learn. Checked in the Arabic web build.
+
+## Exam countdowns (after M9)
+
+- **Built:** an "Exams" section on the Study tab: add an exam (name and
+  date, 14 days ahead by default), see "Today", "Tomorrow" or "N days",
+  soonest first, amber in the last week; delete with a confirmation.
+  Past exams are hidden. New table, schema version 9 (decision 41).
+- **Tested:** `flutter analyze` (no issues), `flutter test` (162 tests
+  pass): days counted by calendar date, sorting and hiding past exams,
+  saving/deleting and restoring from a backup, Arabic plural forms, the
+  upgrade from version 1 creating the table, and adding and deleting an
+  exam on the Study tab. Checked in the Arabic web build on a profile saved
+  with schema 8: it upgraded, kept its data, and adding an exam works.

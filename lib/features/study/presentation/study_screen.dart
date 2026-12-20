@@ -8,13 +8,15 @@ import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/tab_page.dart';
 import '../application/active_focus.dart';
+import '../../exams/presentation/exam_widgets.dart';
 import '../../flashcards/presentation/flashcards_due_card.dart';
 import '../application/study_providers.dart';
 import '../domain/study.dart';
 import 'resume_focus_card.dart';
 import 'subject_editor.dart';
 
-/// The Study tab: today's focus time and the user's subjects.
+/// The Study tab: today's focus time, exam countdowns and the user's
+/// subjects.
 ///
 /// Tapping a subject opens a focus session for it.
 class StudyScreen extends ConsumerWidget {
@@ -74,6 +76,8 @@ class StudyScreen extends ConsumerWidget {
             ),
           ),
           const FlashcardsDueCard(),
+          const SizedBox(height: AppSpacing.lg),
+          const ExamsSection(),
           const SizedBox(height: AppSpacing.lg),
           Text(l10n.subjectsTitle, style: text.titleMedium),
           const SizedBox(height: AppSpacing.sm),
