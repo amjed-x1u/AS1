@@ -877,5 +877,21 @@
   "themeLight": "Light",
   "themeSystem": "Same as device",
   "questCheckIn": "Check in with yourself",
-  "questCheckInHint": "Note your mood, energy and sleep. About 20 seconds."
+  "questCheckInHint": "Note your mood, energy and sleep. About 20 seconds.",
+  "weekReportTitle": "This week",
+  "weekReportNote": "The last 7 days, next to the 7 days before. Lighter weeks are normal; rest counts too.",
+  "weekXp": "XP earned",
+  "weekFocus": "Focus minutes",
+  "weekWorkouts": "Workouts",
+  "weekCards": "Cards put into action",
+  "weekActiveDays": "Active days",
+  "weekLastWeek": "Last week: {value}",
+  "weekMore": "More than last week",
+  "@weekLastWeek": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

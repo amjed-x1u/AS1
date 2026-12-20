@@ -2530,6 +2530,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Note your mood, energy and sleep. About 20 seconds.'**
   String get questCheckInHint;
+
+  /// No description provided for @weekReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get weekReportTitle;
+
+  /// No description provided for @weekReportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The last 7 days, next to the 7 days before. Lighter weeks are normal; rest counts too.'**
+  String get weekReportNote;
+
+  /// No description provided for @weekXp.
+  ///
+  /// In en, this message translates to:
+  /// **'XP earned'**
+  String get weekXp;
+
+  /// No description provided for @weekFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus minutes'**
+  String get weekFocus;
+
+  /// No description provided for @weekWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts'**
+  String get weekWorkouts;
+
+  /// No description provided for @weekCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards put into action'**
+  String get weekCards;
+
+  /// No description provided for @weekActiveDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Active days'**
+  String get weekActiveDays;
+
+  /// No description provided for @weekLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Last week: {value}'**
+  String weekLastWeek(String value);
+
+  /// No description provided for @weekMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More than last week'**
+  String get weekMore;
 }
 
 class _AppLocalizationsDelegate

@@ -405,5 +405,14 @@
   "themeLight": "فاتح",
   "themeSystem": "مثل الجهاز",
   "questCheckIn": "سجّل حالك اليوم",
-  "questCheckInHint": "سجّل مزاجك وطاقتك ونومك. نحو 20 ثانية."
+  "questCheckInHint": "سجّل مزاجك وطاقتك ونومك. نحو 20 ثانية.",
+  "weekReportTitle": "هذا الأسبوع",
+  "weekReportNote": "آخر 7 أيام بجانب الأيام السبعة التي قبلها. الأسابيع الأخف طبيعية، والراحة لها قيمتها أيضًا.",
+  "weekXp": "نقاط الخبرة",
+  "weekFocus": "دقائق التركيز",
+  "weekWorkouts": "التمارين",
+  "weekCards": "بطاقات طبّقتها",
+  "weekActiveDays": "أيام النشاط",
+  "weekLastWeek": "الأسبوع الماضي: {value}",
+  "weekMore": "أكثر من الأسبوع الماضي"
 }
