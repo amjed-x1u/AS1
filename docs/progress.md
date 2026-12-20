@@ -630,3 +630,16 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   pass): same idea all day and a new one tomorrow, unfinished cards first,
   every card taking a turn once all are done, no cards, and opening the
   card from Today. Checked in the Arabic web build.
+
+## Saved cards (after M9)
+
+- **Built:** a bookmark button on every Knowledge Card saves it; the Learn
+  tab has a "Saved (N)" filter that shows only saved cards, with a hint
+  when none are saved. Saved ids live in app settings (key `savedCards`),
+  so they are in backups and removed by "Reset all data".
+- **Fixed:** "Reset all data" and "Restore from backup" now also reload the
+  theme choice (before, the old theme stayed until the app restarted).
+- **Tested:** `flutter analyze` (no issues), `flutter test` (157 tests
+  pass): saving, unsaving and reading back after a restart; reset forgets
+  saved cards and the theme (this test failed before the fix); saving from
+  a card and filtering on Learn. Checked in the Arabic web build.

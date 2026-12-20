@@ -1504,4 +1504,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ideaReadAgain => 'Read it again';
+
+  @override
+  String get saveCard => 'Save this card';
+
+  @override
+  String get unsaveCard => 'Remove from saved';
+
+  @override
+  String savedCardsFilter(int count) {
+    return 'Saved ($count)';
+  }
+
+  @override
+  String get noSavedCards =>
+      'No saved cards yet. Open a card and tap the bookmark at the top to keep it here.';
 }

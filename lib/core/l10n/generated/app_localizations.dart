@@ -2620,6 +2620,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Read it again'**
   String get ideaReadAgain;
+
+  /// No description provided for @saveCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this card'**
+  String get saveCard;
+
+  /// No description provided for @unsaveCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get unsaveCard;
+
+  /// No description provided for @savedCardsFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved ({count})'**
+  String savedCardsFilter(int count);
+
+  /// No description provided for @noSavedCards.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved cards yet. Open a card and tap the bookmark at the top to keep it here.'**
+  String get noSavedCards;
 }
 
 class _AppLocalizationsDelegate

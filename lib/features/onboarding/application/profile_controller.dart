@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../knowledge/application/saved_cards_controller.dart';
 import '../../settings/application/locale_controller.dart';
+import '../../settings/application/theme_controller.dart';
 import '../../settings/data/settings_repository.dart';
 import '../data/profile_repository.dart';
 import '../domain/user_profile.dart';
@@ -20,17 +22,23 @@ class ProfileController extends AsyncNotifier<UserProfile?> {
 
   /// Reads the profile and language again, after a backup was restored.
   Future<void> reload() async {
-    ref.invalidate(localeControllerProvider);
-    ref.invalidate(onboardingDraftProvider);
+    _forgetSettings();
     state = AsyncData(await ref.read(profileRepositoryProvider).load());
   }
 
   /// Deletes the profile and every setting, then starts over at onboarding.
   Future<void> resetAllData() async {
     await ref.read(settingsRepositoryProvider).resetAllData();
-    ref.invalidate(localeControllerProvider);
-    ref.invalidate(onboardingDraftProvider);
+    _forgetSettings();
     state = const AsyncData(null);
+  }
+
+  /// Settings held in memory are read again from the database.
+  void _forgetSettings() {
+    ref.invalidate(localeControllerProvider);
+    ref.invalidate(themeControllerProvider);
+    ref.invalidate(savedCardsProvider);
+    ref.invalidate(onboardingDraftProvider);
   }
 }
 

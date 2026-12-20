@@ -12,6 +12,7 @@ import '../../progression/domain/progression.dart';
 import '../../progression/presentation/progression_widgets.dart';
 import '../application/card_flow_controller.dart';
 import '../application/knowledge_providers.dart';
+import '../application/saved_cards_controller.dart';
 import '../domain/card_progress.dart';
 import '../domain/knowledge_card.dart';
 import 'knowledge_widgets.dart';
@@ -52,6 +53,7 @@ class CardScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(card?.title.of(lang) ?? ''),
         automaticallyImplyLeading: flow.step != CardStep.done,
+        actions: [if (card != null) _SaveButton(cardId: card.id)],
       ),
       body: SafeArea(child: body),
     );
@@ -507,6 +509,27 @@ class _CompletedView extends StatelessWidget {
         const SizedBox(height: AppSpacing.lg),
         SourcesList(card: card),
       ],
+    );
+  }
+}
+
+/// Saves the card to the "Saved" list on the Learn tab, or removes it.
+class _SaveButton extends ConsumerWidget {
+  const _SaveButton({required this.cardId});
+
+  final String cardId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final saved =
+        ref.watch(savedCardsProvider).value?.contains(cardId) ?? false;
+    return IconButton(
+      tooltip: saved ? l10n.unsaveCard : l10n.saveCard,
+      isSelected: saved,
+      icon: const Icon(Icons.bookmark_border),
+      selectedIcon: Icon(Icons.bookmark, color: context.colors.discipline),
+      onPressed: () => ref.read(savedCardsProvider.notifier).toggle(cardId),
     );
   }
 }
