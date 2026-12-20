@@ -7,6 +7,7 @@ import '../../progression/application/progression_service.dart';
 import '../../progression/domain/progression.dart';
 import '../../progression/domain/xp_rules.dart';
 import '../data/study_repository.dart';
+import 'active_focus.dart';
 
 /// The steps of one focus session, in order.
 enum FocusPhase { setup, running, paused, checkout, done }
@@ -97,7 +98,8 @@ class FocusState {
 /// then saving and XP.
 ///
 /// It is an `autoDispose.family` provider: there is one controller per
-/// subject, and it is thrown away when the focus screen closes.
+/// subject, and it is thrown away when the focus screen closes. The open
+/// session itself is kept in [activeFocusProvider], so it can be continued.
 class FocusController extends Notifier<FocusState> {
   FocusController(this.subjectId);
 
@@ -109,8 +111,64 @@ class FocusController extends Notifier<FocusState> {
   @override
   FocusState build() {
     ref.onDispose(() => _ticker?.cancel());
-    return FocusState(now: _now());
+    // The saved session may still be loading from the database. Listening
+    // (not just reading) keeps that going and tells us when it is known.
+    ref.listen(activeFocusProvider, (_, next) {
+      final saved = next.value;
+      if (state.phase == FocusPhase.setup && saved?.subjectId == subjectId) {
+        state = _restored(saved);
+      }
+    });
+    return _restored(ref.read(activeFocusProvider).value);
   }
+
+  /// The state for a saved session of this subject, or a fresh setup.
+  FocusState _restored(ActiveFocus? saved) {
+    final now = _now();
+    if (saved == null || saved.subjectId != subjectId) {
+      return FocusState(now: now);
+    }
+    final open = FocusState(
+      phase: saved.atCheckout
+          ? FocusPhase.checkout
+          : saved.runningSince == null
+          ? FocusPhase.paused
+          : FocusPhase.running,
+      plannedMinutes: saved.plannedMinutes,
+      startedAt: saved.startedAt,
+      focusedBefore: saved.focusedBefore,
+      runningSince: saved.runningSince,
+      now: now,
+    );
+    if (open.phase != FocusPhase.running) return open;
+    // The countdown ended while the app was closed.
+    if (open.remaining == Duration.zero) return _atCheckout(open);
+    _startTicking();
+    return open;
+  }
+
+  /// Saves the open session, so a closed or reloaded app can continue it.
+  void _remember() => ref
+      .read(activeFocusProvider.notifier)
+      .save(
+        ActiveFocus(
+          subjectId: subjectId,
+          plannedMinutes: state.plannedMinutes,
+          startedAt: state.startedAt!,
+          focusedBefore: state.focusedBefore,
+          runningSince: state.runningSince,
+          atCheckout: state.phase == FocusPhase.checkout,
+        ),
+      );
+
+  void _forget() => ref.read(activeFocusProvider.notifier).clear(subjectId);
+
+  /// [open] stopped at its time so far, never past the planned length.
+  static FocusState _atCheckout(FocusState open) => open.copyWith(
+    phase: FocusPhase.checkout,
+    focusedBefore: open.focused > open.planned ? open.planned : open.focused,
+    runningSince: () => null,
+  );
 
   void setLength(int minutes) {
     if (state.phase != FocusPhase.setup) return;
@@ -127,6 +185,7 @@ class FocusController extends Notifier<FocusState> {
       now: now,
     );
     _startTicking();
+    _remember();
   }
 
   void pause() {
@@ -140,6 +199,7 @@ class FocusController extends Notifier<FocusState> {
       runningSince: () => null,
       now: now,
     );
+    _remember();
   }
 
   void resume() {
@@ -151,6 +211,7 @@ class FocusController extends Notifier<FocusState> {
       now: now,
     );
     _startTicking();
+    _remember();
   }
 
   /// Stops the countdown and moves to the check-out.
@@ -159,21 +220,15 @@ class FocusController extends Notifier<FocusState> {
       return;
     }
     _ticker?.cancel();
-    final now = _now();
-    final focused = state.copyWith(now: now).focused;
-    final capped = focused > state.planned ? state.planned : focused;
-    state = state.copyWith(
-      phase: FocusPhase.checkout,
-      focusedBefore: capped,
-      runningSince: () => null,
-      now: now,
-    );
+    state = _atCheckout(state.copyWith(now: _now()));
+    _remember();
   }
 
   /// Throws the session away without saving.
   void cancel() {
     _ticker?.cancel();
     state = FocusState(plannedMinutes: state.plannedMinutes, now: _now());
+    _forget();
   }
 
   /// Saves the session and gives XP. [recallNotes] is what the user wrote
@@ -192,6 +247,8 @@ class FocusController extends Notifier<FocusState> {
           recallNotes: (notes == null || notes.isEmpty) ? null : notes,
           selfRating: selfRating,
         );
+    // Forget it right away, so the same session cannot be saved twice.
+    _forget();
 
     final progression = ref.read(progressionServiceProvider);
     final sessionId = 'study-${session.id}';

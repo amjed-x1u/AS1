@@ -18,6 +18,7 @@ import '../../progression/presentation/progression_widgets.dart';
 import '../../quests/application/quest_providers.dart';
 import '../../quests/presentation/quest_widgets.dart';
 import '../../study/application/study_providers.dart';
+import '../../study/presentation/resume_focus_card.dart';
 
 /// The Today tab, the first screen users see: greeting, level, today's
 /// numbers, due reviews and the three daily quests.
@@ -58,6 +59,7 @@ class TodayScreen extends ConsumerWidget {
             style: text.titleMedium?.copyWith(color: AppColors.textSecondary),
           ),
           const SizedBox(height: AppSpacing.md),
+          const ResumeFocusCard(),
           LevelCard(level: summary.level),
           const SizedBox(height: AppSpacing.sm),
           Row(

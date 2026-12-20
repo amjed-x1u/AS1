@@ -1287,4 +1287,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearSearch => 'Clear search';
+
+  @override
+  String focusStillOpen(String subject) {
+    return 'Your $subject session is still open';
+  }
+
+  @override
+  String focusFinishFirst(String subject) {
+    return 'Finish or cancel your $subject session first.';
+  }
 }

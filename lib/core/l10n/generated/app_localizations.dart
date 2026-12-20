@@ -2278,6 +2278,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear search'**
   String get clearSearch;
+
+  /// No description provided for @focusStillOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {subject} session is still open'**
+  String focusStillOpen(String subject);
+
+  /// No description provided for @focusFinishFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish or cancel your {subject} session first.'**
+  String focusFinishFirst(String subject);
 }
 
 class _AppLocalizationsDelegate

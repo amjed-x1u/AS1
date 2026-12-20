@@ -429,3 +429,15 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   Arabic, and with the app file blocked.
 - **Good to know:** browsers pause hidden windows, so the app finishes
   opening only when its window is visible.
+
+## Focus session survives a closed app
+
+- **Built:** the open focus session is saved as a small setting, so closing
+  the app or reloading the page no longer loses it. Today and Study show
+  "Your Math session is still open" with "Keep going". The countdown
+  goes on while the app is closed, up to the planned length; a paused
+  session stays paused. Only one session can be open at a time. Sessions
+  older than 12 hours are forgotten. Notes typed at the check-out are not
+  kept.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (113 tests
+  pass), and a page reload in the middle of a session in Edge.
