@@ -2584,6 +2584,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More than last week'**
   String get weekMore;
+
+  /// No description provided for @myReflections.
+  ///
+  /// In en, this message translates to:
+  /// **'My reflections'**
+  String get myReflections;
+
+  /// No description provided for @reflectionsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'What you wrote after each card, newest first. Tap one to open its card again.'**
+  String get reflectionsIntro;
+
+  /// No description provided for @reflectionsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No reflections yet. Finish a Knowledge Card and write one sentence in its Reflect step; it will appear here.'**
+  String get reflectionsEmpty;
 }
 
 class _AppLocalizationsDelegate

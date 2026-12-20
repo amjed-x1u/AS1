@@ -893,5 +893,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "myReflections": "My reflections",
+  "reflectionsIntro": "What you wrote after each card, newest first. Tap one to open its card again.",
+  "reflectionsEmpty": "No reflections yet. Finish a Knowledge Card and write one sentence in its Reflect step; it will appear here."
 }

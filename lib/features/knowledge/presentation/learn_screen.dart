@@ -58,6 +58,13 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
 
     return TabPage(
       title: l10n.tabLearn,
+      actions: [
+        IconButton(
+          tooltip: l10n.myReflections,
+          icon: const Icon(Icons.edit_note),
+          onPressed: () => context.push(AppRoutes.reflections),
+        ),
+      ],
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.md),
         children: [
