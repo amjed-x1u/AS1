@@ -17,6 +17,7 @@ extension QuestLook on Quest {
     QuestKind.focus25 => l10n.questFocus25,
     QuestKind.selfTest => l10n.questSelfTest,
     QuestKind.workout => l10n.questWorkout,
+    QuestKind.checkIn => l10n.questCheckIn,
   };
 
   String hint(AppLocalizations l10n) => switch (kind) {
@@ -25,6 +26,7 @@ extension QuestLook on Quest {
     QuestKind.focus25 => l10n.questFocus25Hint,
     QuestKind.selfTest => l10n.questSelfTestHint,
     QuestKind.workout => l10n.questWorkoutHint,
+    QuestKind.checkIn => l10n.questCheckInHint,
   };
 
   /// The tab where the quest is done.
@@ -32,7 +34,11 @@ extension QuestLook on Quest {
     QuestKind.learnCard || QuestKind.reviewCard => AppRoutes.learn,
     QuestKind.focus25 || QuestKind.selfTest => AppRoutes.study,
     QuestKind.workout => AppRoutes.train,
+    QuestKind.checkIn => AppRoutes.checkIn,
   };
+
+  /// Tabs are switched to; the check-in opens on top, so Back returns here.
+  bool get opensOnTop => kind == QuestKind.checkIn;
 }
 
 /// One quest: open it, claim its bonus, or see that it was claimed.
@@ -76,7 +82,9 @@ class _QuestTileState extends ConsumerState<QuestTile> {
       );
     } else {
       action = OutlinedButton(
-        onPressed: () => context.go(quest.route),
+        onPressed: () => quest.opensOnTop
+            ? context.push(quest.route)
+            : context.go(quest.route),
         child: Text(l10n.questGo),
       );
     }

@@ -1447,4 +1447,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeSystem => 'Same as device';
+
+  @override
+  String get questCheckIn => 'Check in with yourself';
+
+  @override
+  String get questCheckInHint =>
+      'Note your mood, energy and sleep. About 20 seconds.';
 }

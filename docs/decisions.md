@@ -218,3 +218,13 @@ The light accents are darker than the dark-theme ones so text in them keeps
 4.5:1 contrast on white; tests check this for both palettes. Dark stays the
 default; the choice (Dark, Light, Same as device) is saved in app settings.
 No new package.
+
+## 39. The third daily quest alternates with the check-in (after M9)
+Quests were the same three every day. Now the third one takes turns: a
+workout (or a self-test, for users without a fitness goal) one day, the
+daily check-in the next. This gives the mind pillar a quest, as the plan
+asked, and leaves every other day free of a workout quest, because rest
+days count. The turn is decided by the calendar date (days since
+1970-01-01, odd = check-in), so the quests never change during a day and
+need no storage. No new XP rule: the check-in still pays its own 5 XP, and
+the quest bonus is the usual 20.

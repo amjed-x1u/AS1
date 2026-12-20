@@ -875,5 +875,7 @@
   "settingsTheme": "Theme",
   "themeDark": "Dark",
   "themeLight": "Light",
-  "themeSystem": "Same as device"
+  "themeSystem": "Same as device",
+  "questCheckIn": "Check in with yourself",
+  "questCheckInHint": "Note your mood, energy and sleep. About 20 seconds."
 }

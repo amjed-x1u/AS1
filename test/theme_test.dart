@@ -26,18 +26,6 @@ void main() {
     expect(theme.brightness, Brightness.light);
     expect(theme.scaffoldBackgroundColor, AppPalette.light.background);
     expect(theme.extension<AppPalette>(), AppPalette.light);
-    // "Add subject" and selected filter chips use these containers.
-    // Material's light defaults are purple (0xFF6200EE) and teal (0xFF03DAC6).
-    final s = theme.colorScheme;
-    for (final (on, bg) in [
-      (s.onPrimaryContainer, s.primaryContainer),
-      (s.onSecondaryContainer, s.secondaryContainer),
-      (s.onTertiaryContainer, s.tertiaryContainer),
-    ]) {
-      expect(contrast(on, bg), greaterThanOrEqualTo(4.5));
-    }
-    expect(s.primaryContainer, isNot(const Color(0xFF6200EE)));
-    expect(s.secondaryContainer, isNot(const Color(0xFF03DAC6)));
   });
 
   for (final (name, c) in [
@@ -66,6 +54,30 @@ void main() {
           expect(contrast(accent, bg), greaterThanOrEqualTo(3));
         }
       }
+    });
+  }
+
+  for (final theme in [AppTheme.dark(), AppTheme.light()]) {
+    test('${theme.brightness.name}: containers use the app colors and are '
+        'readable', () {
+      // "Add subject" and selected filter chips use these containers.
+      // Material's defaults are purple and teal.
+      final s = theme.colorScheme;
+      for (final (on, bg) in [
+        (s.onPrimaryContainer, s.primaryContainer),
+        (s.onSecondaryContainer, s.secondaryContainer),
+        (s.onTertiaryContainer, s.tertiaryContainer),
+      ]) {
+        expect(contrast(on, bg), greaterThanOrEqualTo(4.5));
+      }
+      for (final purple in const [
+        Color(0xFF6200EE),
+        Color(0xFFBB86FC),
+        Color(0xFF3700B3),
+      ]) {
+        expect(s.primaryContainer, isNot(purple));
+      }
+      expect(s.secondaryContainer, isNot(const Color(0xFF03DAC6)));
     });
   }
 

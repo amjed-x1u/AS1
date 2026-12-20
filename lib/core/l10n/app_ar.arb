@@ -403,5 +403,7 @@
   "settingsTheme": "المظهر",
   "themeDark": "داكن",
   "themeLight": "فاتح",
-  "themeSystem": "مثل الجهاز"
+  "themeSystem": "مثل الجهاز",
+  "questCheckIn": "سجّل حالك اليوم",
+  "questCheckInHint": "سجّل مزاجك وطاقتك ونومك. نحو 20 ثانية."
 }

@@ -572,3 +572,16 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   a Knowledge Card and Settings in light; dark looks the same as before.
 - **Known limitations:** the web loading screen before the app starts is
   always dark.
+
+## Quest variety and dark-mode buttons (after M9)
+
+- **Built:** the third daily quest now alternates: a workout (or a
+  self-test) one day, "Check in with yourself" the next (decision 39). Its
+  Go button opens the check-in, and Back returns to Today. In dark mode,
+  the "Add subject" button and selected chips use the app's deep blue and
+  green instead of Material's default lilac and teal.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (143 tests
+  pass): quests on even and odd days, the quests staying the same all day,
+  the check-in quest being done by a check-in, its Go and Back buttons, and
+  contrast of the button colors in both themes. Checked in the Arabic web
+  build: Today, Study and Learn in dark.
