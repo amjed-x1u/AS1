@@ -155,6 +155,16 @@ class Flashcards extends Table {
   DateTimeColumn get createdAt => dateTime()();
 }
 
+/// Upcoming exams or tests the user is preparing for, shown as a countdown.
+@DataClassName('ExamRow')
+class Exams extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text().withLength(min: 1, max: 60)();
+
+  /// The exam day (midnight, local time).
+  DateTimeColumn get day => dateTime()();
+}
+
 /// Stores a set of enum values as text, for example `study,fitness`.
 class EnumSetConverter<T extends Enum> extends TypeConverter<Set<T>, String> {
   const EnumSetConverter(this.values);
@@ -188,13 +198,14 @@ class EnumSetConverter<T extends Enum> extends TypeConverter<Set<T>, String> {
     Habits,
     HabitChecks,
     Flashcards,
+    Exams,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openDefault());
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   /// How to update an existing database to the newest version.
   /// Version 2 (milestone 3) added the XP ledger.
@@ -204,6 +215,7 @@ class AppDatabase extends _$AppDatabase {
   /// Version 6 added daily check-ins.
   /// Version 7 added personal habits.
   /// Version 8 added flashcards.
+  /// Version 9 added exams.
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (m, from, to) async {
@@ -220,6 +232,7 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(habitChecks);
       }
       if (from < 8) await m.createTable(flashcards);
+      if (from < 9) await m.createTable(exams);
     },
     // SQLite only checks "references" (foreign keys) when this is on.
     beforeOpen: (details) async {

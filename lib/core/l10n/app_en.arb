@@ -910,5 +910,29 @@
         "type": "int"
       }
     }
+  },
+  "examsTitle": "Exams",
+  "addExam": "Add exam",
+  "examsEmpty": "Add an upcoming exam to see how many days are left. Spreading your study over those days works better than cramming.",
+  "examName": "Exam name, for example Maths final",
+  "changeDate": "Change date",
+  "examToday": "Today",
+  "examTomorrow": "Tomorrow",
+  "examInDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "deleteExam": "Delete exam",
+  "deleteExamTitle": "Delete \"{name}\"?",
+  "@examInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@deleteExamTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

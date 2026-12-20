@@ -2644,6 +2644,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No saved cards yet. Open a card and tap the bookmark at the top to keep it here.'**
   String get noSavedCards;
+
+  /// No description provided for @examsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exams'**
+  String get examsTitle;
+
+  /// No description provided for @addExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Add exam'**
+  String get addExam;
+
+  /// No description provided for @examsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an upcoming exam to see how many days are left. Spreading your study over those days works better than cramming.'**
+  String get examsEmpty;
+
+  /// No description provided for @examName.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam name, for example Maths final'**
+  String get examName;
+
+  /// No description provided for @changeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Change date'**
+  String get changeDate;
+
+  /// No description provided for @examToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get examToday;
+
+  /// No description provided for @examTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get examTomorrow;
+
+  /// No description provided for @examInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String examInDays(int count);
+
+  /// No description provided for @deleteExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete exam'**
+  String get deleteExam;
+
+  /// No description provided for @deleteExamTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String deleteExamTitle(String name);
 }
 
 class _AppLocalizationsDelegate

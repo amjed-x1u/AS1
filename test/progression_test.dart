@@ -216,5 +216,7 @@ void main() {
     final profiles = await db.select(db.profiles).get();
     expect(profiles.single.displayName, 'Lina');
     expect(await DriftXpRepository(db).all(), isEmpty);
+    // The newest table (exams, version 9) is created too.
+    expect(await db.select(db.exams).get(), isEmpty);
   });
 }
