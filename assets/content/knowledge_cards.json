@@ -2522,6 +2522,240 @@
      "url": "https://doi.org/10.1037/0003-066X.57.9.705"
     }
    ]
+  },
+  {
+   "id": "pretest",
+   "topic": "learning",
+   "attribute": "intelligence",
+   "evidence": "emerging",
+   "minutes": 2,
+   "icon": "flag",
+   "title": {
+    "en": "Guess before you learn",
+    "ar": "خمّن قبل أن تتعلّم"
+   },
+   "summary": {
+    "en": "Trying to answer a question before the lesson, even wrongly, can help you learn the answer.",
+    "ar": "محاولة الإجابة عن سؤال قبل الدرس، حتى لو أخطأت، قد تساعدك على تعلّم الإجابة."
+   },
+   "body": {
+    "en": "It sounds odd: how can a test help before you have studied? In experiments, students who first tried to answer questions about a text they had not read yet, and mostly got them wrong, later remembered that material better than students who simply spent the same time studying.\n\nOne likely reason is that a guess makes you curious and shows you what to look for. When the answer appears in the lesson, you notice it and it sticks.\n\nThis is called the pretesting effect. It works best when you soon see the right answers. A wrong guess is not a failure here; it is part of the method.",
+    "ar": "يبدو الأمر غريبًا: كيف يفيد الاختبار قبل أن تدرس؟ في تجارب، طلاب حاولوا أولًا الإجابة عن أسئلة حول نص لم يقرؤوه بعد، وأخطأوا في معظمها، تذكّروا تلك المادة لاحقًا أفضل من طلاب قضوا الوقت نفسه في الدراسة فقط.\n\nأحد الأسباب المحتملة أن التخمين يثير فضولك ويُريك ما الذي تبحث عنه، فعندما تظهر الإجابة في الدرس تلاحظها وتبقى في ذاكرتك.\n\nيُسمّى هذا تأثير الاختبار المسبق، ويعمل بشكل أفضل عندما ترى الإجابات الصحيحة بعد وقت قصير. والتخمين الخاطئ هنا ليس فشلًا، بل جزء من الطريقة."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "In the experiments, what did students do before reading the text?",
+      "ar": "في التجارب، ماذا فعل الطلاب قبل قراءة النص؟"
+     },
+     "options": [
+      {
+       "en": "They read a summary",
+       "ar": "قرأوا ملخّصًا"
+      },
+      {
+       "en": "They tried to answer questions about it",
+       "ar": "حاولوا الإجابة عن أسئلة حوله"
+      },
+      {
+       "en": "They took a break",
+       "ar": "أخذوا استراحة"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "They answered questions first, mostly wrongly, and still remembered more later.",
+      "ar": "أجابوا عن الأسئلة أولًا، وأخطأوا غالبًا، ومع ذلك تذكّروا أكثر لاحقًا."
+     }
+    },
+    {
+     "prompt": {
+      "en": "What makes pretesting work best?",
+      "ar": "ما الذي يجعل الاختبار المسبق أكثر فائدة؟"
+     },
+     "options": [
+      {
+       "en": "Seeing the right answers soon after",
+       "ar": "رؤية الإجابات الصحيحة بعد وقت قصير"
+      },
+      {
+       "en": "Never checking the answers",
+       "ar": "عدم التحقق من الإجابات أبدًا"
+      },
+      {
+       "en": "Getting every answer right",
+       "ar": "الإجابة الصحيحة عن كل الأسئلة"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "The guess prepares you; the right answer then fills the gap.",
+      "ar": "التخمين يهيّئك، ثم تملأ الإجابة الصحيحة الفراغ."
+     }
+    },
+    {
+     "prompt": {
+      "en": "How should you see a wrong guess before a lesson?",
+      "ar": "كيف تنظر إلى تخمين خاطئ قبل الدرس؟"
+     },
+     "options": [
+      {
+       "en": "As proof you are bad at the subject",
+       "ar": "دليل على أنك ضعيف في المادة"
+      },
+      {
+       "en": "As a reason to skip the lesson",
+       "ar": "سبب لتخطّي الدرس"
+      },
+      {
+       "en": "As a normal part of the method",
+       "ar": "جزء طبيعي من الطريقة"
+      }
+     ],
+     "answer": 2,
+     "explanation": {
+      "en": "Wrong guesses are expected. They point your attention at what matters.",
+      "ar": "التخمينات الخاطئة متوقّعة، وهي توجّه انتباهك إلى ما يهم."
+     }
+    }
+   ],
+   "action": {
+    "kind": "study",
+    "minutes": 25,
+    "instructions": {
+     "en": "Before your next lesson or chapter, look at its headings or end-of-chapter questions and write a quick guess for 3 of them (2 minutes, no looking things up). Then do a 25-minute focus session on that material and check your guesses against what you learned.",
+     "ar": "قبل درسك أو فصلك التالي، انظر إلى عناوينه أو أسئلته في نهاية الفصل واكتب تخمينًا سريعًا لثلاثة منها (دقيقتان، دون بحث). ثم قم بجلسة تركيز لمدة 25 دقيقة على تلك المادة وقارن تخميناتك بما تعلّمته."
+    },
+    "gentle": null,
+    "safety": null
+   },
+   "reflection": {
+    "en": "Which guess was furthest from the answer, and do you remember that answer better now?",
+    "ar": "أيّ تخمين كان الأبعد عن الإجابة، وهل تتذكّر تلك الإجابة الآن بشكل أفضل؟"
+   },
+   "sources": [
+    {
+     "title": "Richland, Kornell and Kao (2009), The pretesting effect: do unsuccessful retrieval attempts enhance learning?",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19751074/"
+    }
+   ]
+  },
+  {
+   "id": "teach_it",
+   "topic": "learning",
+   "attribute": "intelligence",
+   "evidence": "emerging",
+   "minutes": 2,
+   "icon": "record_voice_over",
+   "title": {
+    "en": "Learn it as if you will teach it",
+    "ar": "تعلّمه كأنك ستُعلّمه"
+   },
+   "summary": {
+    "en": "Expecting to explain a topic to someone else changes how you study it.",
+    "ar": "توقّع أنك ستشرح موضوعًا لغيرك يغيّر طريقة دراستك له."
+   },
+   "body": {
+    "en": "When people study a text expecting to teach it, they tend to organise it more: they look for the main ideas and how they connect, instead of just reading line by line. In one set of experiments, students told they would later teach a passage recalled more of it, and in a more organised way, than students told they would take a test, even though nobody actually taught.\n\nActually explaining the topic out loud, to a friend or to an empty room, adds retrieval practice on top. If you get stuck while explaining, you have found exactly what to review.\n\nThe effect is promising but still being studied, so treat it as a useful habit, not a guarantee.",
+    "ar": "عندما يدرس الناس نصًا وهم يتوقّعون أنهم سيعلّمونه، فإنهم ينظّمونه أكثر: يبحثون عن الأفكار الرئيسية وكيف ترتبط، بدل القراءة سطرًا بسطر. في مجموعة من التجارب، تذكّر الطلاب الذين قيل لهم إنهم سيعلّمون نصًا لاحقًا أكثر منه وبشكل أكثر تنظيمًا من الطلاب الذين قيل لهم إنهم سيُختبرون، مع أن أحدًا لم يعلّم فعلًا.\n\nوالشرح الفعلي بصوت عالٍ، لصديق أو لغرفة فارغة، يضيف ممارسة الاسترجاع أيضًا. وإذا تعثّرت أثناء الشرح، فقد وجدت بالضبط ما تحتاج إلى مراجعته.\n\nهذا التأثير واعد لكنه ما زال قيد الدراسة، فتعامل معه كعادة مفيدة لا كضمان."
+   },
+   "questions": [
+    {
+     "prompt": {
+      "en": "In the experiments, what helped students recall more?",
+      "ar": "في التجارب، ما الذي ساعد الطلاب على التذكّر أكثر؟"
+     },
+     "options": [
+      {
+       "en": "Expecting to teach the passage",
+       "ar": "توقّع أنهم سيعلّمون النص"
+      },
+      {
+       "en": "Reading it faster",
+       "ar": "قراءته بسرعة أكبر"
+      },
+      {
+       "en": "Studying with music",
+       "ar": "الدراسة مع الموسيقى"
+      }
+     ],
+     "answer": 0,
+     "explanation": {
+      "en": "Just expecting to teach led to more, and better organised, recall.",
+      "ar": "مجرّد توقّع التعليم أدى إلى تذكّر أكثر وأفضل تنظيمًا."
+     }
+    },
+    {
+     "prompt": {
+      "en": "What does getting stuck while explaining tell you?",
+      "ar": "ماذا يخبرك تعثّرك أثناء الشرح؟"
+     },
+     "options": [
+      {
+       "en": "That you should stop studying",
+       "ar": "أن عليك التوقّف عن الدراسة"
+      },
+      {
+       "en": "What you need to review",
+       "ar": "ما تحتاج إلى مراجعته"
+      },
+      {
+       "en": "That the topic is too hard for you",
+       "ar": "أن الموضوع أصعب منك"
+      }
+     ],
+     "answer": 1,
+     "explanation": {
+      "en": "The gap you hit while explaining is the part to go back to.",
+      "ar": "الفجوة التي تصادفها أثناء الشرح هي الجزء الذي تعود إليه."
+     }
+    },
+    {
+     "prompt": {
+      "en": "How strong is the evidence for this idea?",
+      "ar": "ما مدى قوة الأدلة على هذه الفكرة؟"
+     },
+     "options": [
+      {
+       "en": "Proven for everyone in every subject",
+       "ar": "مثبتة للجميع في كل المواد"
+      },
+      {
+       "en": "No evidence at all",
+       "ar": "لا أدلة إطلاقًا"
+      },
+      {
+       "en": "Promising, still being studied",
+       "ar": "واعدة، وما زالت قيد الدراسة"
+      }
+     ],
+     "answer": 2,
+     "explanation": {
+      "en": "Results are encouraging, but researchers are still testing when and why it works.",
+      "ar": "النتائج مشجّعة، لكن الباحثين ما زالوا يختبرون متى ولماذا تنجح."
+     }
+    }
+   ],
+   "action": {
+    "kind": "study",
+    "minutes": 20,
+    "instructions": {
+     "en": "Pick one topic from a subject. Study it for 15 minutes as if you must teach it tomorrow: note the 3 main ideas and how they connect. Then explain it out loud for 5 minutes without notes, to a friend or to yourself. Write down where you got stuck.",
+     "ar": "اختر موضوعًا واحدًا من مادة. ادرسه 15 دقيقة كأنك ستعلّمه غدًا: دوّن الأفكار الرئيسية الثلاث وكيف ترتبط. ثم اشرحه بصوت عالٍ لمدة 5 دقائق دون ملاحظات، لصديق أو لنفسك. اكتب أين تعثّرت."
+    },
+    "gentle": null,
+    "safety": null
+   },
+   "reflection": {
+    "en": "Where did you get stuck while explaining, and what will you review because of it?",
+    "ar": "أين تعثّرت أثناء الشرح، وماذا ستراجع بسبب ذلك؟"
+   },
+   "sources": [
+    {
+     "title": "Nestojko et al. (2014), Expecting to teach enhances learning and organization of knowledge in free recall of text passages",
+     "url": "https://doi.org/10.3758/s13421-014-0416-z"
+    }
+   ]
   }
  ]
 }

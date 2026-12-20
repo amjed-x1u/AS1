@@ -608,3 +608,14 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   pass): ordering and skipping empty reflections, opening the page from
   Learn with a saved reflection, and the empty message. Checked in the
   Arabic web build (button and empty page).
+
+## Two more Knowledge Cards (23 total, after M9)
+
+- **Built:** "Guess before you learn" (pretesting; Richland, Kornell and Kao
+  2009, emerging) and "Learn it as if you will teach it" (Nestojko et al.
+  2014, emerging), in English and Arabic, each with 3 questions, a study
+  action and a reflection question. Sources checked on PubMed and by DOI.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (149 tests
+  pass; the content test now expects 23 cards with unique ids and valid
+  answers). Checked in the Arabic web build: search finds the card and it
+  opens.
