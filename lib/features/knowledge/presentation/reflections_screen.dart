@@ -77,7 +77,9 @@ class ReflectionsScreen extends ConsumerWidget {
                         children: [
                           Text(card.title.of(lang), style: text.titleMedium),
                           Text(
-                            dates.formatMediumDate(progress.completedAt.toLocal()),
+                            dates.formatMediumDate(
+                              progress.completedAt.toLocal(),
+                            ),
                             style: text.bodySmall?.copyWith(
                               color: context.colors.textSecondary,
                             ),

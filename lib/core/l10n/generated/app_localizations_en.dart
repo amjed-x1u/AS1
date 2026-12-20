@@ -1495,4 +1495,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reflectionsEmpty =>
       'No reflections yet. Finish a Knowledge Card and write one sentence in its Reflect step; it will appear here.';
+
+  @override
+  String get ideaOfTheDay => 'Idea of the day';
+
+  @override
+  String get ideaOpen => 'Open this card';
+
+  @override
+  String get ideaReadAgain => 'Read it again';
 }

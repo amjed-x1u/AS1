@@ -19,9 +19,11 @@ import '../../quests/application/quest_providers.dart';
 import '../../quests/presentation/quest_widgets.dart';
 import '../../study/application/study_providers.dart';
 import '../../study/presentation/resume_focus_card.dart';
+import 'idea_card.dart';
 
 /// The Today tab, the first screen users see: greeting, level, today's
-/// numbers, due reviews and the three daily quests.
+/// numbers, due reviews, the idea of the day, habits and the three daily
+/// quests.
 class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
 
@@ -96,6 +98,8 @@ class TodayScreen extends ConsumerWidget {
                   context.push(AppRoutes.review(dueReviews.first.id)),
             ),
           ],
+          const SizedBox(height: AppSpacing.sm),
+          const IdeaOfTheDayCard(),
           const SizedBox(height: AppSpacing.lg),
           const HabitsSection(),
           const SizedBox(height: AppSpacing.lg),

@@ -619,3 +619,14 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   pass; the content test now expects 23 cards with unique ids and valid
   answers). Checked in the Arabic web build: search finds the card and it
   opens.
+
+## Idea of the day (after M9)
+
+- **Built:** an "Idea of the day" card on Today with one Knowledge Card's
+  title and main idea; tapping it opens the card. Cards not done yet come
+  first; once all are done, all take turns. It depends only on the date, so
+  it stays the same all day. No XP for reading it.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (154 tests
+  pass): same idea all day and a new one tomorrow, unfinished cards first,
+  every card taking a turn once all are done, no cards, and opening the
+  card from Today. Checked in the Arabic web build.
