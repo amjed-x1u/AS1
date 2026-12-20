@@ -2602,6 +2602,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No reflections yet. Finish a Knowledge Card and write one sentence in its Reflect step; it will appear here.'**
   String get reflectionsEmpty;
+
+  /// No description provided for @ideaOfTheDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Idea of the day'**
+  String get ideaOfTheDay;
+
+  /// No description provided for @ideaOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open this card'**
+  String get ideaOpen;
+
+  /// No description provided for @ideaReadAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Read it again'**
+  String get ideaReadAgain;
 }
 
 class _AppLocalizationsDelegate

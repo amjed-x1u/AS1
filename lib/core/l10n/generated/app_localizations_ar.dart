@@ -1496,4 +1496,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get reflectionsEmpty =>
       'لا توجد تأملات بعد. أكمل بطاقة معرفة واكتب جملة واحدة في خطوة التأمل، وستظهر هنا.';
+
+  @override
+  String get ideaOfTheDay => 'فكرة اليوم';
+
+  @override
+  String get ideaOpen => 'افتح هذه البطاقة';
+
+  @override
+  String get ideaReadAgain => 'اقرأها مجددًا';
 }
