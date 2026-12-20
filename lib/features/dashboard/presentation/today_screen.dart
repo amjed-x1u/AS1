@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/tab_page.dart';
 import '../../checkin/presentation/check_in_widgets.dart';
@@ -56,7 +56,9 @@ class TodayScreen extends ConsumerWidget {
             Text(l10n.greeting(name), style: text.headlineMedium),
           Text(
             l10n.motto,
-            style: text.titleMedium?.copyWith(color: AppColors.textSecondary),
+            style: text.titleMedium?.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
           const SizedBox(height: AppSpacing.md),
           const ResumeFocusCard(),
@@ -67,19 +69,19 @@ class TodayScreen extends ConsumerWidget {
               _Stat(
                 value: '$todayXp',
                 label: l10n.statXpToday,
-                color: AppColors.study,
+                color: context.colors.study,
               ),
               const SizedBox(width: AppSpacing.sm),
               _Stat(
                 value: '$focusMinutes',
                 label: l10n.statFocusMinutes,
-                color: AppColors.mind,
+                color: context.colors.mind,
               ),
               const SizedBox(width: AppSpacing.sm),
               _Stat(
                 value: l10n.questsProgress(questsDone, quests.length),
                 label: l10n.statQuests,
-                color: AppColors.fitness,
+                color: context.colors.fitness,
               ),
             ],
           ),
@@ -107,7 +109,9 @@ class TodayScreen extends ConsumerWidget {
           Text(
             allClaimed ? l10n.questsAllDone : l10n.questsNote,
             style: text.bodyMedium?.copyWith(
-              color: allClaimed ? AppColors.fitness : AppColors.textSecondary,
+              color: allClaimed
+                  ? context.colors.fitness
+                  : context.colors.textSecondary,
             ),
           ),
         ],

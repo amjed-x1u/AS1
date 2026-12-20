@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/notice_card.dart';
 import '../../../core/widgets/primary_button.dart';
@@ -95,7 +95,7 @@ Future<bool> _confirmLeave(BuildContext context) async {
         ),
         TextButton(
           onPressed: () => Navigator.pop(context, true),
-          style: TextButton.styleFrom(foregroundColor: AppColors.error),
+          style: TextButton.styleFrom(foregroundColor: context.colors.error),
           child: Text(l10n.leave),
         ),
       ],
@@ -159,12 +159,14 @@ class _Overview extends StatelessWidget {
         const SizedBox(height: AppSpacing.xs),
         Text(
           '${l10n.workoutMinutes(plan.minutes)} · ${l10n.workoutSets(plan.totalSets)}',
-          style: text.labelMedium?.copyWith(color: AppColors.textSecondary),
+          style: text.labelMedium?.copyWith(
+            color: context.colors.textSecondary,
+          ),
         ),
         const SizedBox(height: AppSpacing.md),
         NoticeCard(
           text: l10n.workoutSafety,
-          color: AppColors.discipline,
+          color: context.colors.discipline,
           icon: Icons.health_and_safety_outlined,
         ),
         const SizedBox(height: AppSpacing.md),
@@ -224,7 +226,9 @@ class _Exercise extends StatelessWidget {
             Expanded(
               child: TextButton(
                 onPressed: controller.stop,
-                style: TextButton.styleFrom(foregroundColor: AppColors.error),
+                style: TextButton.styleFrom(
+                  foregroundColor: context.colors.error,
+                ),
                 child: Text(l10n.stopWorkout),
               ),
             ),
@@ -235,21 +239,21 @@ class _Exercise extends StatelessWidget {
         LinearProgressIndicator(
           value: state.setsDone / plan.totalSets,
           minHeight: 6,
-          color: AppColors.fitness,
-          backgroundColor: AppColors.surfaceRaised,
+          color: context.colors.fitness,
+          backgroundColor: context.colors.surfaceRaised,
           borderRadius: BorderRadius.circular(3),
         ),
         const SizedBox(height: AppSpacing.md),
         Text(
           l10n.exerciseOf(state.itemIndex + 1, plan.items.length),
-          style: text.labelLarge?.copyWith(color: AppColors.textSecondary),
+          style: text.labelLarge?.copyWith(color: context.colors.textSecondary),
         ),
         Text(item.exercise.name.of(lang), style: text.headlineMedium),
         const SizedBox(height: AppSpacing.lg),
         Center(
           child: Text(
             _target(l10n, item),
-            style: text.displaySmall?.copyWith(color: AppColors.fitness),
+            style: text.displaySmall?.copyWith(color: context.colors.fitness),
           ),
         ),
         Center(
@@ -267,7 +271,7 @@ class _Exercise extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           NoticeCard(
             text: item.exercise.safety!.of(lang),
-            color: AppColors.discipline,
+            color: context.colors.discipline,
             icon: Icons.health_and_safety_outlined,
           ),
         ],
@@ -302,7 +306,7 @@ class _Rest extends StatelessWidget {
         const SizedBox(height: AppSpacing.xs),
         TextButton(
           onPressed: controller.stop,
-          style: TextButton.styleFrom(foregroundColor: AppColors.error),
+          style: TextButton.styleFrom(foregroundColor: context.colors.error),
           child: Text(l10n.stopWorkout),
         ),
       ],
@@ -313,7 +317,7 @@ class _Rest extends StatelessWidget {
         Center(
           child: Text(
             '$mm:$ss',
-            style: text.displayLarge?.copyWith(color: AppColors.study),
+            style: text.displayLarge?.copyWith(color: context.colors.study),
           ),
         ),
         const SizedBox(height: AppSpacing.lg),
@@ -385,7 +389,7 @@ class _SummaryState extends State<_Summary> {
         const SizedBox(height: AppSpacing.xs),
         Text(
           l10n.setsDoneLine(widget.state.setsDone, widget.plan.totalSets),
-          style: text.titleMedium?.copyWith(color: AppColors.fitness),
+          style: text.titleMedium?.copyWith(color: context.colors.fitness),
         ),
         const SizedBox(height: AppSpacing.lg),
         Text(l10n.effortLabel(_effort.round()), style: text.titleMedium),
@@ -435,7 +439,7 @@ class _Done extends StatelessWidget {
       ],
       children: [
         const SizedBox(height: AppSpacing.xl),
-        const Icon(Icons.task_alt, size: 64, color: AppColors.fitness),
+        Icon(Icons.task_alt, size: 64, color: context.colors.fitness),
         const SizedBox(height: AppSpacing.md),
         Text(
           l10n.workoutSaved,
@@ -446,7 +450,7 @@ class _Done extends StatelessWidget {
         Text(
           l10n.xpGained(result.xp),
           textAlign: TextAlign.center,
-          style: text.displaySmall?.copyWith(color: AppColors.study),
+          style: text.displaySmall?.copyWith(color: context.colors.study),
         ),
         const SizedBox(height: AppSpacing.md),
         Text(
@@ -457,7 +461,7 @@ class _Done extends StatelessWidget {
           Text(l10n.xpWorkoutLine(result.xp), textAlign: TextAlign.center),
         if (note != null) ...[
           const SizedBox(height: AppSpacing.md),
-          NoticeCard(text: note, color: AppColors.discipline),
+          NoticeCard(text: note, color: context.colors.discipline),
         ],
       ],
     );

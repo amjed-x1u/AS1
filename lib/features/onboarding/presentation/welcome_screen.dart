@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../../settings/application/locale_controller.dart';
@@ -48,20 +48,20 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     final pages = [
       _WelcomePage(
         icon: Icons.auto_awesome_outlined,
-        color: AppColors.study,
+        color: context.colors.study,
         title: l10n.motto,
         body: l10n.welcomeBody1,
         footer: const _LanguagePicker(),
       ),
       _WelcomePage(
         icon: Icons.bolt_outlined,
-        color: AppColors.fitness,
+        color: context.colors.fitness,
         title: l10n.welcomeTitle2,
         body: l10n.welcomeBody2,
       ),
       _WelcomePage(
         icon: Icons.trending_up,
-        color: AppColors.discipline,
+        color: context.colors.discipline,
         title: l10n.welcomeTitle3,
         body: l10n.welcomeBody3,
         footer: Text(
@@ -196,7 +196,7 @@ class _Dots extends StatelessWidget {
           width: i == index ? 20 : 8,
           height: 8,
           decoration: BoxDecoration(
-            color: i == index ? AppColors.study : AppColors.outline,
+            color: i == index ? context.colors.study : context.colors.outline,
             borderRadius: BorderRadius.circular(4),
           ),
         ),

@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/primary_button.dart';
@@ -60,7 +60,9 @@ class HabitsSection extends ConsumerWidget {
         if (statuses.isEmpty)
           Text(
             l10n.habitsEmpty,
-            style: text.bodyMedium?.copyWith(color: AppColors.textSecondary),
+            style: text.bodyMedium?.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
         for (final s in statuses)
           Card(
@@ -74,7 +76,7 @@ class HabitsSection extends ConsumerWidget {
                     value: s.doneToday,
                     onChanged: (_) => _toggle(context, ref, s),
                     controlAffinity: ListTileControlAffinity.leading,
-                    activeColor: AppColors.discipline,
+                    activeColor: context.colors.discipline,
                     title: Text(s.habit.name),
                     subtitle: Text(l10n.habitDays(s.daysThisWeek)),
                   ),
@@ -91,7 +93,9 @@ class HabitsSection extends ConsumerWidget {
         if (!canAdd)
           Text(
             l10n.habitsMax,
-            style: text.bodySmall?.copyWith(color: AppColors.textSecondary),
+            style: text.bodySmall?.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
       ],
     );
@@ -151,7 +155,7 @@ class _HabitEditorState extends ConsumerState<_HabitEditor> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(foregroundColor: AppColors.error),
+            style: TextButton.styleFrom(foregroundColor: context.colors.error),
             child: Text(l10n.delete),
           ),
         ],
@@ -202,7 +206,9 @@ class _HabitEditorState extends ConsumerState<_HabitEditor> {
             Center(
               child: TextButton.icon(
                 onPressed: _delete,
-                style: TextButton.styleFrom(foregroundColor: AppColors.error),
+                style: TextButton.styleFrom(
+                  foregroundColor: context.colors.error,
+                ),
                 icon: const Icon(Icons.delete_outline),
                 label: Text(l10n.habitDelete),
               ),

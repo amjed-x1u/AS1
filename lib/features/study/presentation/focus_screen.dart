@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/notice_card.dart';
@@ -81,7 +81,7 @@ Future<bool> _confirmCancel(BuildContext context) async {
         ),
         TextButton(
           onPressed: () => Navigator.pop(context, true),
-          style: TextButton.styleFrom(foregroundColor: AppColors.error),
+          style: TextButton.styleFrom(foregroundColor: context.colors.error),
           child: Text(l10n.cancelSession),
         ),
       ],
@@ -119,7 +119,7 @@ class _Setup extends StatelessWidget {
           const SizedBox(height: AppSpacing.lg),
           NoticeCard(
             text: l10n.focusTip,
-            color: AppColors.mind,
+            color: context.colors.mind,
             icon: Icons.phonelink_erase_outlined,
           ),
           const Spacer(),
@@ -164,8 +164,10 @@ class _Countdown extends StatelessWidget {
                 CircularProgressIndicator(
                   value: progress.clamp(0, 1),
                   strokeWidth: 10,
-                  color: paused ? AppColors.textSecondary : AppColors.study,
-                  backgroundColor: AppColors.surfaceRaised,
+                  color: paused
+                      ? context.colors.textSecondary
+                      : context.colors.study,
+                  backgroundColor: context.colors.surfaceRaised,
                 ),
                 Center(
                   child: Column(
@@ -376,7 +378,7 @@ class _DoneState extends State<_Done> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const Spacer(),
-          const Icon(Icons.check_circle, size: 64, color: AppColors.fitness),
+          Icon(Icons.check_circle, size: 64, color: context.colors.fitness),
           const SizedBox(height: AppSpacing.md),
           Text(
             l10n.doneTitle,
@@ -387,7 +389,7 @@ class _DoneState extends State<_Done> {
           Text(
             l10n.xpGained(result.totalXp),
             textAlign: TextAlign.center,
-            style: text.displaySmall?.copyWith(color: AppColors.study),
+            style: text.displaySmall?.copyWith(color: context.colors.study),
           ),
           const SizedBox(height: AppSpacing.md),
           if (result.focusXp > 0)
@@ -404,7 +406,7 @@ class _DoneState extends State<_Done> {
             ),
           for (final note in notes) ...[
             const SizedBox(height: AppSpacing.md),
-            NoticeCard(text: note, color: AppColors.discipline),
+            NoticeCard(text: note, color: context.colors.discipline),
           ],
           const Spacer(),
           OutlinedButton.icon(
@@ -479,7 +481,7 @@ class _BreakState extends ConsumerState<_Break> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const Spacer(),
-          const Icon(Icons.coffee_outlined, size: 56, color: AppColors.mind),
+          Icon(Icons.coffee_outlined, size: 56, color: context.colors.mind),
           const SizedBox(height: AppSpacing.md),
           Text(
             l10n.breakTitle,
@@ -492,14 +494,14 @@ class _BreakState extends ConsumerState<_Break> {
             textAlign: TextAlign.center,
             textDirection: TextDirection.ltr,
             style: text.displayMedium?.copyWith(
-              color: over ? AppColors.fitness : AppColors.textPrimary,
+              color: over ? context.colors.fitness : context.colors.textPrimary,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
           const SizedBox(height: AppSpacing.md),
           NoticeCard(
             text: over ? l10n.breakOver : l10n.breakTip,
-            color: over ? AppColors.fitness : AppColors.mind,
+            color: over ? context.colors.fitness : context.colors.mind,
             icon: over ? Icons.play_circle_outline : Icons.self_improvement,
           ),
           if (!over) ...[

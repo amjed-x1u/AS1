@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../progression/application/progression_service.dart';
@@ -15,11 +15,11 @@ import '../domain/history.dart';
 class ActivityCalendar extends ConsumerWidget {
   const ActivityCalendar({super.key});
 
-  static Color shade(int level) => switch (level) {
-    0 => AppColors.surfaceRaised,
-    1 => AppColors.fitness.withValues(alpha: 0.35),
-    2 => AppColors.fitness.withValues(alpha: 0.65),
-    _ => AppColors.fitness,
+  static Color shade(BuildContext context, int level) => switch (level) {
+    0 => context.colors.surfaceRaised,
+    1 => context.colors.fitness.withValues(alpha: 0.35),
+    2 => context.colors.fitness.withValues(alpha: 0.65),
+    _ => context.colors.fitness,
   };
 
   @override
@@ -44,10 +44,13 @@ class ActivityCalendar extends ConsumerWidget {
               ? const SizedBox()
               : Container(
                   decoration: BoxDecoration(
-                    color: shade(History.level(day.xp)),
+                    color: shade(context, History.level(day.xp)),
                     borderRadius: BorderRadius.circular(4),
                     border: day.day == today
-                        ? Border.all(color: AppColors.textPrimary, width: 1.5)
+                        ? Border.all(
+                            color: context.colors.textPrimary,
+                            width: 1.5,
+                          )
                         : null,
                   ),
                 ),
@@ -80,7 +83,7 @@ class ActivityCalendar extends ConsumerWidget {
                                 locale.narrowWeekdays[(first + i) % 7],
                                 textAlign: TextAlign.center,
                                 style: text.labelSmall?.copyWith(
-                                  color: AppColors.textSecondary,
+                                  color: context.colors.textSecondary,
                                 ),
                               ),
                             ),
@@ -100,7 +103,7 @@ class ActivityCalendar extends ConsumerWidget {
                               height: 12,
                               margin: const EdgeInsets.symmetric(horizontal: 2),
                               decoration: BoxDecoration(
-                                color: shade(level),
+                                color: shade(context, level),
                                 borderRadius: BorderRadius.circular(3),
                               ),
                             ),

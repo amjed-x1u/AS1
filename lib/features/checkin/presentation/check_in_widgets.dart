@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/notice_card.dart';
 import '../application/check_in_providers.dart';
@@ -33,7 +33,7 @@ class CheckInCard extends ConsumerWidget {
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Row(
           children: [
-            const Icon(Icons.self_improvement, color: AppColors.mind),
+            Icon(Icons.self_improvement, color: context.colors.mind),
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Column(
@@ -50,7 +50,7 @@ class CheckInCard extends ConsumerWidget {
                               '${l10n.checkInEnergy}: '
                               '${scoreLabel(l10n, today.energy)}',
                     style: text.bodyMedium?.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.colors.textSecondary,
                     ),
                   ),
                 ],
@@ -94,7 +94,7 @@ class CheckInWeekCard extends ConsumerWidget {
             ),
             Text(
               l10n.checkInCount(summary.count),
-              style: text.labelLarge?.copyWith(color: AppColors.mind),
+              style: text.labelLarge?.copyWith(color: context.colors.mind),
             ),
           ],
         ),
@@ -110,17 +110,17 @@ class CheckInWeekCard extends ConsumerWidget {
                       _ScoreRow(
                         label: l10n.checkInMood,
                         value: summary.averageMood,
-                        color: AppColors.mind,
+                        color: context.colors.mind,
                       ),
                       _ScoreRow(
                         label: l10n.checkInEnergy,
                         value: summary.averageEnergy,
-                        color: AppColors.discipline,
+                        color: context.colors.discipline,
                       ),
                       _ScoreRow(
                         label: l10n.checkInSleep,
                         value: summary.averageSleep,
-                        color: AppColors.study,
+                        color: context.colors.study,
                       ),
                       const SizedBox(height: AppSpacing.xs),
                       Text(
@@ -130,7 +130,7 @@ class CheckInWeekCard extends ConsumerWidget {
                           one(summary.averageSleep),
                         ),
                         style: text.bodySmall?.copyWith(
-                          color: AppColors.textSecondary,
+                          color: context.colors.textSecondary,
                         ),
                       ),
                     ],
@@ -141,7 +141,7 @@ class CheckInWeekCard extends ConsumerWidget {
           const SizedBox(height: AppSpacing.sm),
           NoticeCard(
             text: l10n.checkInSupport,
-            color: AppColors.mind,
+            color: context.colors.mind,
             icon: Icons.favorite_outline,
           ),
         ],
@@ -184,7 +184,7 @@ class _ScoreRow extends StatelessWidget {
                 value: value / CheckIn.maxScore,
                 minHeight: 8,
                 color: color,
-                backgroundColor: AppColors.surfaceRaised,
+                backgroundColor: context.colors.surfaceRaised,
               ),
             ),
           ),

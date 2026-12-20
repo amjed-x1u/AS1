@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../progression/presentation/progression_widgets.dart';
 import '../application/quest_providers.dart';
@@ -54,13 +54,13 @@ class _QuestTileState extends ConsumerState<QuestTile> {
     final text = Theme.of(context).textTheme;
     final status = widget.status;
     final quest = status.quest;
-    final color = quest.attribute.color;
+    final color = quest.attribute.colorIn(context);
 
     final Widget action;
     if (status.claimed) {
       action = Text(
         l10n.questClaimed,
-        style: text.labelLarge?.copyWith(color: AppColors.fitness),
+        style: text.labelLarge?.copyWith(color: context.colors.fitness),
       );
     } else if (status.done) {
       action = FilledButton(
@@ -71,7 +71,7 @@ class _QuestTileState extends ConsumerState<QuestTile> {
                 await ref.read(questClaimerProvider)(quest);
                 if (mounted) setState(() => _claiming = false);
               },
-        style: FilledButton.styleFrom(backgroundColor: AppColors.fitness),
+        style: FilledButton.styleFrom(backgroundColor: context.colors.fitness),
         child: Text(l10n.questClaim),
       );
     } else {
@@ -88,7 +88,7 @@ class _QuestTileState extends ConsumerState<QuestTile> {
           children: [
             Icon(
               status.done ? Icons.check_circle : Icons.radio_button_unchecked,
-              color: status.done ? AppColors.fitness : color,
+              color: status.done ? context.colors.fitness : color,
             ),
             const SizedBox(width: AppSpacing.md),
             Expanded(

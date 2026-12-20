@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../application/study_providers.dart';
 import '../domain/study.dart';
@@ -26,8 +26,8 @@ class SubjectHistoryScreen extends ConsumerWidget {
         const <StudySession>[];
     final minutes = sessions.fold(0, (sum, s) => sum + s.focusedMinutes);
     final color = subject == null
-        ? AppColors.textSecondary
-        : AppColors.subject(subject.colorIndex);
+        ? context.colors.textSecondary
+        : context.colors.subject(subject.colorIndex);
 
     return Scaffold(
       appBar: AppBar(title: Text(subject?.name ?? l10n.subjectHistory)),
@@ -42,13 +42,17 @@ class SubjectHistoryScreen extends ConsumerWidget {
               child: Text(
                 l10n.subjectHistoryEmpty,
                 textAlign: TextAlign.center,
-                style: text.bodyLarge?.copyWith(color: AppColors.textSecondary),
+                style: text.bodyLarge?.copyWith(
+                  color: context.colors.textSecondary,
+                ),
               ),
             )
           else ...[
             Text(
               l10n.subjectHistoryTotal(sessions.length, minutes),
-              style: text.bodyMedium?.copyWith(color: AppColors.textSecondary),
+              style: text.bodyMedium?.copyWith(
+                color: context.colors.textSecondary,
+              ),
             ),
             const SizedBox(height: AppSpacing.md),
             for (final session in sessions)
@@ -98,7 +102,7 @@ class _SessionCard extends StatelessWidget {
                 Text(
                   when,
                   style: text.labelMedium?.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.colors.textSecondary,
                   ),
                 ),
               ],
@@ -107,7 +111,9 @@ class _SessionCard extends StatelessWidget {
               const SizedBox(height: AppSpacing.xs),
               Text(
                 l10n.sessionRating(session.selfRating!),
-                style: text.bodySmall?.copyWith(color: AppColors.textSecondary),
+                style: text.bodySmall?.copyWith(
+                  color: context.colors.textSecondary,
+                ),
               ),
             ],
             const SizedBox(height: AppSpacing.sm),
@@ -115,7 +121,7 @@ class _SessionCard extends StatelessWidget {
               notes ?? l10n.sessionNoNotes,
               style: notes == null
                   ? text.bodyMedium?.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.colors.textSecondary,
                       fontStyle: FontStyle.italic,
                     )
                   : text.bodyMedium,

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'app_colors.dart';
+import 'app_palette.dart';
 
 /// Text styles for the whole app.
 ///
@@ -12,7 +12,7 @@ abstract final class AppTypography {
   /// Fonts tried, in order, for characters the main font does not have.
   static const fontFallback = ['NotoSansArabic'];
 
-  static TextTheme textTheme(TextTheme base) {
+  static TextTheme textTheme(TextTheme base, AppPalette colors) {
     return base
         .copyWith(
           headlineMedium: base.headlineMedium?.copyWith(
@@ -23,12 +23,12 @@ abstract final class AppTypography {
           bodyLarge: base.bodyLarge?.copyWith(height: 1.5),
           bodyMedium: base.bodyMedium?.copyWith(
             height: 1.5,
-            color: AppColors.textSecondary,
+            color: colors.textSecondary,
           ),
         )
         .apply(
-          bodyColor: AppColors.textPrimary,
-          displayColor: AppColors.textPrimary,
+          bodyColor: colors.textPrimary,
+          displayColor: colors.textPrimary,
           fontFamilyFallback: fontFallback,
         );
   }

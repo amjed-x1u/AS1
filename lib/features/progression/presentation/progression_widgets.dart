@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../domain/progression.dart';
 import '../domain/xp_rules.dart';
@@ -24,10 +24,7 @@ class LevelCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Icon(
-                  Icons.military_tech_outlined,
-                  color: AppColors.study,
-                ),
+                Icon(Icons.military_tech_outlined, color: context.colors.study),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
@@ -45,8 +42,8 @@ class LevelCard extends StatelessWidget {
               child: LinearProgressIndicator(
                 value: level.fraction,
                 minHeight: 8,
-                color: AppColors.study,
-                backgroundColor: AppColors.surfaceRaised,
+                color: context.colors.study,
+                backgroundColor: context.colors.surfaceRaised,
                 semanticsLabel: l10n.levelLabel(level.level),
               ),
             ),
@@ -87,7 +84,11 @@ class AttributeList extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
                 child: Row(
                   children: [
-                    Icon(attribute.icon, color: attribute.color, size: 22),
+                    Icon(
+                      attribute.icon,
+                      color: attribute.colorIn(context),
+                      size: 22,
+                    ),
                     const SizedBox(width: AppSpacing.md),
                     SizedBox(
                       width: 110,
@@ -99,8 +100,8 @@ class AttributeList extends StatelessWidget {
                         child: LinearProgressIndicator(
                           value: scores[attribute]! / best,
                           minHeight: 6,
-                          color: attribute.color,
-                          backgroundColor: AppColors.surfaceRaised,
+                          color: attribute.colorIn(context),
+                          backgroundColor: context.colors.surfaceRaised,
                         ),
                       ),
                     ),
@@ -143,10 +144,10 @@ extension AttributeLook on Attribute {
   };
 
   /// Each attribute takes the color of the pillar it belongs to.
-  Color get color => switch (this) {
-    Attribute.intelligence => AppColors.study,
-    Attribute.focus => AppColors.mind,
-    Attribute.strength || Attribute.endurance => AppColors.fitness,
-    Attribute.discipline || Attribute.consistency => AppColors.discipline,
+  Color colorIn(BuildContext context) => switch (this) {
+    Attribute.intelligence => context.colors.study,
+    Attribute.focus => context.colors.mind,
+    Attribute.strength || Attribute.endurance => context.colors.fitness,
+    Attribute.discipline || Attribute.consistency => context.colors.discipline,
   };
 }

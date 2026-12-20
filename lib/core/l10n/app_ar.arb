@@ -399,5 +399,9 @@
   "flashcardsNoneDue": "لا شيء للمراجعة الآن. عد لاحقًا.",
   "flashcardsTip": "حاول أن تجيب بصوت عالٍ أو على ورقة قبل أن تنظر.",
   "deleteFlashcard": "حذف البطاقة",
-  "flashcardNext": "المراجعة التالية: {date}"
+  "flashcardNext": "المراجعة التالية: {date}",
+  "settingsTheme": "المظهر",
+  "themeDark": "داكن",
+  "themeLight": "فاتح",
+  "themeSystem": "مثل الجهاز"
 }

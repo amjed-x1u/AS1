@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../../onboarding/presentation/onboarding_layout.dart';
@@ -41,7 +41,9 @@ class WeeklyGoalsCard extends ConsumerWidget {
                 Text(
                   '${l10n.goalsWindow} · '
                   '${l10n.goalsMet(progress.goalsMet, progress.goalsSet)}',
-                  style: text.labelLarge?.copyWith(color: AppColors.discipline),
+                  style: text.labelLarge?.copyWith(
+                    color: context.colors.discipline,
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 _GoalRow(
@@ -49,7 +51,7 @@ class WeeklyGoalsCard extends ConsumerWidget {
                   label: l10n.goalFocus,
                   done: progress.focusMinutes,
                   goal: goals.focusMinutes,
-                  color: AppColors.mind,
+                  color: context.colors.mind,
                 ),
                 if (goals.workouts > 0)
                   _GoalRow(
@@ -57,14 +59,14 @@ class WeeklyGoalsCard extends ConsumerWidget {
                     label: l10n.goalWorkouts,
                     done: progress.workouts,
                     goal: goals.workouts,
-                    color: AppColors.fitness,
+                    color: context.colors.fitness,
                   ),
                 _GoalRow(
                   icon: Icons.calendar_today_outlined,
                   label: l10n.goalActiveDays,
                   done: progress.activeDays,
                   goal: goals.activeDays,
-                  color: AppColors.study,
+                  color: context.colors.study,
                 ),
               ],
             ),
@@ -119,7 +121,7 @@ class _GoalRow extends StatelessWidget {
               value: WeeklyProgress.fraction(done, goal),
               minHeight: 8,
               color: color,
-              backgroundColor: AppColors.surfaceRaised,
+              backgroundColor: context.colors.surfaceRaised,
             ),
           ),
         ],
@@ -195,7 +197,9 @@ class _GoalsEditorState extends ConsumerState<_GoalsEditor> {
             const SizedBox(height: AppSpacing.xs),
             Text(
               l10n.goalsNote,
-              style: text.bodyMedium?.copyWith(color: AppColors.textSecondary),
+              style: text.bodyMedium?.copyWith(
+                color: context.colors.textSecondary,
+              ),
             ),
             _choices(
               l10n.goalFocus,

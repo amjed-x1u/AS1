@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../application/achievement_providers.dart';
 import '../domain/achievement.dart';
@@ -74,7 +74,9 @@ class AchievementGrid extends ConsumerWidget {
             ),
             Text(
               l10n.achievementsCount(unlocked, all.length),
-              style: text.labelMedium?.copyWith(color: AppColors.textSecondary),
+              style: text.labelMedium?.copyWith(
+                color: context.colors.textSecondary,
+              ),
             ),
           ],
         ),
@@ -102,8 +104,8 @@ class _AchievementTile extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final a = progress.achievement;
     final color = progress.unlocked
-        ? AppColors.discipline
-        : AppColors.textSecondary;
+        ? context.colors.discipline
+        : context.colors.textSecondary;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
@@ -126,8 +128,8 @@ class _AchievementTile extends StatelessWidget {
                     a.title(l10n),
                     style: text.titleSmall?.copyWith(
                       color: progress.unlocked
-                          ? AppColors.textPrimary
-                          : AppColors.textSecondary,
+                          ? context.colors.textPrimary
+                          : context.colors.textSecondary,
                     ),
                   ),
                   Text(a.hint(l10n), style: text.bodySmall),
@@ -136,8 +138,8 @@ class _AchievementTile extends StatelessWidget {
                     LinearProgressIndicator(
                       value: progress.fraction,
                       minHeight: 4,
-                      color: AppColors.discipline,
-                      backgroundColor: AppColors.surfaceRaised,
+                      color: context.colors.discipline,
+                      backgroundColor: context.colors.surfaceRaised,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ],
@@ -146,7 +148,7 @@ class _AchievementTile extends StatelessWidget {
             ),
             const SizedBox(width: AppSpacing.sm),
             progress.unlocked
-                ? const Icon(Icons.check_circle, color: AppColors.discipline)
+                ? Icon(Icons.check_circle, color: context.colors.discipline)
                 : Text(
                     '${progress.current > progress.target ? progress.target : progress.current}/${progress.target}',
                     style: text.labelMedium,
@@ -197,7 +199,7 @@ class AchievementListener extends ConsumerWidget {
             ),
             content: Row(
               children: [
-                const Icon(Icons.emoji_events, color: AppColors.discipline),
+                Icon(Icons.emoji_events, color: context.colors.discipline),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(

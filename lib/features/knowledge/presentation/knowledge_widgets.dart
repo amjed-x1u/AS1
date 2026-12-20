@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../domain/card_progress.dart';
 import '../domain/knowledge_card.dart';
@@ -56,10 +56,10 @@ class StatusBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final (label, color) = switch (badge) {
-      CardBadge.fresh => (l10n.cardStatusNew, AppColors.study),
-      CardBadge.due => (l10n.cardStatusDue, AppColors.discipline),
-      CardBadge.done => (l10n.cardStatusReviewing, AppColors.fitness),
-      CardBadge.mastered => (l10n.cardStatusMastered, AppColors.mind),
+      CardBadge.fresh => (l10n.cardStatusNew, context.colors.study),
+      CardBadge.due => (l10n.cardStatusDue, context.colors.discipline),
+      CardBadge.done => (l10n.cardStatusReviewing, context.colors.fitness),
+      CardBadge.mastered => (l10n.cardStatusMastered, context.colors.mind),
     };
     return _Pill(label: label, color: color);
   }
@@ -82,7 +82,7 @@ class EvidenceChip extends StatelessWidget {
     };
     return _Pill(
       label: label,
-      color: AppColors.textSecondary,
+      color: context.colors.textSecondary,
       icon: Icons.science_outlined,
     );
   }
@@ -173,7 +173,9 @@ class QuestionView extends StatelessWidget {
               Text(
                 correct ? l10n.answerCorrect : l10n.answerWrong,
                 style: text.titleSmall?.copyWith(
-                  color: correct ? AppColors.fitness : AppColors.error,
+                  color: correct
+                      ? context.colors.fitness
+                      : context.colors.error,
                 ),
               ),
               Text(question.explanation.of(lang), style: text.bodyMedium),
@@ -206,10 +208,13 @@ class _OptionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (color, icon) = switch (state) {
-      _OptionState.plain => (AppColors.outline, Icons.radio_button_unchecked),
-      _OptionState.picked => (AppColors.study, Icons.radio_button_checked),
-      _OptionState.right => (AppColors.fitness, Icons.check_circle),
-      _OptionState.wrong => (AppColors.error, Icons.cancel),
+      _OptionState.plain => (
+        context.colors.outline,
+        Icons.radio_button_unchecked,
+      ),
+      _OptionState.picked => (context.colors.study, Icons.radio_button_checked),
+      _OptionState.right => (context.colors.fitness, Icons.check_circle),
+      _OptionState.wrong => (context.colors.error, Icons.cancel),
     };
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.sm),
@@ -268,7 +273,9 @@ class SourcesList extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: AppSpacing.xs),
             child: SelectableText(
               '${s.title}\n${s.url}',
-              style: text.bodySmall?.copyWith(color: AppColors.textSecondary),
+              style: text.bodySmall?.copyWith(
+                color: context.colors.textSecondary,
+              ),
             ),
           ),
       ],
@@ -294,12 +301,12 @@ class ReviewsDueBanner extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     return Card(
-      color: AppColors.discipline.withValues(alpha: 0.12),
+      color: context.colors.discipline.withValues(alpha: 0.12),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Row(
           children: [
-            const Icon(Icons.event_repeat, color: AppColors.discipline),
+            Icon(Icons.event_repeat, color: context.colors.discipline),
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Column(

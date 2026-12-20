@@ -871,5 +871,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingsTheme": "Theme",
+  "themeDark": "Dark",
+  "themeLight": "Light",
+  "themeSystem": "Same as device"
 }

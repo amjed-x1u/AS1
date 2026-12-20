@@ -1435,4 +1435,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String flashcardNext(String date) {
     return 'Next review: $date';
   }
+
+  @override
+  String get settingsTheme => 'Theme';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeSystem => 'Same as device';
 }
