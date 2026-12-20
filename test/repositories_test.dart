@@ -1,9 +1,12 @@
+import 'package:drift/drift.dart' show TableInfo;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:student_system/features/flashcards/data/flashcard_repository.dart';
 import 'package:student_system/features/onboarding/application/onboarding_draft.dart';
 import 'package:student_system/features/onboarding/data/profile_repository.dart';
 import 'package:student_system/features/onboarding/domain/user_profile.dart';
 import 'package:student_system/features/settings/data/settings_repository.dart';
+import 'package:student_system/features/study/data/study_repository.dart';
 
 import 'helpers.dart';
 
@@ -63,6 +66,33 @@ void main() {
       expect(await DriftProfileRepository(db).load(), isNull);
       expect(await settings.read('locale'), isNull);
     });
+
+    test(
+      'reset empties every table, including subjects and flashcards',
+      () async {
+        final db = memoryDatabase();
+        addTearDown(db.close);
+        await DriftProfileRepository(db).save(sampleProfile);
+        final subject = await DriftStudyRepository(db).addSubject('Maths', 0);
+        await FlashcardRepository(db).add(
+          subjectId: subject.id,
+          question: 'What is 2 + 2?',
+          answer: '4',
+          now: DateTime(2026, 12, 20, 10),
+        );
+        expect(await db.select(db.flashcards).get(), hasLength(1));
+
+        await DriftSettingsRepository(db).resetAllData();
+
+        for (final TableInfo table in db.allTables) {
+          expect(
+            await db.select(table).get(),
+            isEmpty,
+            reason: '${table.actualTableName} should be empty',
+          );
+        }
+      },
+    );
   });
 
   group('OnboardingDraft', () {

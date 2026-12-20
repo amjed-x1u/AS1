@@ -228,7 +228,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetConfirmBody =>
-      'Your profile and settings will be removed from this device. This cannot be undone.';
+      'Your profile, settings, XP, study sessions, workouts, card progress, check-ins, habits and flashcards will be removed from this device. This cannot be undone. To keep a copy, tap \"Copy backup\" first.';
 
   @override
   String get cancel => 'Cancel';

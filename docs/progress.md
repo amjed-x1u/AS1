@@ -545,3 +545,17 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   not showing as due; fixed). Checked in the Arabic web build on a profile
   saved with schema 7: it upgraded, and adding, the due card and the review
   all work.
+
+## MVP check against the plan (2026-12-20)
+
+- Compared the plan's 9 MVP modules (onboarding, dashboard, quests, study
+  and focus timer, workouts, Knowledge Cards, XP and levels, progress,
+  settings) with the app: all are built, plus extras listed above.
+- **Fixed:** the "Reset all data" warning only mentioned the profile and
+  settings, but reset deletes everything. It now lists what is deleted and
+  suggests copying a backup first (English and Arabic).
+- **Tested:** `flutter analyze` (no issues), `flutter test` (132 tests
+  pass), including a new test that reset leaves every table empty.
+- **Still open:** M9 user test (you try it with a friend), M10 Supabase
+  sign-in and putting the app online (both need your decisions). Light
+  theme is a later phase in the plan.
