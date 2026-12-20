@@ -32,8 +32,8 @@ void main() {
 
   group('content', () {
     test('every card is complete in English and Arabic', () {
-      expect(cards, hasLength(21));
-      expect(cards.map((c) => c.id).toSet(), hasLength(21));
+      expect(cards, hasLength(23));
+      expect(cards.map((c) => c.id).toSet(), hasLength(23));
       for (final c in cards) {
         for (final text in [c.title, c.summary, c.body, c.reflection]) {
           expect(text.values.keys, containsAll(['en', 'ar']), reason: c.id);
