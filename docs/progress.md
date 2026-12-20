@@ -596,3 +596,15 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   few sets not counting, a new user seeing zeros, and the card on Progress
   with the arrow only where this week is higher. Checked in the Arabic web
   build.
+
+## My reflections (after M9)
+
+- **Built:** a "My reflections" button on the Learn tab opens a page with
+  every reflection written in a Knowledge Card's Reflect step, newest
+  first, with the card's title, the date and the question it answered.
+  Tapping one opens the card. Empty reflections are left out. No XP and no
+  new table: it reads the saved card progress.
+- **Tested:** `flutter analyze` (no issues), `flutter test` (149 tests
+  pass): ordering and skipping empty reflections, opening the page from
+  Learn with a saved reflection, and the empty message. Checked in the
+  Arabic web build (button and empty page).

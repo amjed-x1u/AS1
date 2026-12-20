@@ -12,11 +12,15 @@ class TabPage extends StatelessWidget {
     required this.title,
     required this.body,
     this.floatingActionButton,
+    this.actions = const [],
   });
 
   final String title;
   final Widget body;
   final Widget? floatingActionButton;
+
+  /// Extra buttons for this tab, shown before the settings button.
+  final List<Widget> actions;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +29,7 @@ class TabPage extends StatelessWidget {
       appBar: AppBar(
         title: Text(title),
         actions: [
+          ...actions,
           IconButton(
             tooltip: l10n.settingsTitle,
             icon: const Icon(Icons.settings_outlined),

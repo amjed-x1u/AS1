@@ -1484,4 +1484,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weekMore => 'More than last week';
+
+  @override
+  String get myReflections => 'My reflections';
+
+  @override
+  String get reflectionsIntro =>
+      'What you wrote after each card, newest first. Tap one to open its card again.';
+
+  @override
+  String get reflectionsEmpty =>
+      'No reflections yet. Finish a Knowledge Card and write one sentence in its Reflect step; it will appear here.';
 }

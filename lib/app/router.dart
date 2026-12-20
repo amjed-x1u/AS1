@@ -6,6 +6,7 @@ import '../core/widgets/app_shell.dart';
 import '../features/backup/presentation/restore_screen.dart';
 import '../features/checkin/presentation/check_in_screen.dart';
 import '../features/dashboard/presentation/today_screen.dart';
+import '../features/knowledge/presentation/reflections_screen.dart';
 import '../features/knowledge/presentation/card_screen.dart';
 import '../features/knowledge/presentation/learn_screen.dart';
 import '../features/knowledge/presentation/review_screen.dart';
@@ -52,6 +53,7 @@ abstract final class AppRoutes {
   static String review(String cardId) => '/review/$cardId';
   static String workout(String templateId) => '/workout/$templateId';
   static const workoutHistory = '/workouts';
+  static const reflections = '/reflections';
 }
 
 /// The app's router.
@@ -145,6 +147,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/review/:cardId',
         builder: (context, state) =>
             ReviewScreen(cardId: state.pathParameters['cardId']!),
+      ),
+      GoRoute(
+        path: AppRoutes.reflections,
+        builder: (context, state) => const ReflectionsScreen(),
       ),
       GoRoute(
         path: AppRoutes.workoutHistory,

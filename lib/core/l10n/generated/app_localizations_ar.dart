@@ -1485,4 +1485,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get weekMore => 'أكثر من الأسبوع الماضي';
+
+  @override
+  String get myReflections => 'تأملاتي';
+
+  @override
+  String get reflectionsIntro =>
+      'ما كتبته بعد كل بطاقة، من الأحدث إلى الأقدم. اضغط على أي منها لفتح بطاقتها مجددًا.';
+
+  @override
+  String get reflectionsEmpty =>
+      'لا توجد تأملات بعد. أكمل بطاقة معرفة واكتب جملة واحدة في خطوة التأمل، وستظهر هنا.';
 }
