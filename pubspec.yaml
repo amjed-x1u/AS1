@@ -26,3 +26,12 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+
+  assets:
+    - assets/content/
+
+  # Bundled so Arabic text never waits for a download (license: assets/fonts/OFL.txt).
+  fonts:
+    - family: NotoSansArabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic.ttf

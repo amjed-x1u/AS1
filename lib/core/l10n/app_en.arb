@@ -81,8 +81,858 @@
   "privacyLocal": "Your data is stored only on this device. Nothing is sent to a server.",
   "resetData": "Reset all data",
   "resetConfirmTitle": "Delete all your data?",
-  "resetConfirmBody": "Your profile and settings will be removed from this device. This cannot be undone.",
+  "resetConfirmBody": "Your profile, settings, XP, study sessions, workouts, card progress, check-ins, habits and flashcards will be removed from this device. This cannot be undone. To keep a copy, tap \"Copy backup\" first.",
   "cancel": "Cancel",
   "delete": "Delete",
-  "noName": "No name set"
+  "noName": "No name set",
+  "levelLabel": "Level {level}",
+  "@levelLabel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "xpProgress": "{current} / {needed} XP to level {next}",
+  "@xpProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "needed": {
+        "type": "int"
+      },
+      "next": {
+        "type": "int"
+      }
+    }
+  },
+  "totalXp": "{xp} XP in total",
+  "@totalXp": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "activeDays": "{count, plural, =0{No active days yet} =1{1 active day} other{{count} active days}}",
+  "@activeDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attributesTitle": "Attributes",
+  "attrIntelligence": "Intelligence",
+  "attrStrength": "Strength",
+  "attrEndurance": "Endurance",
+  "attrFocus": "Focus",
+  "attrDiscipline": "Discipline",
+  "attrConsistency": "Consistency",
+  "xpHowTitle": "How you earn XP",
+  "xpHow1": "Study sessions, workouts, Knowledge Cards and daily quests earn XP.",
+  "xpHow2": "Each activity pays once, with fair daily limits.",
+  "xpHow3": "Rest days never remove XP or attribute points.",
+  "studyTodayMinutes": "{minutes} min focused today",
+  "@studyTodayMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "studyTodaySessions": "{count, plural, =0{No sessions yet} =1{1 session} other{{count} sessions}}",
+  "@studyTodaySessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "subjectsTitle": "Your subjects",
+  "addSubject": "Add subject",
+  "editSubject": "Edit subject",
+  "subjectNameLabel": "Subject name",
+  "subjectColorLabel": "Color",
+  "save": "Save",
+  "noSubjects": "Add your first subject, then tap it to start a focus session.",
+  "tapToFocus": "Tap to start a focus session",
+  "focusLengthTitle": "How long will you focus?",
+  "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "focusTip": "Put your phone out of reach and choose one task before you start.",
+  "start": "Start",
+  "pause": "Pause",
+  "resume": "Resume",
+  "finishEarly": "Finish now",
+  "cancelSession": "Cancel session",
+  "cancelSessionTitle": "Cancel this session?",
+  "cancelSessionBody": "Your time so far will not be saved.",
+  "keepGoing": "Keep going",
+  "pausedLabel": "Paused",
+  "checkoutTitle": "What do you remember?",
+  "checkoutFocused": "You focused for {minutes} min.",
+  "@checkoutFocused": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "recallPrompt": "Without looking at your notes, write 3 things you remember from this session.",
+  "recallWhy": "Recalling from memory (retrieval practice) helps you remember longer than rereading. This is well established by research.",
+  "ratingPrompt": "How well did you understand today's work?",
+  "ratingLow": "Not yet",
+  "ratingHigh": "Very well",
+  "saveSession": "Save session",
+  "doneTitle": "Session saved",
+  "xpGained": "+{xp} XP",
+  "@xpGained": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "xpFocusLine": "Focus: +{xp} XP",
+  "@xpFocusLine": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "xpSelfTestLine": "Self-test: +{xp} XP",
+  "@xpSelfTestLine": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "xpTooShort": "Sessions shorter than 10 minutes are saved but do not earn XP.",
+  "xpDailyLimit": "You reached today's limit of 4 rewarded focus sessions. Rest is part of learning too.",
+  "xpNoSelfTest": "Write at least 10 characters next time to earn self-test XP.",
+  "backToStudy": "Back to Study",
+  "learnIntro": "Short ideas from science, each linked to something you can do today.",
+  "reviewsDue": "{count, plural, =1{1 card to review} other{{count} cards to review}}",
+  "@reviewsDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewsDueBody": "A quick recall now helps you keep what you learned.",
+  "startReview": "Review",
+  "cardStatusNew": "New",
+  "cardStatusDue": "Review due",
+  "cardStatusReviewing": "Done",
+  "cardStatusMastered": "Mastered",
+  "cardMinutes": "{minutes} min read",
+  "@cardMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "evidenceEstablished": "Well established",
+  "evidenceEmerging": "Emerging evidence",
+  "evidenceHypothesis": "Hypothesis",
+  "stepRead": "Read",
+  "stepCheck": "Check",
+  "stepAct": "Act",
+  "stepReflect": "Reflect",
+  "checkUnderstanding": "I read it, check my understanding",
+  "answerCorrect": "Correct.",
+  "answerWrong": "Not quite.",
+  "continueToAction": "Continue to the action",
+  "actionTitle": "Put it into action",
+  "actionMinutes": "About {minutes} minutes",
+  "@actionMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "gentleNote": "This is the gentler version, based on your safety check.",
+  "actionDone": "I did it",
+  "actionLater": "I'll do it later",
+  "reflectHint": "Write a few sentences. At least 10 characters earn reflection XP.",
+  "finishCard": "Finish card",
+  "cardDoneTitle": "Card complete",
+  "xpActionLine": "Action: +{xp} XP",
+  "@xpActionLine": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "xpReflectionLine": "Reflection: +{xp} XP",
+  "@xpReflectionLine": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "xpNoReflection": "Write at least 10 characters next time to earn reflection XP.",
+  "nextReviewOn": "Next review: {date}",
+  "@nextReviewOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backToLearn": "Back to Learn",
+  "sourcesTitle": "Sources",
+  "yourReflection": "Your reflection",
+  "reviewTitle": "Review",
+  "reviewIntro": "Answer from memory. You will see the results at the end.",
+  "checkAnswers": "Check answers",
+  "reviewPassed": "All correct. The next review comes after a longer gap.",
+  "reviewFailed": "Some answers were wrong. This card will come back sooner, which is how memory gets stronger.",
+  "reviewMastered": "Mastered. You passed all five reviews.",
+  "xpReviewLine": "Review: +{xp} XP",
+  "@xpReviewLine": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewSteps": "Reviews passed: {step} of 5",
+  "@reviewSteps": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "cardNotFound": "This card was not found.",
+  "openLearn": "Open Learn",
+  "done": "Done",
+  "trainSuggested": "Suggested for you",
+  "trainAllPlans": "Plans that fit you",
+  "trainWeek": "{count, plural, =0{No workouts yet this week} =1{1 workout this week} other{{count} workouts this week}}",
+  "@trainWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trainTodayDone": "Today's workout is done. Rest helps your muscles adapt.",
+  "trainXpNote": "One workout a day earns XP. Rest days never take XP away.",
+  "trainRestricted": "Because of your safety check, only gentle plans are shown. Please ask a doctor or physiotherapist before harder training.",
+  "trainNoPlans": "No plans match your equipment yet.",
+  "workoutMinutes": "{minutes} min",
+  "@workoutMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutSets": "{count} sets",
+  "@workoutSets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gentleLabel": "Gentle",
+  "startWorkout": "Start workout",
+  "workoutSafety": "Warm up by starting slowly. Stop if you feel sharp pain, dizziness or chest pain.",
+  "exerciseOf": "Exercise {current} of {total}",
+  "@exerciseOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "setOf": "Set {current} of {total}",
+  "@setOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "repsTarget": "{reps} reps",
+  "@repsTarget": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsTarget": "{seconds} seconds",
+  "@secondsTarget": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "setDone": "Set done",
+  "restTitle": "Rest",
+  "restSkip": "Skip rest",
+  "nextUp": "Next: {name}",
+  "@nextUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "skipExercise": "Skip exercise",
+  "stopWorkout": "Stop workout",
+  "summaryTitle": "How did it go?",
+  "effortLabel": "Effort: {value} of 10",
+  "@effortLabel": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "effortHint": "1 is very easy, 10 is the hardest you can do.",
+  "notesHint": "Notes (optional)",
+  "saveWorkout": "Save workout",
+  "setsDoneLine": "{done} of {total} sets done",
+  "@setsDoneLine": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutSaved": "Workout saved",
+  "xpWorkoutLine": "Workout: +{xp} XP",
+  "@xpWorkoutLine": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "xpWorkoutTooShort": "Finish at least half the sets, over at least half the planned time, to earn workout XP. The workout is still saved.",
+  "xpWorkoutLimit": "You already earned workout XP today. Rest is part of training too.",
+  "backToTrain": "Back to Train",
+  "leaveWorkoutTitle": "Leave the workout?",
+  "leaveWorkoutBody": "Nothing from this workout will be saved. To save what you did, use Stop workout.",
+  "leave": "Leave",
+  "questsTitle": "Today's quests",
+  "questLearnCard": "Complete a Knowledge Card",
+  "questLearnCardHint": "Read, check, act and reflect.",
+  "questReviewCard": "Pass a card review",
+  "questReviewCardHint": "Answer a due review from memory.",
+  "questFocus25": "Focus for 25 minutes",
+  "questFocus25Hint": "One focus session of at least 25 minutes.",
+  "questSelfTest": "Test yourself after studying",
+  "questSelfTestHint": "Write what you remember after a focus session.",
+  "questWorkout": "Finish a workout",
+  "questWorkoutHint": "At least half the sets of any plan.",
+  "questGo": "Go",
+  "questClaim": "Claim +20 XP",
+  "questClaimed": "+20 XP claimed",
+  "questsAllDone": "All quests done. See you tomorrow!",
+  "questsNote": "Missed quests never cost anything. New quests come every day.",
+  "todayStatsTitle": "Today so far",
+  "statXpToday": "XP today",
+  "statFocusMinutes": "Focus min",
+  "statQuests": "Quests",
+  "questsProgress": "{done} of {total}",
+  "@questsProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "historyTitle": "XP over time",
+  "range7": "7 days",
+  "range30": "30 days",
+  "historyTotal": "{xp} XP in this period",
+  "@historyTotal": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "chartSemantics": "XP per day for the last {days} days, {xp} XP in total",
+  "@chartSemantics": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "totalsTitle": "All time",
+  "totalFocus": "Focus time",
+  "totalSessions": "Focus sessions",
+  "totalWorkouts": "Workouts",
+  "totalCardsLearned": "Cards learned",
+  "totalCardsMastered": "Cards mastered",
+  "recentTitle": "Recent activity",
+  "recentEmpty": "Your rewards will appear here.",
+  "activityFocus": "Focus session",
+  "activitySelfTest": "Self-test",
+  "activityWorkout": "Workout",
+  "activityCardAction": "Card action",
+  "activityReflection": "Reflection",
+  "activityCardReview": "Card review",
+  "activityQuest": "Daily quest",
+  "totalActiveDays": "Active days",
+  "deleteSubject": "Delete subject",
+  "deleteSubjectTitle": "Delete {name}?",
+  "@deleteSubjectTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteSubjectBody": "Its focus sessions and flashcards are deleted too. XP you already earned stays.",
+  "editProfile": "Edit profile",
+  "cautionSwitch": "Exercise with caution",
+  "cautionSwitchBody": "Turn this on if a doctor told you to limit exercise, or you feel chest pain, faintness or dizziness when active. You will only get gentle plans.",
+  "profileSaved": "Profile saved",
+  "questBonus": "+{xp} XP · {attribute}",
+  "@questBonus": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "attribute": {
+        "type": "String"
+      }
+    }
+  },
+  "topicAll": "All",
+  "topicLearning": "Learning",
+  "topicBody": "Body",
+  "topicHealth": "Health",
+  "topicMind": "Mind",
+  "achievementsTitle": "Achievements",
+  "achievementsCount": "{unlocked} of {total} unlocked",
+  "@achievementsCount": {
+    "placeholders": {
+      "unlocked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementUnlocked": "Achievement unlocked: {name}",
+  "@achievementUnlocked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "achFirstCard": "First step",
+  "achFirstCardHint": "Complete your first Knowledge Card.",
+  "achFiveCards": "Curious mind",
+  "achFiveCardsHint": "Complete 5 Knowledge Cards.",
+  "achFirstMastery": "Mastered",
+  "achFirstMasteryHint": "Pass all 5 reviews of one card.",
+  "achFirstFocus": "In the zone",
+  "achFirstFocusHint": "Finish a focus session that earns XP.",
+  "achTenFocus": "Deep worker",
+  "achTenFocusHint": "Finish 10 focus sessions that earn XP.",
+  "achFiveSelfTests": "Self-tester",
+  "achFiveSelfTestsHint": "Write 5 self-tests after studying.",
+  "achFirstWorkout": "First sweat",
+  "achFirstWorkoutHint": "Finish your first workout.",
+  "achTenWorkouts": "Strong habit",
+  "achTenWorkoutsHint": "Finish 10 workouts.",
+  "achFiveReviews": "Memory keeper",
+  "achFiveReviewsHint": "Pass 5 card reviews.",
+  "achAllQuests": "Full day",
+  "achAllQuestsHint": "Claim all 3 quests in one day.",
+  "achSevenDays": "Week of effort",
+  "achSevenDaysHint": "Be active on 7 different days. They do not need to be in a row.",
+  "achLevelThree": "Rising",
+  "achLevelThreeHint": "Reach level 3.",
+  "checkInTitle": "Daily check-in",
+  "checkInPrompt": "How are you today? It takes about 20 seconds.",
+  "checkInStart": "Check in",
+  "checkInEdit": "Edit",
+  "checkInDoneLine": "You checked in today.",
+  "checkInMood": "Mood",
+  "checkInEnergy": "Energy",
+  "checkInSleep": "Sleep last night",
+  "score1": "Very low",
+  "score2": "Low",
+  "score3": "Okay",
+  "score4": "Good",
+  "score5": "Very good",
+  "checkInNoteHint": "Anything on your mind? (optional)",
+  "checkInSave": "Save check-in",
+  "checkInSavedXp": "Saved. +{xp} XP",
+  "@checkInSavedXp": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "checkInUpdated": "Today's check-in is updated.",
+  "checkInPrivacy": "Your answers stay on this device. They help you notice patterns. They are not a health test.",
+  "checkInSupport": "You have had several low days this week. Talking to someone you trust, like a friend, family member, teacher or doctor, can help. If you are in danger, call your local emergency number.",
+  "checkInWeekTitle": "Check-ins this week",
+  "checkInWeekEmpty": "No check-ins this week yet. Check in from the Today tab.",
+  "checkInCount": "{count} of 7 days",
+  "@checkInCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checkInAverages": "Average out of 5: mood {mood}, energy {energy}, sleep {sleep}",
+  "@checkInAverages": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      },
+      "energy": {
+        "type": "String"
+      },
+      "sleep": {
+        "type": "String"
+      }
+    }
+  },
+  "activityCheckIn": "Daily check-in",
+  "habitsTitle": "My habits",
+  "habitsEmpty": "Pick one small thing to do every day, like \"Read 10 pages\" or \"Drink water after waking up\".",
+  "habitAdd": "Add habit",
+  "habitEdit": "Edit habit",
+  "habitNameLabel": "Habit",
+  "habitDays": "{count} of 7 days this week",
+  "@habitDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitXp": "Done. +{xp} XP",
+  "@habitXp": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "habitLimit": "Done. Habits earn XP for up to 3 a day.",
+  "habitDeleteTitle": "Delete \"{name}\"?",
+  "@habitDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "habitDeleteBody": "Its ticks are deleted. XP you already earned stays.",
+  "habitDelete": "Delete habit",
+  "habitsMax": "You have 5 habits. A few habits are easier to keep than many.",
+  "activityHabit": "Habit",
+  "settingsBackup": "Backup",
+  "backupCopy": "Copy backup",
+  "backupCopyHint": "Copies all your data as text. Paste it somewhere safe, like a note to yourself.",
+  "backupCopied": "Backup copied. It includes your notes, so keep it private.",
+  "backupRestore": "Restore from backup",
+  "backupRestoreHint": "Replaces the data on this device with a backup.",
+  "backupPasteLabel": "Paste your backup here",
+  "backupRestoreBody": "Paste the backup text you copied earlier. Everything on this device will be replaced by it.",
+  "backupRestoreButton": "Restore",
+  "backupConfirmTitle": "Replace all data?",
+  "backupConfirmBody": "Your current data on this device will be deleted and replaced by the backup. This cannot be undone.",
+  "backupReplace": "Replace",
+  "backupRestored": "Backup restored.",
+  "backupErrorNotBackup": "This text is not a Student System backup, or part of it is missing.",
+  "backupErrorTooNew": "This backup is from a newer version of the app. Update the app first.",
+  "backupCopyFailed": "Copying did not work here. Try again, or use another browser.",
+  "goalsTitle": "Weekly goals",
+  "goalsWindow": "Last 7 days",
+  "goalsMet": "{met} of {total} met",
+  "@goalsMet": {
+    "placeholders": {
+      "met": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "goalsEdit": "Edit goals",
+  "goalFocus": "Focus minutes",
+  "goalWorkouts": "Workouts",
+  "goalActiveDays": "Active days",
+  "goalValue": "{done} / {goal}",
+  "@goalValue": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "goalNone": "No goal",
+  "goalsNote": "Goals help you plan. They give no XP, and missing one costs nothing.",
+  "calendarTitle": "Activity calendar",
+  "calendarSemantics": "Active on {active} of the last {days} days",
+  "@calendarSemantics": {
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarLess": "Less",
+  "calendarMore": "More",
+  "breakStart": "Take a {minutes}-minute break",
+  "@breakStart": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakTitle": "Break",
+  "breakTip": "Stand up, stretch or get some water. Leave your phone where it is.",
+  "breakOver": "Break over. Ready for the next session?",
+  "nextSession": "Start next session",
+  "subjectWeekMinutes": "{minutes} min in the last 7 days",
+  "@subjectWeekMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "breakMoves": "Do the 5-minute study break moves",
+  "searchCards": "Search cards",
+  "noCardsFound": "No cards match your search.",
+  "clearSearch": "Clear search",
+  "focusStillOpen": "Your {subject} session is still open",
+  "@focusStillOpen": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "focusFinishFirst": "Finish or cancel your {subject} session first.",
+  "@focusFinishFirst": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "planFilterAll": "All",
+  "planFilterShort": "15 min or less",
+  "planFilterStrength": "Strength",
+  "planFilterCardio": "Cardio",
+  "planFilterGentle": "Gentle",
+  "trainNoMatch": "No other plans of this kind fit your level and equipment yet.",
+  "subjectHistory": "Past sessions",
+  "subjectHistoryEmpty": "No sessions yet. Finished focus sessions and the notes you write from memory will show here.",
+  "subjectHistoryTotal": "{count} sessions · {minutes} min in total",
+  "@subjectHistoryTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionFocused": "{minutes} min focused",
+  "@sessionFocused": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionRating": "Understanding: {rating} of 5",
+  "@sessionRating": {
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionNoNotes": "No notes written",
+  "planLastDone": "{days, plural, =0{Done today} =1{Done yesterday} other{Last done {days} days ago}}",
+  "@planLastDone": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "pastWorkouts": "Past workouts",
+  "pastWorkoutsEmpty": "No workouts yet. Finished workouts, your effort and notes will show here.",
+  "workoutSetsDone": "{done} of {planned} sets",
+  "@workoutSetsDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
+  },
+  "flashcards": "Flashcards",
+  "flashcardsIntro": "Write a question on the front and the answer on the back. Each time you know it, the next review comes later: after 1, 2, 4, 8 and then 16 days.",
+  "flashcardsEmpty": "No flashcards yet. Add your first one with the button below.",
+  "addFlashcard": "Add flashcard",
+  "editFlashcard": "Edit flashcard",
+  "flashcardQuestion": "Question (front)",
+  "flashcardAnswer": "Answer (back)",
+  "flashcardDueNow": "Due now",
+  "flashcardsDue": "{count, plural, =1{1 flashcard to review} other{{count} flashcards to review}}",
+  "@flashcardsDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewFlashcards": "Review now",
+  "showAnswer": "Show answer",
+  "knewIt": "I knew it",
+  "notYet": "Not yet",
+  "flashcardsReviewDone": "Review done. You knew {known} of {total}.",
+  "@flashcardsReviewDone": {
+    "placeholders": {
+      "known": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "flashcardsNoneDue": "Nothing to review right now. Come back later.",
+  "flashcardsTip": "Try to answer out loud or on paper before you look.",
+  "deleteFlashcard": "Delete flashcard",
+  "flashcardNext": "Next review: {date}",
+  "@flashcardNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTheme": "Theme",
+  "themeDark": "Dark",
+  "themeLight": "Light",
+  "themeSystem": "Same as device",
+  "questCheckIn": "Check in with yourself",
+  "questCheckInHint": "Note your mood, energy and sleep. About 20 seconds.",
+  "weekReportTitle": "This week",
+  "weekReportNote": "The last 7 days, next to the 7 days before. Lighter weeks are normal; rest counts too.",
+  "weekXp": "XP earned",
+  "weekFocus": "Focus minutes",
+  "weekWorkouts": "Workouts",
+  "weekCards": "Cards put into action",
+  "weekActiveDays": "Active days",
+  "weekLastWeek": "Last week: {value}",
+  "weekMore": "More than last week",
+  "@weekLastWeek": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "myReflections": "My reflections",
+  "reflectionsIntro": "What you wrote after each card, newest first. Tap one to open its card again.",
+  "reflectionsEmpty": "No reflections yet. Finish a Knowledge Card and write one sentence in its Reflect step; it will appear here.",
+  "ideaOfTheDay": "Idea of the day",
+  "ideaOpen": "Open this card",
+  "ideaReadAgain": "Read it again",
+  "saveCard": "Save this card",
+  "unsaveCard": "Remove from saved",
+  "savedCardsFilter": "Saved ({count})",
+  "noSavedCards": "No saved cards yet. Open a card and tap the bookmark at the top to keep it here.",
+  "@savedCardsFilter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examsTitle": "Exams",
+  "addExam": "Add exam",
+  "examsEmpty": "Add an upcoming exam to see how many days are left. Spreading your study over those days works better than cramming.",
+  "examName": "Exam name, for example Maths final",
+  "changeDate": "Change date",
+  "examToday": "Today",
+  "examTomorrow": "Tomorrow",
+  "examInDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "deleteExam": "Delete exam",
+  "deleteExamTitle": "Delete \"{name}\"?",
+  "@examInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@deleteExamTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:student_system/app/app.dart';
 import 'package:student_system/core/database/app_database.dart';
 import 'package:student_system/core/database/database_provider.dart';
+import 'package:student_system/core/time/clock.dart';
 import 'package:student_system/features/onboarding/data/profile_repository.dart';
 import 'package:student_system/features/onboarding/domain/user_profile.dart';
 
@@ -29,6 +30,7 @@ Future<AppDatabase> pumpApp(
   WidgetTester tester, {
   AppDatabase? db,
   bool withProfile = false,
+  DateTime Function()? clock,
 }) async {
   final database = db ?? memoryDatabase();
   if (withProfile) {
@@ -38,7 +40,10 @@ Future<AppDatabase> pumpApp(
   }
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [appDatabaseProvider.overrideWithValue(database)],
+      overrides: [
+        appDatabaseProvider.overrideWithValue(database),
+        if (clock != null) clockProvider.overrideWithValue(clock),
+      ],
       child: const StudentSystemApp(),
     ),
   );
@@ -50,8 +55,14 @@ Future<AppDatabase> pumpApp(
 /// lets animations finish.
 Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 5; i++) {
-    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
-    await tester.pumpAndSettle();
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 5)),
+    );
+    await tester.pumpAndSettle(
+      const Duration(milliseconds: 100),
+      EnginePhase.sendSemanticsUpdate,
+      const Duration(seconds: 5),
+    );
   }
 }
 
@@ -61,6 +72,18 @@ Finder appBarTitle(String text) =>
 
 Future<void> tapText(WidgetTester tester, String text) async {
   await tester.ensureVisible(find.text(text).last);
+  await tester.pumpAndSettle(); // let the scroll finish before tapping
   await tester.tap(find.text(text).last);
   await settle(tester);
+}
+
+/// A clock that only moves when a test says so.
+class FakeClock {
+  FakeClock(this.now);
+
+  DateTime now;
+
+  DateTime call() => now;
+
+  void advance(Duration d) => now = now.add(d);
 }
