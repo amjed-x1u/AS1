@@ -10,6 +10,7 @@ import '../../../core/time/clock.dart';
 import '../../../core/widgets/tab_page.dart';
 import '../../progression/presentation/progression_widgets.dart';
 import '../application/knowledge_providers.dart';
+import '../application/saved_cards_controller.dart';
 import '../domain/knowledge_card.dart';
 import 'knowledge_widgets.dart';
 
@@ -27,6 +28,9 @@ const _topics = ['learning', 'body', 'health', 'mind'];
 class _LearnScreenState extends ConsumerState<LearnScreen> {
   /// `null` shows every topic.
   String? _topic;
+
+  /// Only the cards the user saved.
+  bool _savedOnly = false;
   final _search = TextEditingController();
 
   @override
@@ -51,9 +55,13 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
     final progress = ref.watch(cardProgressProvider).value ?? const {};
     final due = ref.watch(dueReviewsProvider);
     final now = ref.watch(nowProvider);
+    final saved = ref.watch(savedCardsProvider).value ?? const {};
     final shown = [
       for (final c in cards)
-        if ((_topic == null || c.topic == _topic) && c.matches(_search.text)) c,
+        if ((_topic == null || c.topic == _topic) &&
+            (!_savedOnly || saved.contains(c.id)) &&
+            c.matches(_search.text))
+          c,
     ];
 
     return TabPage(
@@ -95,6 +103,16 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
                   selected: _topic == topic,
                   onSelected: (_) => setState(() => _topic = topic),
                 ),
+              FilterChip(
+                avatar: Icon(
+                  _savedOnly ? Icons.bookmark : Icons.bookmark_border,
+                  size: 18,
+                ),
+                showCheckmark: false,
+                label: Text(l10n.savedCardsFilter(saved.length)),
+                selected: _savedOnly,
+                onSelected: (on) => setState(() => _savedOnly = on),
+              ),
             ],
           ),
           const SizedBox(height: AppSpacing.md),
@@ -119,7 +137,9 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
               child: Text(
-                l10n.noCardsFound,
+                _savedOnly && saved.isEmpty
+                    ? l10n.noSavedCards
+                    : l10n.noCardsFound,
                 textAlign: TextAlign.center,
                 style: text.bodyLarge?.copyWith(
                   color: context.colors.textSecondary,

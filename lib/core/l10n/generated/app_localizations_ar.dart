@@ -1505,4 +1505,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ideaReadAgain => 'اقرأها مجددًا';
+
+  @override
+  String get saveCard => 'احفظ هذه البطاقة';
+
+  @override
+  String get unsaveCard => 'أزلها من المحفوظات';
+
+  @override
+  String savedCardsFilter(int count) {
+    return 'المحفوظة ($count)';
+  }
+
+  @override
+  String get noSavedCards =>
+      'لا توجد بطاقات محفوظة بعد. افتح بطاقة واضغط على علامة الحفظ في الأعلى لتبقى هنا.';
 }
