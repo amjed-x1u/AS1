@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/primary_button.dart';
@@ -57,7 +57,9 @@ class FlashcardsScreen extends ConsumerWidget {
         children: [
           Text(
             l10n.flashcardsIntro,
-            style: text.bodyMedium?.copyWith(color: AppColors.textSecondary),
+            style: text.bodyMedium?.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
           const SizedBox(height: AppSpacing.md),
           if (due.isNotEmpty) ...[
@@ -66,7 +68,7 @@ class FlashcardsScreen extends ConsumerWidget {
                 padding: const EdgeInsets.all(AppSpacing.md),
                 child: Row(
                   children: [
-                    const Icon(Icons.style, color: AppColors.study),
+                    Icon(Icons.style, color: context.colors.study),
                     const SizedBox(width: AppSpacing.md),
                     Expanded(
                       child: Text(
@@ -92,7 +94,9 @@ class FlashcardsScreen extends ConsumerWidget {
               child: Text(
                 l10n.flashcardsEmpty,
                 textAlign: TextAlign.center,
-                style: text.bodyLarge?.copyWith(color: AppColors.textSecondary),
+                style: text.bodyLarge?.copyWith(
+                  color: context.colors.textSecondary,
+                ),
               ),
             ),
           for (final card in cards)
@@ -190,7 +194,7 @@ class _FlashcardEditorState extends ConsumerState<_FlashcardEditor> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(foregroundColor: AppColors.error),
+            style: TextButton.styleFrom(foregroundColor: context.colors.error),
             child: Text(l10n.delete),
           ),
         ],
@@ -255,7 +259,9 @@ class _FlashcardEditorState extends ConsumerState<_FlashcardEditor> {
               Center(
                 child: TextButton.icon(
                   onPressed: _delete,
-                  style: TextButton.styleFrom(foregroundColor: AppColors.error),
+                  style: TextButton.styleFrom(
+                    foregroundColor: context.colors.error,
+                  ),
                   icon: const Icon(Icons.delete_outline),
                   label: Text(l10n.deleteFlashcard),
                 ),

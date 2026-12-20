@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../application/active_focus.dart';
 
@@ -28,7 +28,7 @@ class ResumeFocusCard extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  const Icon(Icons.timer_outlined, color: AppColors.study),
+                  Icon(Icons.timer_outlined, color: context.colors.study),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Text(

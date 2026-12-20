@@ -3,10 +3,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../features/achievements/presentation/achievement_widgets.dart';
 import '../core/l10n/generated/app_localizations.dart';
-import '../core/theme/app_colors.dart';
+import '../core/theme/app_palette.dart';
 import '../core/theme/app_theme.dart';
 import '../features/onboarding/application/profile_controller.dart';
 import '../features/settings/application/locale_controller.dart';
+import '../features/settings/application/theme_controller.dart';
 import 'router.dart';
 
 /// The root widget: connects the theme, the languages and the router.
@@ -29,8 +30,10 @@ class StudentSystemApp extends ConsumerWidget {
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.dark(),
-      themeMode: ThemeMode.dark,
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      // While the saved choice loads, stay dark (the default).
+      themeMode: ref.watch(themeControllerProvider).value ?? ThemeMode.dark,
       locale: locale.value,
       supportedLocales: supportedAppLocales,
       // Our own texts plus Flutter's built-in ones (date pickers, back
@@ -64,7 +67,7 @@ class _StartupMessage extends StatelessWidget {
                   child: Text(
                     'Student System could not open its saved data.\n\n$error',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: AppColors.textPrimary),
+                    style: TextStyle(color: context.colors.textPrimary),
                   ),
                 ),
         ),

@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../application/flashcard_providers.dart';
 
@@ -25,7 +25,7 @@ class FlashcardsDueCard extends ConsumerWidget {
           padding: const EdgeInsets.all(AppSpacing.md),
           child: Row(
             children: [
-              const Icon(Icons.style, color: AppColors.study),
+              Icon(Icons.style, color: context.colors.study),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Text(

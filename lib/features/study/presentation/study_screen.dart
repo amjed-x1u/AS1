@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/tab_page.dart';
 import '../application/active_focus.dart';
@@ -52,7 +52,7 @@ class StudyScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(AppSpacing.md),
               child: Row(
                 children: [
-                  const Icon(Icons.timer_outlined, color: AppColors.study),
+                  Icon(Icons.timer_outlined, color: context.colors.study),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Column(
@@ -97,7 +97,7 @@ class StudyScreen extends ConsumerWidget {
                   ),
                   leading: CircleAvatar(
                     radius: 8,
-                    backgroundColor: AppColors.subject(subject.colorIndex),
+                    backgroundColor: context.colors.subject(subject.colorIndex),
                   ),
                   title: Text(subject.name),
                   subtitle: Column(
@@ -115,8 +115,8 @@ class StudyScreen extends ConsumerWidget {
                           child: LinearProgressIndicator(
                             value: (week[subject.id] ?? 0) / most,
                             minHeight: 5,
-                            color: AppColors.subject(subject.colorIndex),
-                            backgroundColor: AppColors.surfaceRaised,
+                            color: context.colors.subject(subject.colorIndex),
+                            backgroundColor: context.colors.surfaceRaised,
                           ),
                         ),
                       ],

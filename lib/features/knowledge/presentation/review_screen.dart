@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/notice_card.dart';
 import '../../../core/widgets/primary_button.dart';
@@ -75,7 +75,7 @@ class ReviewScreen extends ConsumerWidget {
                     Text(
                       l10n.reviewIntro,
                       style: text.bodyLarge?.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.colors.textSecondary,
                       ),
                     )
                   else
@@ -137,7 +137,7 @@ class _ResultBox extends StatelessWidget {
     ];
     return NoticeCard(
       text: lines.join('\n'),
-      color: result.passed ? AppColors.fitness : AppColors.discipline,
+      color: result.passed ? context.colors.fitness : context.colors.discipline,
       icon: result.passed ? Icons.check_circle_outline : Icons.replay,
     );
   }

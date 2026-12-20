@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/notice_card.dart';
 import '../../../core/widgets/primary_button.dart';
@@ -127,8 +127,8 @@ class _StepIndicator extends StatelessWidget {
                       height: 4,
                       decoration: BoxDecoration(
                         color: i <= step.index
-                            ? AppColors.mind
-                            : AppColors.outline,
+                            ? context.colors.mind
+                            : context.colors.outline,
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
@@ -137,8 +137,8 @@ class _StepIndicator extends StatelessWidget {
                       labels[i],
                       style: text.labelMedium?.copyWith(
                         color: i == step.index
-                            ? AppColors.textPrimary
-                            : AppColors.textSecondary,
+                            ? context.colors.textPrimary
+                            : context.colors.textSecondary,
                       ),
                     ),
                   ],
@@ -203,14 +203,18 @@ class _CardHeader extends StatelessWidget {
             EvidenceChip(level: card.evidence),
             Text(
               '${l10n.cardMinutes(card.minutes)} · ${card.attribute.label(l10n)}',
-              style: text.labelMedium?.copyWith(color: AppColors.textSecondary),
+              style: text.labelMedium?.copyWith(
+                color: context.colors.textSecondary,
+              ),
             ),
           ],
         ),
         const SizedBox(height: AppSpacing.md),
         Text(
           card.summary.of(lang),
-          style: text.titleMedium?.copyWith(color: card.attribute.color),
+          style: text.titleMedium?.copyWith(
+            color: card.attribute.colorIn(context),
+          ),
         ),
         const SizedBox(height: AppSpacing.md),
         Text(card.body.of(lang), style: text.bodyLarge?.copyWith(height: 1.5)),
@@ -316,7 +320,7 @@ class _ActStep extends ConsumerWidget {
         const SizedBox(height: AppSpacing.xs),
         Text(
           l10n.actionMinutes(action.minutes),
-          style: text.bodyMedium?.copyWith(color: AppColors.textSecondary),
+          style: text.bodyMedium?.copyWith(color: context.colors.textSecondary),
         ),
         const SizedBox(height: AppSpacing.md),
         Card(
@@ -330,13 +334,13 @@ class _ActStep extends ConsumerWidget {
         ),
         if (useGentle) ...[
           const SizedBox(height: AppSpacing.md),
-          NoticeCard(text: l10n.gentleNote, color: AppColors.study),
+          NoticeCard(text: l10n.gentleNote, color: context.colors.study),
         ],
         if (action.safety != null) ...[
           const SizedBox(height: AppSpacing.md),
           NoticeCard(
             text: action.safety!.of(lang),
-            color: AppColors.discipline,
+            color: context.colors.discipline,
             icon: Icons.health_and_safety_outlined,
           ),
         ],
@@ -389,7 +393,7 @@ class _ReflectStepState extends State<_ReflectStep> {
         if (widget.flow.actionXp > 0) ...[
           Text(
             l10n.xpActionLine(widget.flow.actionXp),
-            style: text.titleMedium?.copyWith(color: AppColors.fitness),
+            style: text.titleMedium?.copyWith(color: context.colors.fitness),
           ),
           const SizedBox(height: AppSpacing.md),
         ],
@@ -428,7 +432,7 @@ class _DoneStep extends StatelessWidget {
       ),
       children: [
         const SizedBox(height: AppSpacing.xl),
-        const Icon(Icons.task_alt, size: 64, color: AppColors.fitness),
+        Icon(Icons.task_alt, size: 64, color: context.colors.fitness),
         const SizedBox(height: AppSpacing.md),
         Text(
           l10n.cardDoneTitle,
@@ -439,7 +443,7 @@ class _DoneStep extends StatelessWidget {
         Text(
           l10n.xpGained(flow.totalXp),
           textAlign: TextAlign.center,
-          style: text.displaySmall?.copyWith(color: AppColors.study),
+          style: text.displaySmall?.copyWith(color: context.colors.study),
         ),
         const SizedBox(height: AppSpacing.md),
         if (flow.actionXp > 0)
@@ -461,7 +465,7 @@ class _DoneStep extends StatelessWidget {
         const SizedBox(height: AppSpacing.lg),
         NoticeCard(
           text: l10n.nextReviewOn(date),
-          color: AppColors.discipline,
+          color: context.colors.discipline,
           icon: Icons.event_repeat,
         ),
       ],
@@ -491,7 +495,7 @@ class _CompletedView extends StatelessWidget {
               ? l10n.reviewMastered
               : '${l10n.reviewSteps(progress.reviewStep)}\n'
                     '${l10n.nextReviewOn(MaterialLocalizations.of(context).formatMediumDate(next))}',
-          color: next == null ? AppColors.mind : AppColors.discipline,
+          color: next == null ? context.colors.mind : context.colors.discipline,
           icon: next == null ? Icons.workspace_premium : Icons.event_repeat,
         ),
         if (progress.reflection != null) ...[

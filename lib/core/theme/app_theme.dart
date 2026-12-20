@@ -1,47 +1,63 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'app_colors.dart';
+import 'app_palette.dart';
 import 'app_spacing.dart';
 import 'app_typography.dart';
 
 /// Builds the app's [ThemeData] from the design tokens in this folder.
 ///
-/// Only a dark theme exists in milestone 1. A light theme will be a second
-/// method here that reuses the same structure.
+/// Dark and light use the same structure with a different [AppPalette].
 abstract final class AppTheme {
-  static ThemeData dark() {
-    const scheme = ColorScheme.dark(
-      primary: AppColors.study,
-      onPrimary: AppColors.background,
-      secondary: AppColors.fitness,
-      onSecondary: AppColors.background,
-      tertiary: AppColors.mind,
-      surface: AppColors.surface,
-      onSurface: AppColors.textPrimary,
-      onSurfaceVariant: AppColors.textSecondary,
-      outline: AppColors.outline,
-      error: AppColors.error,
-    );
+  static ThemeData dark() => _build(AppPalette.dark, Brightness.dark);
+
+  static ThemeData light() => _build(AppPalette.light, Brightness.light);
+
+  static ThemeData _build(AppPalette c, Brightness brightness) {
+    final isDark = brightness == Brightness.dark;
+    final onAccent = isDark ? c.background : Colors.white;
+    final scheme =
+        (isDark ? const ColorScheme.dark() : const ColorScheme.light())
+            .copyWith(
+              primary: c.study,
+              onPrimary: onAccent,
+              secondary: c.fitness,
+              onSecondary: onAccent,
+              tertiary: c.mind,
+              surface: c.surface,
+              onSurface: c.textPrimary,
+              onSurfaceVariant: c.textSecondary,
+              outline: c.outline,
+              error: c.error,
+              // Material's default light containers are purple and teal; use
+              // pale versions of the pillar colors.
+              primaryContainer: isDark ? null : const Color(0xFFD9E4F8),
+              onPrimaryContainer: isDark ? null : const Color(0xFF0F2E66),
+              secondaryContainer: isDark ? null : const Color(0xFFD3EEDF),
+              onSecondaryContainer: isDark ? null : const Color(0xFF0A3D26),
+              tertiaryContainer: isDark ? null : const Color(0xFFE6DEFA),
+              onTertiaryContainer: isDark ? null : const Color(0xFF2E1A6B),
+            );
 
     final base = ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      brightness: Brightness.dark,
+      brightness: brightness,
     );
 
     return base.copyWith(
-      scaffoldBackgroundColor: AppColors.background,
-      textTheme: AppTypography.textTheme(base.textTheme),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
+      extensions: [c],
+      scaffoldBackgroundColor: c.background,
+      textTheme: AppTypography.textTheme(base.textTheme, c),
+      appBarTheme: AppBarTheme(
+        backgroundColor: c.background,
+        foregroundColor: c.textPrimary,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: AppColors.surface,
-        indicatorColor: AppColors.study.withValues(alpha: 0.18),
+        backgroundColor: c.surface,
+        indicatorColor: c.study.withValues(alpha: 0.18),
         height: 72,
         labelTextStyle: WidgetStateProperty.resolveWith(
           (states) => TextStyle(
@@ -51,32 +67,34 @@ abstract final class AppTheme {
                 ? FontWeight.w600
                 : FontWeight.w400,
             color: states.contains(WidgetState.selected)
-                ? AppColors.textPrimary
-                : AppColors.textSecondary,
+                ? c.textPrimary
+                : c.textSecondary,
           ),
         ),
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
             color: states.contains(WidgetState.selected)
-                ? AppColors.study
-                : AppColors.textSecondary,
+                ? c.study
+                : c.textSecondary,
           ),
         ),
       ),
-      cardTheme: const CardThemeData(
-        color: AppColors.surface,
+      cardTheme: CardThemeData(
+        color: c.surface,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(AppSpacing.radius)),
-          side: BorderSide(color: AppColors.outline),
+          borderRadius: const BorderRadius.all(
+            Radius.circular(AppSpacing.radius),
+          ),
+          side: BorderSide(color: c.outline),
         ),
       ),
-      listTileTheme: const ListTileThemeData(
-        iconColor: AppColors.textSecondary,
+      listTileTheme: ListTileThemeData(
+        iconColor: c.textSecondary,
         minVerticalPadding: AppSpacing.sm,
       ),
-      dividerTheme: const DividerThemeData(color: AppColors.outline),
+      dividerTheme: DividerThemeData(color: c.outline),
     );
   }
 }

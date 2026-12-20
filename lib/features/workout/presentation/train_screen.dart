@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/notice_card.dart';
@@ -71,7 +71,7 @@ class _TrainScreenState extends ConsumerState<TrainScreen> {
                 children: [
                   Icon(
                     doneToday ? Icons.task_alt : Icons.fitness_center,
-                    color: AppColors.fitness,
+                    color: context.colors.fitness,
                   ),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
@@ -102,7 +102,7 @@ class _TrainScreenState extends ConsumerState<TrainScreen> {
             const SizedBox(height: AppSpacing.md),
             NoticeCard(
               text: l10n.trainRestricted,
-              color: AppColors.discipline,
+              color: context.colors.discipline,
               icon: Icons.health_and_safety_outlined,
             ),
           ],
@@ -164,13 +164,13 @@ class _PlanTile extends ConsumerWidget {
     final lang = contentLanguage(context);
     final lastDone = ref.watch(planLastDoneProvider).value?[plan.id];
     final now = ref.watch(nowProvider);
-    final color = plan.cardio ? AppColors.study : AppColors.fitness;
+    final color = plan.cardio ? context.colors.study : context.colors.fitness;
     return Card(
       clipBehavior: Clip.antiAlias,
       shape: highlighted
           ? RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(AppSpacing.radius),
-              side: const BorderSide(color: AppColors.fitness),
+              side: BorderSide(color: context.colors.fitness),
             )
           : null,
       child: InkWell(
@@ -208,23 +208,23 @@ class _PlanTile extends ConsumerWidget {
                         if (plan.gentle) l10n.gentleLabel,
                       ].join(' · '),
                       style: text.labelMedium?.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.colors.textSecondary,
                       ),
                     ),
                     if (lastDone != null) ...[
                       const SizedBox(height: AppSpacing.xs),
                       Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.history,
                             size: 14,
-                            color: AppColors.fitness,
+                            color: context.colors.fitness,
                           ),
                           const SizedBox(width: AppSpacing.xs),
                           Text(
                             l10n.planLastDone(calendarDaysAgo(lastDone, now)),
                             style: text.labelMedium?.copyWith(
-                              color: AppColors.fitness,
+                              color: context.colors.fitness,
                             ),
                           ),
                         ],

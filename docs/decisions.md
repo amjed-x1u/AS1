@@ -208,3 +208,13 @@ SM-2 style ease factors. Answers are judged by the user ("I knew it" /
 "Not yet"), so there is no XP: points for self-judged answers would reward
 tapping "I knew it". One new table (schema 8) with a migration step; it is
 part of backups, and deleting a subject deletes its cards.
+
+## 38. Light theme through a palette on the theme (after M9)
+Screens used to read fixed dark colors (`AppColors.study`). Now they read
+`context.colors.study`, which comes from an `AppPalette` stored inside the
+`ThemeData` (a Flutter `ThemeExtension`). Dark and light are two palettes
+with the same names, so a screen never needs to know which theme is on.
+The light accents are darker than the dark-theme ones so text in them keeps
+4.5:1 contrast on white; tests check this for both palettes. Dark stays the
+default; the choice (Dark, Light, Same as device) is saved in app settings.
+No new package.

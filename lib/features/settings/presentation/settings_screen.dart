@@ -6,14 +6,15 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/router.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../backup/data/backup_service.dart';
 import '../../onboarding/application/profile_controller.dart';
 import '../../onboarding/presentation/profile_labels.dart';
 import '../application/locale_controller.dart';
+import '../application/theme_controller.dart';
 
-/// Settings: language, profile summary, privacy and "Reset all data".
+/// Settings: language, theme, profile summary, privacy and "Reset all data".
 ///
 /// It is a [ConsumerWidget], so it can read and change Riverpod providers
 /// through `ref`.
@@ -34,6 +35,13 @@ class SettingsScreen extends ConsumerWidget {
       (const Locale('ar'), l10n.languageArabic),
     ];
 
+    final themeMode = ref.watch(themeControllerProvider).value;
+    final themeOptions = <(ThemeMode, String, IconData)>[
+      (ThemeMode.dark, l10n.themeDark, Icons.dark_mode_outlined),
+      (ThemeMode.light, l10n.themeLight, Icons.light_mode_outlined),
+      (ThemeMode.system, l10n.themeSystem, Icons.brightness_auto_outlined),
+    ];
+
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsTitle)),
       body: SafeArea(
@@ -45,11 +53,24 @@ class SettingsScreen extends ConsumerWidget {
                 leading: const Icon(Icons.language),
                 title: Text(label),
                 selected: selected == locale,
-                selectedColor: AppColors.textPrimary,
+                selectedColor: context.colors.textPrimary,
                 trailing: selected == locale
-                    ? const Icon(Icons.check, color: AppColors.study)
+                    ? Icon(Icons.check, color: context.colors.study)
                     : null,
                 onTap: () => localeController.setLocale(locale),
+              ),
+            _Heading(l10n.settingsTheme),
+            for (final (mode, label, icon) in themeOptions)
+              ListTile(
+                leading: Icon(icon),
+                title: Text(label),
+                selected: themeMode == mode,
+                selectedColor: context.colors.textPrimary,
+                trailing: themeMode == mode
+                    ? Icon(Icons.check, color: context.colors.study)
+                    : null,
+                onTap: () =>
+                    ref.read(themeControllerProvider.notifier).setMode(mode),
               ),
             if (profile != null) ...[
               _Heading(l10n.settingsProfile),
@@ -83,10 +104,10 @@ class SettingsScreen extends ConsumerWidget {
               title: Text(l10n.privacyLocal),
             ),
             ListTile(
-              leading: const Icon(Icons.delete_outline, color: AppColors.error),
+              leading: Icon(Icons.delete_outline, color: context.colors.error),
               title: Text(
                 l10n.resetData,
-                style: const TextStyle(color: AppColors.error),
+                style: TextStyle(color: context.colors.error),
               ),
               onTap: () => _confirmReset(context, ref),
             ),
@@ -124,7 +145,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(foregroundColor: AppColors.error),
+            style: TextButton.styleFrom(foregroundColor: context.colors.error),
             child: Text(l10n.delete),
           ),
         ],

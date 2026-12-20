@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../progression/domain/progression.dart';
 import '../../progression/domain/xp_rules.dart';
@@ -50,8 +50,8 @@ class XpBarChart extends StatelessWidget {
                         height: most == 0 ? 2 : 2 + 110 * days[i].xp / most,
                         decoration: BoxDecoration(
                           color: i == days.length - 1
-                              ? AppColors.study
-                              : AppColors.study.withValues(alpha: 0.55),
+                              ? context.colors.study
+                              : context.colors.study.withValues(alpha: 0.55),
                           borderRadius: BorderRadius.circular(3),
                         ),
                       ),
@@ -68,7 +68,7 @@ class XpBarChart extends StatelessWidget {
                                             7]
                                       : '${days[i].day.day}',
                                   style: text.labelSmall?.copyWith(
-                                    color: AppColors.textSecondary,
+                                    color: context.colors.textSecondary,
                                   ),
                                 ),
                               )
@@ -158,7 +158,10 @@ class ActivityTile extends StatelessWidget {
     final time = event.createdAt.toLocal();
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: Icon(event.attribute.icon, color: event.attribute.color),
+      leading: Icon(
+        event.attribute.icon,
+        color: event.attribute.colorIn(context),
+      ),
       title: Text(event.source.label(l10n)),
       subtitle: Text(
         '${locale.formatMediumDate(time)} · '
@@ -166,7 +169,7 @@ class ActivityTile extends StatelessWidget {
       ),
       trailing: Text(
         l10n.xpGained(event.amount),
-        style: text.titleSmall?.copyWith(color: AppColors.study),
+        style: text.titleSmall?.copyWith(color: context.colors.study),
       ),
     );
   }

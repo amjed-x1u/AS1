@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/notice_card.dart';
 import '../application/onboarding_draft.dart';
@@ -59,7 +59,10 @@ class ProfileSetupScreen extends ConsumerWidget {
         ),
         if (draft.isUnder16) ...[
           const SizedBox(height: AppSpacing.md),
-          NoticeCard(text: l10n.under16Notice, color: AppColors.discipline),
+          NoticeCard(
+            text: l10n.under16Notice,
+            color: context.colors.discipline,
+          ),
         ] else ...[
           SectionLabel(l10n.profileGoalsLabel),
           _Chips(

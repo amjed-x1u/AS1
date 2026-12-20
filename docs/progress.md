@@ -559,3 +559,16 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
 - **Still open:** M9 user test (you try it with a friend), M10 Supabase
   sign-in and putting the app online (both need your decisions). Light
   theme is a later phase in the plan.
+
+## Light theme (after M9)
+
+- **Built:** Settings has a new "Theme" section: Dark (default), Light, or
+  Same as device. The choice is saved and kept after a restart. Every
+  screen now takes its colors from the active theme (decision 38).
+- **Tested:** `flutter analyze` (no issues), `flutter test` (138 tests
+  pass): contrast of text and accent colors in both themes, the light
+  theme's button colors, and switching to Light and back in Settings,
+  including after a restart. Checked in the Arabic web build: all 5 tabs,
+  a Knowledge Card and Settings in light; dark looks the same as before.
+- **Known limitations:** the web loading screen before the app starts is
+  always dark.

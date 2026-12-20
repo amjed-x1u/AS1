@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/tab_page.dart';
 import '../../goals/presentation/goal_widgets.dart';
@@ -83,7 +83,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                   Text(
                     l10n.historyTotal(periodXp),
                     style: text.bodyMedium?.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.colors.textSecondary,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.sm),
@@ -100,13 +100,13 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
               value: l10n.workoutMinutes(totals.focusMinutes),
               label: l10n.totalFocus,
               icon: Icons.timer_outlined,
-              color: AppColors.study,
+              color: context.colors.study,
             ),
             TotalTile(
               value: '${totals.focusSessions}',
               label: l10n.totalSessions,
               icon: Icons.menu_book_outlined,
-              color: AppColors.study,
+              color: context.colors.study,
             ),
           ),
           pair(
@@ -114,13 +114,13 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
               value: '${totals.workouts}',
               label: l10n.totalWorkouts,
               icon: Icons.fitness_center,
-              color: AppColors.fitness,
+              color: context.colors.fitness,
             ),
             TotalTile(
               value: '${totals.cardsLearned}',
               label: l10n.totalCardsLearned,
               icon: Icons.lightbulb_outline,
-              color: AppColors.mind,
+              color: context.colors.mind,
             ),
           ),
           pair(
@@ -128,13 +128,13 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
               value: '${totals.cardsMastered}',
               label: l10n.totalCardsMastered,
               icon: Icons.workspace_premium_outlined,
-              color: AppColors.mind,
+              color: context.colors.mind,
             ),
             TotalTile(
               value: '${summary.activeDays}',
               label: l10n.totalActiveDays,
               icon: Icons.event_available,
-              color: AppColors.discipline,
+              color: context.colors.discipline,
             ),
           ),
           const SizedBox(height: AppSpacing.lg),

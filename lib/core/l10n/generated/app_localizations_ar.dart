@@ -1437,4 +1437,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String flashcardNext(String date) {
     return 'المراجعة التالية: $date';
   }
+
+  @override
+  String get settingsTheme => 'المظهر';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeSystem => 'مثل الجهاز';
 }

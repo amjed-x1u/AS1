@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/tab_page.dart';
@@ -63,7 +63,9 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
         children: [
           Text(
             l10n.learnIntro,
-            style: text.bodyLarge?.copyWith(color: AppColors.textSecondary),
+            style: text.bodyLarge?.copyWith(
+              color: context.colors.textSecondary,
+            ),
           ),
           const SizedBox(height: AppSpacing.md),
           if (due.isNotEmpty) ...[
@@ -112,7 +114,9 @@ class _LearnScreenState extends ConsumerState<LearnScreen> {
               child: Text(
                 l10n.noCardsFound,
                 textAlign: TextAlign.center,
-                style: text.bodyLarge?.copyWith(color: AppColors.textSecondary),
+                style: text.bodyLarge?.copyWith(
+                  color: context.colors.textSecondary,
+                ),
               ),
             ),
           for (final card in shown)
@@ -140,7 +144,7 @@ class _CardTile extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final lang = contentLanguage(context);
-    final color = card.attribute.color;
+    final color = card.attribute.colorIn(context);
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -183,7 +187,7 @@ class _CardTile extends StatelessWidget {
                           '${l10n.cardMinutes(card.minutes)} · '
                           '${card.attribute.label(l10n)}',
                           style: text.labelMedium?.copyWith(
-                            color: AppColors.textSecondary,
+                            color: context.colors.textSecondary,
                           ),
                         ),
                       ],

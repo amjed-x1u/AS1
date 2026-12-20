@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../knowledge/presentation/knowledge_widgets.dart'
     show contentLanguage;
@@ -35,7 +35,9 @@ class WorkoutHistoryScreen extends ConsumerWidget {
               child: Text(
                 l10n.pastWorkoutsEmpty,
                 textAlign: TextAlign.center,
-                style: text.bodyLarge?.copyWith(color: AppColors.textSecondary),
+                style: text.bodyLarge?.copyWith(
+                  color: context.colors.textSecondary,
+                ),
               ),
             )
           : ListView(
@@ -83,8 +85,8 @@ class _WorkoutCard extends StatelessWidget {
                   workout.counts ? Icons.task_alt : Icons.timelapse,
                   size: 18,
                   color: workout.counts
-                      ? AppColors.fitness
-                      : AppColors.textSecondary,
+                      ? context.colors.fitness
+                      : context.colors.textSecondary,
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
@@ -96,7 +98,7 @@ class _WorkoutCard extends StatelessWidget {
                 Text(
                   when,
                   style: text.labelMedium?.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.colors.textSecondary,
                   ),
                 ),
               ],
@@ -107,7 +109,9 @@ class _WorkoutCard extends StatelessWidget {
                 l10n.workoutSetsDone(workout.setsDone, workout.setsPlanned),
                 if (workout.effort != null) l10n.effortLabel(workout.effort!),
               ].join(' · '),
-              style: text.bodySmall?.copyWith(color: AppColors.textSecondary),
+              style: text.bodySmall?.copyWith(
+                color: context.colors.textSecondary,
+              ),
             ),
             if (notes != null && notes.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.sm),
