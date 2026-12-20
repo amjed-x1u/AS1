@@ -7,6 +7,7 @@ import '../../progression/application/progression_service.dart';
 import '../../study/data/study_repository.dart';
 import '../../workout/data/workout_repository.dart';
 import '../domain/history.dart';
+import '../domain/week_report.dart';
 
 /// Far enough back and ahead to mean "all of them".
 final _ever = (DateTime(2000), DateTime(3000));
@@ -49,3 +50,13 @@ final recentActivityProvider = Provider((ref) {
   events.sort((a, b) => b.createdAt.compareTo(a.createdAt));
   return events.take(10).toList();
 });
+
+/// This week (the last 7 days) compared with the 7 days before.
+final weekReportProvider = Provider<WeekReport>(
+  (ref) => WeekReport.build(
+    events: ref.watch(xpEventsProvider).value ?? const [],
+    sessions: ref.watch(_allSessionsProvider).value ?? const [],
+    workouts: ref.watch(_allWorkoutsProvider).value ?? const [],
+    now: ref.watch(nowProvider),
+  ),
+);

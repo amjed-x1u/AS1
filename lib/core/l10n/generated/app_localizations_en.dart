@@ -1454,4 +1454,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get questCheckInHint =>
       'Note your mood, energy and sleep. About 20 seconds.';
+
+  @override
+  String get weekReportTitle => 'This week';
+
+  @override
+  String get weekReportNote =>
+      'The last 7 days, next to the 7 days before. Lighter weeks are normal; rest counts too.';
+
+  @override
+  String get weekXp => 'XP earned';
+
+  @override
+  String get weekFocus => 'Focus minutes';
+
+  @override
+  String get weekWorkouts => 'Workouts';
+
+  @override
+  String get weekCards => 'Cards put into action';
+
+  @override
+  String get weekActiveDays => 'Active days';
+
+  @override
+  String weekLastWeek(String value) {
+    return 'Last week: $value';
+  }
+
+  @override
+  String get weekMore => 'More than last week';
 }

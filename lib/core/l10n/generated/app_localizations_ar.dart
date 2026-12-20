@@ -1455,4 +1455,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get questCheckInHint => 'سجّل مزاجك وطاقتك ونومك. نحو 20 ثانية.';
+
+  @override
+  String get weekReportTitle => 'هذا الأسبوع';
+
+  @override
+  String get weekReportNote =>
+      'آخر 7 أيام بجانب الأيام السبعة التي قبلها. الأسابيع الأخف طبيعية، والراحة لها قيمتها أيضًا.';
+
+  @override
+  String get weekXp => 'نقاط الخبرة';
+
+  @override
+  String get weekFocus => 'دقائق التركيز';
+
+  @override
+  String get weekWorkouts => 'التمارين';
+
+  @override
+  String get weekCards => 'بطاقات طبّقتها';
+
+  @override
+  String get weekActiveDays => 'أيام النشاط';
+
+  @override
+  String weekLastWeek(String value) {
+    return 'الأسبوع الماضي: $value';
+  }
+
+  @override
+  String get weekMore => 'أكثر من الأسبوع الماضي';
 }

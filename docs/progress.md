@@ -585,3 +585,14 @@ Plan: https://claude.ai/artifact/VL99q5Cw1kFcMzFXnsvQbv
   the check-in quest being done by a check-in, its Go and Back buttons, and
   contrast of the button colors in both themes. Checked in the Arabic web
   build: Today, Study and Learn in dark.
+
+## Weekly report (after M9)
+
+- **Built:** a "This week" card at the top of Progress: XP, focus minutes,
+  workouts, cards put into action and active days, each with last week's
+  number and an up arrow when this week is higher (decision 40).
+- **Tested:** `flutter analyze` (no issues), `flutter test` (146 tests
+  pass): splitting 14 days into two weeks at the edges, workouts with too
+  few sets not counting, a new user seeing zeros, and the card on Progress
+  with the arrow only where this week is higher. Checked in the Arabic web
+  build.

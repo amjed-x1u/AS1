@@ -14,8 +14,9 @@ import '../../progression/presentation/progression_widgets.dart';
 import '../application/progress_providers.dart';
 import 'activity_calendar.dart';
 import 'history_widgets.dart';
+import 'week_report_card.dart';
 
-/// The Progress tab: level, XP over time, all-time totals, attributes,
+/// The Progress tab: level, this week, XP over time, all-time totals, attributes,
 /// recent activity and how XP works.
 class ProgressScreen extends ConsumerStatefulWidget {
   const ProgressScreen({super.key});
@@ -54,6 +55,8 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
           LevelCard(level: summary.level),
           const SizedBox(height: AppSpacing.sm),
           Text(l10n.activeDays(summary.activeDays), style: text.bodyMedium),
+          const SizedBox(height: AppSpacing.lg),
+          const WeekReportCard(),
           const SizedBox(height: AppSpacing.lg),
           const WeeklyGoalsCard(),
           const SizedBox(height: AppSpacing.lg),

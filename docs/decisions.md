@@ -228,3 +228,11 @@ days count. The turn is decided by the calendar date (days since
 1970-01-01, odd = check-in), so the quests never change during a day and
 need no storage. No new XP rule: the check-in still pays its own 5 XP, and
 the quest bonus is the usual 20.
+
+## 40. Weekly report compares rolling weeks and never scolds (after M9)
+Progress shows "This week": XP, focus minutes, workouts, cards put into
+action and active days for the last 7 days, each next to the 7 days before.
+Rolling weeks match the weekly goals and never drop to zero on a Monday. A
+higher number gets a small green arrow; a lower one gets nothing, because
+lighter weeks (rest, exams, illness) are normal and the plan avoids guilt.
+It is calculated from stored data; no new table and no XP.
